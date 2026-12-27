@@ -18,7 +18,7 @@ export function PlaceList({ places, item, limit, saved, onSave }: { places: Plac
             {p.phone && <a className="Button_btn Button_md Button_primary" href={`tel:${p.phone}`}>전화 {p.phone}</a>}
             {map && <a className={`Button_btn Button_md ${p.phone ? 'Button_outline' : 'Button_primary'}`} href={map} target="_blank" rel="noreferrer">{p.phone ? '길 찾기' : '네이버 지도에서 찾기'}</a>}
             {!p.phone && !map && <a className="Button_btn Button_md Button_primary" href="https://www.eshare.go.kr" target="_blank" rel="noreferrer">공유누리에서 예약</a>}
-            <button type="button" className="Button_btn Button_md Button_ghost" disabled={saved.includes(p.id)} onClick={() => onSave(p)}>{saved.includes(p.id) ? '적어 뒀습니다' : '대출카드에 적기'}</button>
+            <button type="button" className="Button_btn Button_md Button_ghost" disabled={saved.includes(p.id)} onClick={() => onSave(p)}>{saved.includes(p.id) ? '적었습니다' : '적어 두기'}</button>
           </div>
         </li>
       );

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { itemOf, ITEMS } from '../lib/items.mjs';
 import { REGIONS } from '../lib/regions.mjs';
-import { borrowSentence, exactPrices, bandPrices, median, derive, latestWeek, sameNames } from '../lib/genrank-core.mjs';
+import { borrowSentence, exactPrices, bandPrices, median, derive, latestWeek, sameNames, reasonFor, picksOf, tipsOf, trendOf } from '../lib/genrank-core.mjs';
 import { verdict, feeText, addDays, returnIcs, isFree, lowestFee } from '../lib/verdict.mjs';
 
 test('이름이 비슷한 다른 물건을 섞지 않는다', () => {
@@ -63,6 +63,35 @@ test('빈 답과 실패한 답은 세지 않고, 비어 있으면 멈춘다', ()
   assert.deepEqual(d.items.tent.named, [{ name: 'A', slug: 'a', answers: 1 }]);
   assert.equal(d.items['camping-chair'].answers, 0, '지난 측정은 세지 않는다');
   assert.throws(() => derive({ results: [] }, 'w'));
+});
+test('추천 이유는 그 제품만 설명한 줄에서 뽑는다', () => {
+  const t = '1. **A사 X1**: 가볍고 조용해서 처음 쓰는 사람에게 맞습니다. 가격은 49,000원입니다.\n- **B사 Y2**: A사 X1보다 힘이 세다는 평가가 많습니다.\n| C사 Z3 | 비쌈 |';
+  assert.deepEqual(reasonFor(t, 'A사 X1', ['B사 Y2']), { text: '가볍고 조용해서 처음 쓰는 사람에게 맞습니다.', price: '49,000원' });
+  assert.equal(reasonFor(t, 'B사 Y2', ['A사 X1']), null, '다른 제품과 견준 줄');
+  assert.equal(reasonFor(t, 'C사 Z3'), null, '표');
+  assert.equal(reasonFor('**1. 캠핑용: D사 Q**\n   한 판이 30분 안팎이며, 운보다 전략이 중요한 제품입니다.', 'D사 Q').text, '한 판이 30분 안팎이며, 운보다 전략이 중요한 제품입니다.');
+  assert.equal(reasonFor('- D사 Q 해머드릴: 가정용 드릴 중 성능이 높다는 평가가 많습니다.', 'D사 Q').text, '가정용 드릴 중 성능이 높다는 평가가 많습니다.');
+  assert.equal(reasonFor('D사 Q\nD사 Q 초경량 접이식 여행용 유모차', 'D사 Q'), null, '상품명');
+  assert.equal(reasonFor('D사 Q: 30만 원 이하의 합리적인 값에 살 수 있습니다.', 'D사 Q').price, null);
+  assert.equal(reasonFor('D사 Q보다 나은 제품을 찾는다면 다른 것도 보세요.', 'D사 Q'), null);
+});
+test('살 제품은 이번 주에 나온 것만 4주 횟수 순으로', () => {
+  const e = (id) => ({ id, slug: id, name: id });
+  const r = { question: { slug: 'q' }, models: [{ model_id: 'm', name: 'M' }], entities: ['가', '나', '다', '당근'].map(e),
+    cells_4w: { cells: [['가', 1], ['나', 3], ['다', 2], ['당근', 4]].map(([entity_id, mentions]) => ({ entity_id, model_id: 'm', trials: 4, mentions })) },
+    responses: [{ status: 'ok', week_start: 'w', model_id: 'm', response_text: 'x', entities: ['가', '나', '당근'].map(e) }] };
+  const p = picksOf([r], 'w');
+  assert.equal(p.of, 4);
+  assert.deepEqual(p.list.map((x) => [x.name, x.month, x.now, x.ai, x.trend]), [['나', 3, 1, 1, null], ['가', 1, 1, 1, 'new']]);
+});
+test('오름세는 한 번 넘게 차이 날 때만 말한다', () => {
+  assert.equal(trendOf(6, 16), 'up');
+  assert.equal(trendOf(2, 12), 'down');
+  assert.equal(trendOf(3, 13), null);
+});
+test('고르는 기준은 그 제목 아래 줄에서만 뽑는다', () => {
+  const t = '- 보쉬: 이 줄은 제품 설명이라 뽑지 않아야 합니다.\n\n**아파트 구매 팁**\n- **배터리 호환**: 같은 브랜드의 다른 공구와 배터리를 나눠 쓸 수 있는지 확인하세요.\n\n도움이 되셨나요?\n- 예산: 알려 주시면 더 좁혀서 추천해 드리겠습니다.';
+  assert.deepEqual(tipsOf(t).map((x) => x.title), ['배터리 호환']);
 });
 test('측정이 끝난 주만 쓴다', async () => {
   const f = async () => ({ ok: true, json: async () => ({ runs: [{ status: 'running', scope: 'national', week_start: '2027-01-03' }, { status: 'completed', scope: 'national', week_start: '2026-12-27' }] }) });

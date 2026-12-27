@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
 import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 import './tokens.css';
@@ -13,6 +13,8 @@ export const metadata: Metadata = {
   description,
   openGraph: { siteName: '빌릴지도', locale: 'ko_KR', type: 'website', description },
 };
+
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover' };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
