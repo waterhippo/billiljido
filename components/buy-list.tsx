@@ -1,5 +1,6 @@
 import type { AiItem } from '@/lib/ai';
 import type { Item } from '@/lib/data';
+import { PriceStrip } from './price-strip';
 import { entityUrl, questionUrl, shopUrl } from '@/lib/links';
 
 /** 살 사람을 위한 목록. 순서는 AI 답에 나온 횟수이고 판매량이나 품질이 아니다 */
@@ -8,6 +9,7 @@ export function BuyList({ item, data, panel, all, hidden, onMore }: { item: Item
   const { of, list } = data.picks, limit = all ? Infinity : 5;
   return (
     <div hidden={hidden}>
+      {data.price && <><h3 className="list-title">AI가 말한 가격대</h3><PriceStrip price={data.price} /></>}
       <h3 className="list-title">이번 주 AI가 추천한 {item.name} 브랜드·제품</h3>
       <p className="muted">최근 4주 답 {of}개에 많이 나온 순서이고, 매주 일요일에 새로 잽니다. 판매량이나 품질 순위가 아닙니다.</p>
       {list.length === 0 && <p className="empty">이번 주 답에는 이름이 나온 제품이 없습니다.</p>}

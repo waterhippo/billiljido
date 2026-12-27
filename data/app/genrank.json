@@ -154,6 +154,70 @@
      "slug": "sports-camping-best-general"
     }
    ],
+   "chat": {
+    "slug": "sports-camping-best-general",
+    "text": "캠핑 텐트 브랜드 추천해 줘",
+    "replies": [
+     {
+      "ai": "anthropic/claude-haiku-5.5",
+      "names": [
+       "Hilleberg",
+       "노스피크",
+       "코베아"
+      ],
+      "more": 10,
+      "borrow": false
+     },
+     {
+      "ai": "google/gemini-3.5-flash-lite",
+      "names": [
+       "Hilleberg",
+       "스노우피크",
+       "코베아"
+      ],
+      "more": 7,
+      "borrow": false
+     },
+     {
+      "ai": "openai/gpt-6-luna",
+      "names": [
+       "노스피크",
+       "스노우피크",
+       "카즈미"
+      ],
+      "more": 1,
+      "borrow": false
+     },
+     {
+      "ai": "serpapi/google-ai-overview",
+      "names": [
+       "네이처하이크",
+       "노스피크",
+       "어반사이드"
+      ],
+      "more": 1,
+      "borrow": false
+     },
+     {
+      "ai": "serpapi/naver-ai-mode",
+      "names": [
+       "Hilleberg"
+      ],
+      "more": 0,
+      "borrow": false
+     },
+     {
+      "ai": "serpapi/naver-ai-overview",
+      "names": [
+       "스노우피크",
+       "코베아",
+       "노스피크"
+      ],
+      "more": 3,
+      "borrow": false
+     }
+    ]
+   },
    "named": [
     {
      "name": "노스피크",
@@ -391,7 +455,16 @@
     "median": 38000,
     "count": 7,
     "low": 29900,
-    "high": 50000
+    "high": 50000,
+    "list": [
+     19900,
+     20000,
+     29900,
+     38000,
+     40000,
+     50000,
+     120000
+    ]
    },
    "tips": [
     {
@@ -413,6 +486,71 @@
      "slug": "sports-camping-best-general-2"
     }
    ],
+   "chat": {
+    "slug": "sports-camping-best-general-2",
+    "text": "가볍고 튼튼한 캠핑 의자 추천해 줘",
+    "replies": [
+     {
+      "ai": "anthropic/claude-haiku-5.5",
+      "names": [
+       "헬리녹스 체어원",
+       "네이처하이크 문체어",
+       "레오앤코 초경량 접이식 의자"
+      ],
+      "more": 3,
+      "borrow": false
+     },
+     {
+      "ai": "google/gemini-3.5-flash-lite",
+      "names": [
+       "헬리녹스 체어원",
+       "헬리녹스 그라운드 체어",
+       "선셋체어"
+      ],
+      "more": 3,
+      "borrow": false
+     },
+     {
+      "ai": "openai/gpt-6-luna",
+      "names": [
+       "헬리녹스 체어원 클래식",
+       "데카트론 퀘차 로우체어 100"
+      ],
+      "more": 0,
+      "borrow": false
+     },
+     {
+      "ai": "serpapi/google-ai-overview",
+      "names": [
+       "헬리녹스 체어원",
+       "헬리녹스 체어원 (re)",
+       "헬리녹스 선셋체어 re"
+      ],
+      "more": 3,
+      "borrow": false
+     },
+     {
+      "ai": "serpapi/naver-ai-mode",
+      "names": [
+       "헬리녹스 체어 제로 LT",
+       "브리즈피크 파우치형 의자",
+       "브리즈피크 그라운드체어"
+      ],
+      "more": 6,
+      "borrow": false
+     },
+     {
+      "ai": "serpapi/naver-ai-overview",
+      "names": [
+       "브리즈피크 그라운드체어 1세대",
+       "헬리녹스 선셋체어 re",
+       "폴라리스 실렌티움"
+      ],
+      "more": 3,
+      "borrow": false
+     }
+    ]
+   },
    "named": [
     {
      "name": "헬리녹스 체어원",
@@ -712,6 +850,68 @@
      "slug": "sports-camping-best-general-3"
     }
    ],
+   "chat": {
+    "slug": "sports-camping-best-general-3",
+    "text": "동계 캠핑용 난로 추천해 줘",
+    "replies": [
+     {
+      "ai": "anthropic/claude-haiku-5.5",
+      "names": [
+       "파세코 CAMP-25S",
+       "파세코 CAMP-25",
+       "파세코 CAMP-27"
+      ],
+      "more": 6,
+      "borrow": false
+     },
+     {
+      "ai": "google/gemini-3.5-flash-lite",
+      "names": [
+       "Shinil Fan Heater 1200 series",
+       "신일 SFH-1200IR",
+       "로요토미 LC류"
+      ],
+      "more": 6,
+      "borrow": false
+     },
+     {
+      "ai": "openai/gpt-6-luna",
+      "names": [
+       "신일 팬히터 SFH-1200",
+       "파세코 CAMP-27",
+       "신일 SFH-C304DMA"
+      ],
+      "more": 0,
+      "borrow": false
+     },
+     {
+      "ai": "serpapi/google-ai-overview",
+      "names": [
+       "파세코 CAMP-25S",
+       "KS-67H",
+       "파세코 CAMP-10 선셋 PRO"
+      ],
+      "more": 3,
+      "borrow": false
+     },
+     {
+      "ai": "serpapi/naver-ai-mode",
+      "names": [
+       "파세코 P-8000",
+       "토요토미 옴니230",
+       "코베아 큐빅 ODS 히터"
+      ],
+      "more": 2,
+      "borrow": false
+     },
+     {
+      "ai": "serpapi/naver-ai-overview",
+      "names": [],
+      "more": 0,
+      "borrow": false
+     }
+    ]
+   },
    "named": [
     {
      "name": "파세코 CAMP-27",
@@ -954,7 +1154,23 @@
     "median": 96850,
     "count": 14,
     "low": 31900,
-    "high": 129000
+    "high": 129000,
+    "list": [
+     21700,
+     22800,
+     26730,
+     31900,
+     49800,
+     79000,
+     86900,
+     106800,
+     109000,
+     119000,
+     129000,
+     149000,
+     159000,
+     189000
+    ]
    },
    "tips": [
     {
@@ -976,6 +1192,68 @@
      "slug": "home-grills-best-charcoal-grill-2"
     }
    ],
+   "chat": {
+    "slug": "home-grills-best-charcoal-grill-2",
+    "text": "캠핑용 화로대 추천해 줘",
+    "replies": [
+     {
+      "ai": "anthropic/claude-haiku-5.5",
+      "names": [
+       "코멧 아웃도어 접이식 화로대",
+       "온키친 블랙 소형",
+       "블렌드 접이식 화로대"
+      ],
+      "more": 6,
+      "borrow": false
+     },
+     {
+      "ai": "google/gemini-3.5-flash-lite",
+      "names": [
+       "솔로스토브 레인저",
+       "솔로스토브 본파이어",
+       "카고컨테이너 화로대"
+      ],
+      "more": 6,
+      "borrow": false
+     },
+     {
+      "ai": "openai/gpt-6-luna",
+      "names": [
+       "유니프레임 파이어그릴",
+       "스노우피크 화로대 M",
+       "스노우피크 화로대 S"
+      ],
+      "more": 0,
+      "borrow": false
+     },
+     {
+      "ai": "serpapi/google-ai-overview",
+      "names": [
+       "카고컨테이너 화로대",
+       "솔로스토브 본파이어",
+       "쿠디 사각 접이식 화로대"
+      ],
+      "more": 5,
+      "borrow": false
+     },
+     {
+      "ai": "serpapi/naver-ai-mode",
+      "names": [
+       "카고컨테이너 화로대",
+       "레토 이중연소 캠핑 화로대",
+       "리컬렉터 캠핑 화로대"
+      ],
+      "more": 7,
+      "borrow": false
+     },
+     {
+      "ai": "serpapi/naver-ai-overview",
+      "names": [],
+      "more": 0,
+      "borrow": false
+     }
+    ]
+   },
    "named": [
     {
      "name": "카고컨테이너 화로대",
@@ -1299,7 +1577,17 @@
     "median": 93500,
     "count": 8,
     "low": 69900,
-    "high": 108000
+    "high": 108000,
+    "list": [
+     36900,
+     59000,
+     69900,
+     89000,
+     98000,
+     108000,
+     129000,
+     159000
+    ]
    },
    "tips": [
     {
@@ -1315,6 +1603,70 @@
      "slug": "home-tools-best-cordless-drill"
     }
    ],
+   "chat": {
+    "slug": "home-tools-best-cordless-drill",
+    "text": "아파트 가정용으로 쓰기 좋은 충전식 전동 드릴 추천해 줘",
+    "replies": [
+     {
+      "ai": "anthropic/claude-haiku-5.5",
+      "names": [
+       "스위스밀리터리 SM-1200M",
+       "듀플렉스 DP-120CD",
+       "블랙앤데커 BDCDD12K"
+      ],
+      "more": 4,
+      "borrow": false
+     },
+     {
+      "ai": "google/gemini-3.5-flash-lite",
+      "names": [
+       "보쉬 GO 3",
+       "웍스 4V WX242",
+       "보쉬 12V 계열 (GSR 120 등)"
+      ],
+      "more": 2,
+      "borrow": false
+     },
+     {
+      "ai": "openai/gpt-6-luna",
+      "names": [
+       "보쉬 GSR 120-LI 세트",
+       "보쉬 GSB 12V-35"
+      ],
+      "more": 0,
+      "borrow": false
+     },
+     {
+      "ai": "serpapi/google-ai-overview",
+      "names": [
+       "보쉬 18V 충전 해머 드릴 드라이버 4.0배터리 1개 세트 비트포함 가정용 무선 전동",
+       "마끼다 18V 충전 경량 해머드릴 베이직 2.0 1팩 세트",
+       "디월트 20V 충전해머드릴 DCD806 5.0배터리 1팩 세트 무선 전동 함마드릴"
+      ],
+      "more": 2,
+      "borrow": true
+     },
+     {
+      "ai": "serpapi/naver-ai-mode",
+      "names": [
+       "나리온 무선 드라이버 가정용 12V 전동드릴 기본세트",
+       "스탠리 12V SCH10D1KA 충전 해머드릴 드라이버 120pcs 가정용 공구세트",
+       "디월트 20V 해머 드릴 DCD709N"
+      ],
+      "more": 5,
+      "borrow": false
+     },
+     {
+      "ai": "serpapi/naver-ai-overview",
+      "names": [
+       "스탠리 SBD716D1K",
+       "효자 충전 전동 드라이버 (3.6V)"
+      ],
+      "more": 0,
+      "borrow": false
+     }
+    ]
+   },
    "named": [
     {
      "name": "보쉬 GO 3",
@@ -1587,7 +1939,25 @@
     "median": 15900,
     "count": 16,
     "low": 13000,
-    "high": 19800
+    "high": 19800,
+    "list": [
+     6900,
+     9500,
+     10900,
+     12900,
+     13000,
+     13000,
+     14800,
+     14900,
+     16900,
+     18900,
+     19800,
+     19800,
+     21420,
+     24990,
+     24990,
+     34900
+    ]
    },
    "tips": [
     {
@@ -1609,6 +1979,71 @@
      "slug": "tool-kits-beginner-diyers-ko"
     }
    ],
+   "chat": {
+    "slug": "home-tools-transactional-hand-tools",
+    "text": "3만원 이하 가정용 공구 세트 추천해 줘",
+    "replies": [
+     {
+      "ai": "anthropic/claude-haiku-5.5",
+      "names": [
+       "벡스톤 가정용 다용도 공구세트 GX-01A",
+       "탐사 수공구세트 취향의시작",
+       "툴스터치 욕실주방 수전용 2종 세트"
+      ],
+      "more": 3,
+      "borrow": false
+     },
+     {
+      "ai": "google/gemini-3.5-flash-lite",
+      "names": [
+       "탐사 무선 전동 드라이버 세트 (3.7V)",
+       "루이온 C타입 전동 드라이버 올인원 공구세트",
+       "루이빌 C타입 전동 드라이버 올인원 공구세트"
+      ],
+      "more": 3,
+      "borrow": false
+     },
+     {
+      "ai": "openai/gpt-6-luna",
+      "names": [
+       "프리폼 가정용 공구세트 22P",
+       "보쉬 15P 핸드툴 세트"
+      ],
+      "more": 0,
+      "borrow": false
+     },
+     {
+      "ai": "serpapi/google-ai-overview",
+      "names": [
+       "럭키안전 툴쎈 공구세트 9P NO.85300",
+       "나리온 가정용 수공구 세트 18종 풀세트",
+       "홈어스 가정용 실속 공구세트 (12pcs)"
+      ],
+      "more": 1,
+      "borrow": false
+     },
+     {
+      "ai": "serpapi/naver-ai-mode",
+      "names": [
+       "브리사 가정용 공구 세트 수공구세트 16pcs",
+       "공구세트 가정용 수공구 전문가용 산업용 휴대용 툴세트 TS-S270",
+       "켄도 86128N"
+      ],
+      "more": 4,
+      "borrow": false
+     },
+     {
+      "ai": "serpapi/naver-ai-overview",
+      "names": [
+       "켄도 86128N",
+       "탐사 수공구세트 취향의시작",
+       "이케아 공구 세트 가정용 15종"
+      ],
+      "more": 3,
+      "borrow": false
+     }
+    ]
+   },
    "named": [
     {
      "name": "탐사 수공구세트 취향의시작",
@@ -1941,7 +2376,16 @@
     "median": 159000,
     "count": 7,
     "low": 158000,
-    "high": 438000
+    "high": 438000,
+    "list": [
+     68310,
+     93900,
+     158000,
+     159000,
+     199990,
+     438000,
+     699000
+    ]
    },
    "tips": [
     {
@@ -1963,6 +2407,71 @@
      "slug": "electronics-projectors-best-general"
     }
    ],
+   "chat": {
+    "slug": "budget-projectors-ko",
+    "text": "가성비 좋은 프로젝터는?",
+    "replies": [
+     {
+      "ai": "anthropic/claude-haiku-5.5",
+      "names": [
+       "완보 T2 Ultra 프로젝터",
+       "XGIMI MoGo 4",
+       "Hisense M2 Pro"
+      ],
+      "more": 5,
+      "borrow": false
+     },
+     {
+      "ai": "google/gemini-3.5-flash-lite",
+      "names": [
+       "뷰소닉 홈앤빔 LX60HD",
+       "마큐빅 HY310",
+       "위미어스 L1"
+      ],
+      "more": 1,
+      "borrow": false
+     },
+     {
+      "ai": "openai/gpt-6-luna",
+      "names": [
+       "뷰소닉 홈앤빔 LX60HD",
+       "Epson EpiqVision Flex CO-FH02"
+      ],
+      "more": 0,
+      "borrow": false
+     },
+     {
+      "ai": "serpapi/google-ai-overview",
+      "names": [
+       "Projector Mania PJM500F",
+       "Zeus L1300",
+       "뷰소닉 M1 MAX"
+      ],
+      "more": 3,
+      "borrow": false
+     },
+     {
+      "ai": "serpapi/naver-ai-mode",
+      "names": [
+       "반쿄 리저브 200",
+       "비비텍",
+       "엡손 라이프스튜디오 POP EF-62"
+      ],
+      "more": 7,
+      "borrow": false
+     },
+     {
+      "ai": "serpapi/naver-ai-overview",
+      "names": [
+       "오브룸 이지플레이 OV-BP13",
+       "Anker Nebula Capsule 3",
+       "XGIMI MoGo 4"
+      ],
+      "more": 1,
+      "borrow": false
+     }
+    ]
+   },
    "named": [
     {
      "name": "XGIMI MoGo 4",
@@ -2295,7 +2804,28 @@
     "median": 110400,
     "count": 19,
     "low": 78190,
-    "high": 219000
+    "high": 219000,
+    "list": [
+     23800,
+     25900,
+     58100,
+     62470,
+     75020,
+     78190,
+     78970,
+     89900,
+     91314,
+     110400,
+     119630,
+     119990,
+     189900,
+     209000,
+     219000,
+     236880,
+     276000,
+     289000,
+     449000
+    ]
    },
    "tips": [
     {
@@ -2317,6 +2847,68 @@
      "slug": "fashion-luggage-best-size-capacity"
     }
    ],
+   "chat": {
+    "slug": "fashion-luggage-best-size-capacity",
+    "text": "장기 여행용 28인치 캐리어 추천해 줘",
+    "replies": [
+     {
+      "ai": "anthropic/claude-haiku-5.5",
+      "names": [
+       "샤오미 캐리어 4세대 28인치",
+       "코르딕스 그랑",
+       "코르딕스 론"
+      ],
+      "more": 3,
+      "borrow": false
+     },
+     {
+      "ai": "google/gemini-3.5-flash-lite",
+      "names": [
+       "밤켈 아웃트래블러",
+       "브라이튼 로든",
+       "브라이튼 셀본"
+      ],
+      "more": 3,
+      "borrow": false
+     },
+     {
+      "ai": "openai/gpt-6-luna",
+      "names": [
+       "아메리칸 투어리스터 리넥스 77/28",
+       "아메리칸 투어리스터 로보텍 77/28 확장형",
+       "쌤소나이트 모디오 77/28 EXP"
+      ],
+      "more": 0,
+      "borrow": false
+     },
+     {
+      "ai": "serpapi/google-ai-overview",
+      "names": [
+       "밤켈 아웃트래블러 캐리어 81cm",
+       "리드볼트 쿼디",
+       "아메리칸투어리스터 트란토 28인치 캐리어"
+      ],
+      "more": 1,
+      "borrow": false
+     },
+     {
+      "ai": "serpapi/naver-ai-mode",
+      "names": [
+       "리드볼트 몬딱",
+       "셀본",
+       "아메리칸투어리스터 UP TO THE SKY SP"
+      ],
+      "more": 7,
+      "borrow": false
+     },
+     {
+      "ai": "serpapi/naver-ai-overview",
+      "names": [],
+      "more": 0,
+      "borrow": false
+     }
+    ]
+   },
    "named": [
     {
      "name": "브라이튼",
@@ -2654,7 +3246,35 @@
     "median": 150000,
     "count": 26,
     "low": 99900,
-    "high": 400000
+    "high": 400000,
+    "list": [
+     9900,
+     50000,
+     90000,
+     90000,
+     90000,
+     90000,
+     99900,
+     100000,
+     100000,
+     100000,
+     100000,
+     100000,
+     100000,
+     200000,
+     200000,
+     200000,
+     230000,
+     300000,
+     300000,
+     400000,
+     400000,
+     500000,
+     500000,
+     500000,
+     547320,
+     1050000
+    ]
    },
    "tips": [
     {
@@ -2676,6 +3296,72 @@
      "slug": "lightweight-strollers-travel-ko"
     }
    ],
+   "chat": {
+    "slug": "lightweight-strollers-travel-ko",
+    "text": "여행용으로 좋은 경량 유모차는?",
+    "replies": [
+     {
+      "ai": "anthropic/claude-haiku-5.5",
+      "names": [
+       "조이로 JR2",
+       "리안 그램플러스",
+       "미마 밀리"
+      ],
+      "more": 5,
+      "borrow": false
+     },
+     {
+      "ai": "google/gemini-3.5-flash-lite",
+      "names": [
+       "부가부 버터플라이",
+       "Aer+",
+       "스토케 요요"
+      ],
+      "more": 1,
+      "borrow": false
+     },
+     {
+      "ai": "openai/gpt-6-luna",
+      "names": [
+       "와이업 지니에스3",
+       "Aer+",
+       "스토케 요요5"
+      ],
+      "more": 0,
+      "borrow": false
+     },
+     {
+      "ai": "serpapi/google-ai-overview",
+      "names": [
+       "Stokke Yoyo³",
+       "Bugaboo Butterfly 2",
+       "삼천리 키즈 앨리스100"
+      ],
+      "more": 0,
+      "borrow": false
+     },
+     {
+      "ai": "serpapi/naver-ai-mode",
+      "names": [
+       "Joolz Aer 2",
+       "리안 그램플러스",
+       "조이로 JR5"
+      ],
+      "more": 3,
+      "borrow": false
+     },
+     {
+      "ai": "serpapi/naver-ai-overview",
+      "names": [
+       "쿨키즈 F1 트라이크 휴대용유모차",
+       "시크 나노5",
+       "누비 트래블러M"
+      ],
+      "more": 6,
+      "borrow": false
+     }
+    ]
+   },
    "named": [
     {
      "name": "조이로 JR2",
@@ -3021,6 +3707,72 @@
    },
    "price": null,
    "tips": [],
+   "chat": {
+    "slug": "board-games-families-kids-ko",
+    "text": "아이와 가족이 함께 즐기기 좋은 보드게임은?",
+    "replies": [
+     {
+      "ai": "anthropic/claude-haiku-5.5",
+      "names": [
+       "할리갈리",
+       "스팟 잇!",
+       "젠가"
+      ],
+      "more": 11,
+      "borrow": false
+     },
+     {
+      "ai": "google/gemini-3.5-flash-lite",
+      "names": [
+       "할리갈리",
+       "스팟 잇!",
+       "스피디컵스"
+      ],
+      "more": 6,
+      "borrow": false
+     },
+     {
+      "ai": "openai/gpt-6-luna",
+      "names": [
+       "영리한 여우",
+       "스팟 잇!",
+       "할리갈리 딜럭스"
+      ],
+      "more": 2,
+      "borrow": false
+     },
+     {
+      "ai": "serpapi/google-ai-overview",
+      "names": [
+       "스팟 잇!",
+       "할리갈리",
+       "루미큐브"
+      ],
+      "more": 15,
+      "borrow": false
+     },
+     {
+      "ai": "serpapi/naver-ai-mode",
+      "names": [
+       "루핑루이",
+       "우노",
+       "도블 포켓몬"
+      ],
+      "more": 5,
+      "borrow": false
+     },
+     {
+      "ai": "serpapi/naver-ai-overview",
+      "names": [
+       "꼬치의 달인",
+       "다빈치 코드",
+       "흔한남매 방탈출"
+      ],
+      "more": 7,
+      "borrow": false
+     }
+    ]
+   },
    "named": [
     {
      "name": "스팟 잇!",
@@ -3353,9 +4105,90 @@
     "median": 119000,
     "count": 13,
     "low": 56800,
-    "high": 169000
+    "high": 169000,
+    "list": [
+     24800,
+     25900,
+     44900,
+     56800,
+     85000,
+     119000,
+     119000,
+     149900,
+     152000,
+     169000,
+     175000,
+     199000,
+     289000
+    ]
    },
    "tips": [],
+   "chat": {
+    "slug": "electronics-speakers-best-general",
+    "text": "휴대용 블루투스 스피커 추천해 줘",
+    "replies": [
+     {
+      "ai": "anthropic/claude-haiku-5.5",
+      "names": [
+       "JBL 플립 7",
+       "비파노 HB-01",
+       "Tronsmart T8"
+      ],
+      "more": 5,
+      "borrow": false
+     },
+     {
+      "ai": "google/gemini-3.5-flash-lite",
+      "names": [
+       "JBL 플립 시리즈",
+       "JBL Flip 6",
+       "Bose SoundLink Flex"
+      ],
+      "more": 5,
+      "borrow": false
+     },
+     {
+      "ai": "openai/gpt-6-luna",
+      "names": [
+       "JBL 플립 7",
+       "JBL Charge 6",
+       "보스 사운드링크 플렉스 2세대"
+      ],
+      "more": 0,
+      "borrow": false
+     },
+     {
+      "ai": "serpapi/google-ai-overview",
+      "names": [
+       "JBL 플립 7",
+       "JBL Charge 6",
+       "소니 ULT 필드 1"
+      ],
+      "more": 4,
+      "borrow": false
+     },
+     {
+      "ai": "serpapi/naver-ai-mode",
+      "names": [
+       "마샬 엠버튼 3",
+       "JBL 플립 7",
+       "Bose SoundLink Flex"
+      ],
+      "more": 4,
+      "borrow": false
+     },
+     {
+      "ai": "serpapi/naver-ai-overview",
+      "names": [
+       "Sony SRS-XB100",
+       "BOSE 사운드링크 마이크로 2세대",
+       "마샬 월렌2"
+      ],
+      "more": 1,
+      "borrow": false
+     }
+    ]
+   },
    "named": [
     {
      "name": "JBL 플립 7",
@@ -3619,9 +4452,87 @@
     "median": 18650,
     "count": 12,
     "low": 8950,
-    "high": 27800
+    "high": 27800,
+    "list": [
+     5000,
+     5000,
+     7500,
+     8950,
+     13500,
+     14900,
+     22400,
+     26800,
+     27800,
+     39800,
+     52400,
+     139900
+    ]
    },
    "tips": [],
+   "chat": {
+    "slug": "baby-toys-best-general",
+    "text": "아기 국민 장난감 뭐 있어?",
+    "replies": [
+     {
+      "ai": "anthropic/claude-haiku-5.5",
+      "names": [
+       "타이니 러브 모빌",
+       "코니스 에듀테이블",
+       "스마트베어 튤립 사운드북"
+      ],
+      "more": 7,
+      "borrow": false
+     },
+     {
+      "ai": "google/gemini-3.5-flash-lite",
+      "names": [
+       "타이니 러브 모빌",
+       "피셔프라이스 아기체육관",
+       "블루레빗"
+      ],
+      "more": 10,
+      "borrow": true
+     },
+     {
+      "ai": "openai/gpt-6-luna",
+      "names": [
+       "오볼",
+       "스마트베어 튤립 사운드북",
+       "코니스 에듀테이블"
+      ],
+      "more": 0,
+      "borrow": false
+     },
+     {
+      "ai": "serpapi/google-ai-overview",
+      "names": [
+       "타이니러브 뉴 수더앤그루브 모빌",
+       "피셔프라이스 피아노 아기체육관",
+       "스마트베어 튤립 사운드북"
+      ],
+      "more": 6,
+      "borrow": true
+     },
+     {
+      "ai": "serpapi/naver-ai-mode",
+      "names": [
+       "리틀클라우드 흡착형 회전 딸랑이",
+       "해피플레이 아기 돌 백일 장난감",
+       "꼬꼬맘 터미타임 배밀이 장난감"
+      ],
+      "more": 2,
+      "borrow": false
+     },
+     {
+      "ai": "serpapi/naver-ai-overview",
+      "names": [
+       "꼬꼬맘"
+      ],
+      "more": 0,
+      "borrow": false
+     }
+    ]
+   },
    "named": [
     {
      "name": "코니스 에듀테이블",

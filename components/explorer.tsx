@@ -1,12 +1,13 @@
 'use client';
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import type { AiItem } from '@/lib/ai';
-import { REGIONS, findItem, findRegion, fullName, itemsIn, km, placesFor, regionsFor, type Place, type Region } from '@/lib/data';
+import { ITEMS, REGIONS, findItem, findRegion, fullName, itemsIn, km, placesFor, regionsFor, type Place, type Region } from '@/lib/data';
 import { GROUPS } from '@/lib/items.mjs';
-import { addDays, isFree, lowestFee, verdict, won } from '@/lib/verdict.mjs';
+import { breakEven, recommend } from '@/lib/recommend.mjs';
+import { addDays, feeText, isFree, lowestFee, verdict, won } from '@/lib/verdict.mjs';
 import { BuyList } from './buy-list';
-import { AskedAi, Evidence, type Total } from './evidence';
-import { FilterBar } from './filter-bar';
+import { Evidence, type Total } from './evidence';
+import { BEST, FilterBar } from './filter-bar';
 import { KoreaMap } from './korea-map';
 import { saveLoan, today } from './loans';
 import { PlaceList } from './place-list';
@@ -27,6 +28,8 @@ function fromPath(base: Sel): Sel {
 export function Explorer({ ai, total: asked, week, stale, item: item0 = 'drill', region: region0 }: { ai: Record<string, AiItem>; total: Total; week: string; stale: boolean; item?: string; region?: string }) {
   const [sel, setSel] = useState<Sel>({ item: item0, region: region0 ?? null, sido: region0 ? findRegion(region0)!.sido : null, free: false });
   const [often, setOften] = useState(false);
+  const [tab, setTab] = useState(BEST);
+  const [me, setMe] = useState<{ lat: number; lon: number } | null>(null);
   const [note, setNote] = useState('');
   const [buying, setBuying] = useState(false);
   const [all, setAll] = useState(false);
@@ -42,7 +45,13 @@ export function Explorer({ ai, total: asked, week, stale, item: item0 = 'drill',
   const count = (r: Region) => list(item.key, r.key).length;
   const places = list(item.key, sel.region ?? undefined).filter((p) => region || !sel.sido || p.regions.some((k) => findRegion(k)!.sido === sel.sido));
   const shown = sel.sido ? regions.filter((r) => r.sido === sel.sido) : [...regions].sort((a, b) => count(b) - count(a));
-  const group = GROUPS.find((g) => g.items.includes(item.key))!;
+  const fees = (k: string, r?: string) => list(k, r).map((p) => p.items[k].fee);
+  const lowOf = (k: string, r?: string) => { const n = fees(k, r).flatMap((f) => f?.per?.[0] ?? []); return n.length ? Math.min(...n) : null; };
+  // 고른 지역에 있는 물건이 먼저, 나머지는 전국 기준
+  const rankItems = (r?: string) => recommend(ITEMS.map((i) => ({ key: i.key, price: ai[i.key].price?.median ?? null, low: lowOf(i.key, r), places: list(i.key, r).length })));
+  const best = [...new Set([...(sel.region ? rankItems(sel.region) : []), ...rankItems()])].slice(0, 6);
+  const bestRegions = [...regions].sort((a, b) => (me ? km(me, a) - km(me, b) : count(b) - count(a))).slice(0, 5);
+  const brief = (k: string, r?: string) => { const n = list(k, r).length; return n ? `${n}곳, ${lowestFee(fees(k, r))}` : '없음'; };
   const nearest = (k: string, from: { lat: number; lon: number }, free = sel.free) =>
     regionsFor(k).filter((r) => list(k, r.key, free).length).sort((a, b) => km(from, a) - km(from, b))[0];
 
@@ -78,6 +87,7 @@ export function Explorer({ ai, total: asked, week, stale, item: item0 = 'drill',
     setNote('위치를 확인하고 있습니다');
     navigator.geolocation.getCurrentPosition(({ coords }) => {
       const me = { lat: coords.latitude, lon: coords.longitude }, r = nearest(item.key, me);
+      setMe(me);
       if (!r) return setNote('조건에 맞는 곳이 없습니다');
       pickRegion(r.key, `가장 가까운 곳은 ${fullName(r)}, 약 ${Math.max(1, Math.round(km(me, r)))}km입니다`);
     }, () => setNote('위치를 확인하지 못했습니다. 지역을 직접 골라 주세요'), { timeout: 8000, maximumAge: 600000 });
@@ -100,15 +110,15 @@ export function Explorer({ ai, total: asked, week, stale, item: item0 = 'drill',
       <div className="ex">
         <div className="ex-title">
           <h1>살래 말래? 동네에서 <em>빌릴지도</em></h1>
-          <p>AI에게 뭘 살지 물으면 답 {asked.answers}개 중 <a href="#ai">{asked.mentions}개만 빌리라고 합니다</a>. 사기 전에, 빌려주는 동네 공공기관부터 보세요.</p>
+          <p>사기 전에, 빌려주는 동네 공공기관부터 보세요. 사는 게 낫다면 <a href="#ai">AI {asked.panel}곳이 추천한 제품과 가격대</a>도 알려 드립니다.</p>
         </div>
 
         <div className="filters">
           <div className="tabs" role="group" aria-label="종류">
-            {GROUPS.map((g) => <button key={g.name} type="button" aria-pressed={g === group} onClick={() => g !== group && pickItem(g.items.find((k) => region && list(k, region.key).length) ?? g.items[0])}>{g.name}</button>)}
+            {[BEST, ...GROUPS.map((g) => g.name)].map((g) => <button key={g} type="button" aria-pressed={g === tab} onClick={() => setTab(g)}>{g}</button>)}
           </div>
-          <nav className="items" aria-label={`${group.name} 물건`}>
-            {group.items.map((k) => <a key={k} href={`/${k}`} onClick={soft(() => pickItem(k))} aria-current={k === item.key || undefined}>{findItem(k)!.short}</a>)}
+          <nav className="items" aria-label={`${tab} 물건`}>
+            {(tab === BEST ? (best.includes(item.key) ? best : [...best.slice(0, 5), item.key]) : GROUPS.find((g) => g.name === tab)!.items).map((k) => <a key={k} href={`/${k}`} onClick={soft(() => pickItem(k))} aria-current={k === item.key || undefined}>{findItem(k)!.short}</a>)}
           </nav>
           <div className="where">
             <span className="Input_selectWrap"><select className="Input_select" aria-label="지역" value={sel.region ?? ''} onChange={(e) => (e.target.value ? pickRegion(e.target.value) : reset())}>
@@ -126,7 +136,8 @@ export function Explorer({ ai, total: asked, week, stale, item: item0 = 'drill',
           <p className="note" role="status">{note}</p>
         </div>
 
-        <FilterBar item={item.key} region={region} regions={regions} free={sel.free} onItem={pickItem} onRegion={(k) => (k ? pickRegion(k) : reset())} onFree={() => go({ ...sel, free: !sel.free })} onLocate={locate} />
+        <FilterBar item={item.key} region={region} sidos={SIDOS.filter((s) => regions.some((r) => r.sido === s))} free={sel.free} near={!!me} bestItems={best} bestRegions={bestRegions} regionsIn={(s) => regions.filter((r) => r.sido === s)}
+          itemSub={(k) => (region && list(k, region.key).length ? brief(k, region.key) : brief(k))} regionSub={(r) => brief(item.key, r.key)} onItem={pickItem} onRegion={(k) => (k ? pickRegion(k) : reset())} onFree={() => go({ ...sel, free: !sel.free })} onLocate={locate} />
 
         <section className="panel" ref={panel} aria-label="찾은 결과">
           <div className="panel-head">
@@ -165,8 +176,9 @@ export function Explorer({ ai, total: asked, week, stale, item: item0 = 'drill',
           </div>
         </section>
       </div>
-      <AskedAi total={asked} week={week} />
-      <Evidence item={item} data={info} week={week} rent={places.length ? rent : '없음'} low={lows.length ? Math.min(...lows) : null} where={region ? fullName(region) : sel.sido ?? '전국'} />
+      <Evidence item={item} data={info} total={asked} week={week} rent={places.length ? rent : '없음'} low={lows.length ? Math.min(...lows) : null} turn={breakEven(info.price?.median ?? null, known)}
+        best={places[0] ? { place: places[0].name, where: fullName(region ?? findRegion(places[0].regions[0])!), fee: places[0].items[item.key].fee ? feeText(places[0].items[item.key].fee) : '요금은 전화로 확인', days: places[0].days } : null}
+        onBuy={() => { setBuying(true); setAll(false); panel.current?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }} />
     </>
   );
 }

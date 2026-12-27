@@ -84,6 +84,19 @@ test('살 제품은 이번 주에 나온 것만 4주 횟수 순으로', () => {
   assert.equal(p.of, 4);
   assert.deepEqual(p.list.map((x) => [x.name, x.month, x.now, x.ai, x.trend]), [['나', 3, 1, 1, null], ['가', 1, 1, 1, 'new']]);
 });
+test('추천은 아끼는 돈과 빌릴 곳의 수로 정한다', async () => {
+  const { recommend, breakEven } = await import('../lib/recommend.mjs');
+  const x = (key, price, low, places) => ({ key, price, low, places });
+  assert.deepEqual(recommend([x('값모름', null, 0, 9), x('한곳', 90000, 0, 1), x('많음', 90000, 0, 100), x('없음', 90000, 0, 0), x('비쌈', 5000, 9000, 50)]), ['많음', '한곳', '비쌈', '값모름']);
+  assert.equal(breakEven(159000, { per: [0, 10000] }), 16);
+  assert.equal(breakEven(159000, { per: [0, 0] }), null);
+  assert.equal(breakEven(null, { per: [0, 1000] }), null);
+});
+test('대화에는 이번 주 답만, 먼저 말한 이름부터', async () => {
+  const { chatOf } = await import('../lib/genrank-core.mjs');
+  const a = (week_start, rank) => ({ status: 'ok', week_start, model_id: 'm', response_text: '이웃에게 빌려 쓰세요.', entities: [{ slug: 'b', name: 'B', rank: 2 }, { slug: 'a', name: 'A', rank }] });
+  assert.deepEqual(chatOf({ week_start: 'w', question: { slug: 'q', text: '?' }, responses: [a('w', 1), a('old', 1)] }, 'w').replies, [{ ai: 'm', names: ['A', 'B'], more: 0, borrow: true }]);
+});
 test('오름세는 한 번 넘게 차이 날 때만 말한다', () => {
   assert.equal(trendOf(6, 16), 'up');
   assert.equal(trendOf(2, 12), 'down');
