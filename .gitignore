@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+node_modules/
+.next/
+.vercel/
+next-env.d.ts
+*.tsbuildinfo
+.DS_Store
+
+# 공개하지 않는 공모전 조사와 작업 메모
+01-hackathon-brief.md
+02-analysis-report.html
+docs/

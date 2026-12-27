@@ -1,0 +1,2294 @@
+{
+ "week": "2026-12-27",
+ "answers": 120,
+ "mentions": 3,
+ "items": {
+  "tent": {
+   "questions": [
+    {
+     "slug": "sports-camping-best-general",
+     "text": "캠핑 텐트 브랜드 추천해 줘",
+     "answers": 6
+    }
+   ],
+   "answers": 6,
+   "mentions": [],
+   "price": null,
+   "named": [
+    {
+     "name": "노스피크",
+     "slug": "노스피크",
+     "answers": 4
+    },
+    {
+     "name": "Hilleberg",
+     "slug": "hilleberg-2",
+     "answers": 4
+    },
+    {
+     "name": "코베아",
+     "slug": "코베아",
+     "answers": 3
+    },
+    {
+     "name": "스노우피크",
+     "slug": "스노우피크",
+     "answers": 3
+    },
+    {
+     "name": "네이처하이크",
+     "slug": "네이처하이크",
+     "answers": 3
+    },
+    {
+     "name": "콜맨",
+     "slug": "콜맨",
+     "answers": 2
+    },
+    {
+     "name": "미니멀웍스",
+     "slug": "미니멀웍스",
+     "answers": 2
+    },
+    {
+     "name": "빈슨",
+     "slug": "빈슨",
+     "answers": 1
+    },
+    {
+     "name": "쿠디",
+     "slug": "쿠디",
+     "answers": 1
+    },
+    {
+     "name": "카즈미",
+     "slug": "카즈미",
+     "answers": 1
+    },
+    {
+     "name": "코디악",
+     "slug": "코디악",
+     "answers": 1
+    },
+    {
+     "name": "DXZ",
+     "slug": "dxz",
+     "answers": 1
+    },
+    {
+     "name": "스프링바",
+     "slug": "스프링바",
+     "answers": 1
+    },
+    {
+     "name": "아이순스",
+     "slug": "아이순스",
+     "answers": 1
+    },
+    {
+     "name": "제잇아츠",
+     "slug": "제잇아츠",
+     "answers": 1
+    },
+    {
+     "name": "헬스포츠",
+     "slug": "헬스포츠",
+     "answers": 1
+    },
+    {
+     "name": "Nemo",
+     "slug": "nemo-2",
+     "answers": 1
+    },
+    {
+     "name": "스노우라인",
+     "slug": "스노우라인",
+     "answers": 1
+    },
+    {
+     "name": "어반사이드",
+     "slug": "어반사이드",
+     "answers": 1
+    },
+    {
+     "name": "패스트캠프",
+     "slug": "패스트캠프",
+     "answers": 1
+    },
+    {
+     "name": "아이언메이드",
+     "slug": "아이언메이드",
+     "answers": 1
+    },
+    {
+     "name": "Corani",
+     "slug": "corani",
+     "answers": 1
+    },
+    {
+     "name": "TENPLAY AIR",
+     "slug": "tenplay-air",
+     "answers": 1
+    },
+    {
+     "name": "노마드 (캠핑 브랜드)",
+     "slug": "노마드-캠핑-브랜드",
+     "answers": 1
+    }
+   ]
+  },
+  "camping-chair": {
+   "questions": [
+    {
+     "slug": "sports-camping-best-general-2",
+     "text": "가볍고 튼튼한 캠핑 의자 추천해 줘",
+     "answers": 6
+    }
+   ],
+   "answers": 6,
+   "mentions": [],
+   "price": {
+    "median": 38000,
+    "count": 7
+   },
+   "named": [
+    {
+     "name": "헬리녹스 체어원",
+     "slug": "헬리녹스-체어원",
+     "answers": 3
+    },
+    {
+     "name": "헬리녹스 선셋체어 re",
+     "slug": "헬리녹스-선셋체어-re",
+     "answers": 2
+    },
+    {
+     "name": "카즈미",
+     "slug": "카즈미",
+     "answers": 1
+    },
+    {
+     "name": "선셋체어",
+     "slug": "선셋체어",
+     "answers": 1
+    },
+    {
+     "name": "스노우라인",
+     "slug": "스노우라인",
+     "answers": 1
+    },
+    {
+     "name": "네이처하이크",
+     "slug": "네이처하이크",
+     "answers": 1
+    },
+    {
+     "name": "콜맨 릴렉스 폴딩",
+     "slug": "콜맨-릴렉스-폴딩",
+     "answers": 1
+    },
+    {
+     "name": "폴라리스 실렌티움",
+     "slug": "폴라리스-실렌티움",
+     "answers": 1
+    },
+    {
+     "name": "네이처하이크 문체어",
+     "slug": "네이처하이크-문체어",
+     "answers": 1
+    },
+    {
+     "name": "로티캠프 MC-111",
+     "slug": "로티캠프-mc-111",
+     "answers": 1
+    },
+    {
+     "name": "캠프텐버 릴렉스 체어",
+     "slug": "캠프텐버-릴렉스-체어",
+     "answers": 1
+    },
+    {
+     "name": "브리즈피크 그라운드체어",
+     "slug": "브리즈피크-그라운드체어",
+     "answers": 1
+    },
+    {
+     "name": "콜맨 컴팩트 폴딩 체어",
+     "slug": "콜맨-컴팩트-폴딩-체어",
+     "answers": 1
+    },
+    {
+     "name": "헬리녹스 그라운드 체어",
+     "slug": "헬리녹스-그라운드-체어",
+     "answers": 1
+    },
+    {
+     "name": "헬리녹스 체어원 클래식",
+     "slug": "헬리녹스-체어원-클래식",
+     "answers": 1
+    },
+    {
+     "name": "브리즈피크 파우치형 의자",
+     "slug": "브리즈피크-파우치형-의자",
+     "answers": 1
+    },
+    {
+     "name": "헬리녹스 체어 제로 LT",
+     "slug": "헬리녹스-체어-제로-lt",
+     "answers": 1
+    },
+    {
+     "name": "헬리녹스 체어원 (re)",
+     "slug": "헬리녹스-체어원-re",
+     "answers": 1
+    },
+    {
+     "name": "스노우라인 라세체어 라이트",
+     "slug": "스노우라인-라세체어-라이트",
+     "answers": 1
+    },
+    {
+     "name": "레오앤코 초경량 접이식 의자",
+     "slug": "레오앤코-초경량-접이식-의자",
+     "answers": 1
+    },
+    {
+     "name": "스노우라인 라세 체어 플러스",
+     "slug": "스노우라인-라세-체어-플러스",
+     "answers": 1
+    },
+    {
+     "name": "네이처하이크 경량/접이식 체어",
+     "slug": "네이처하이크-경량-접이식-체어",
+     "answers": 1
+    },
+    {
+     "name": "데카트론 퀘차 로우체어 100",
+     "slug": "데카트론-퀘차-로우체어-100",
+     "answers": 1
+    },
+    {
+     "name": "마운트리버 투스텝 와이드 체어",
+     "slug": "마운트리버-투스텝-와이드-체어",
+     "answers": 1
+    },
+    {
+     "name": "브리즈피크 그라운드체어 1세대",
+     "slug": "브리즈피크-그라운드체어-1세대",
+     "answers": 1
+    },
+    {
+     "name": "원스위크라이프 백패킹 컴팩트 체어",
+     "slug": "원스위크라이프-백패킹-컴팩트-체어",
+     "answers": 1
+    },
+    {
+     "name": "코베아 리클라이너 릴렉스 체어 050",
+     "slug": "코베아-리클라이너-릴렉스-체어-050",
+     "answers": 1
+    },
+    {
+     "name": "몬테라 CVT2 체어 캠핑 경량 의자 각도조절",
+     "slug": "몬테라-cvt2-체어-캠핑-경량-의자-각도조절",
+     "answers": 1
+    },
+    {
+     "name": "원스위크라이프 백패킹 경량 스틸 체어 2개 세트",
+     "slug": "원스위크라이프-백패킹-경량-스틸-체어-2개-세트",
+     "answers": 1
+    },
+    {
+     "name": "몬테라 CVT2 캠핑체어 경량 각도조절 캠핑 차박 백패킹 체어 S",
+     "slug": "몬테라-cvt2-캠핑체어-경량-각도조절-캠핑-차박-백패킹-체어-s",
+     "answers": 1
+    },
+    {
+     "name": "폴라리스 캠핑의자 G1 릴렉스 체어 그라운드 휴대용 의자 경량 등받이 좌식",
+     "slug": "폴라리스-캠핑의자-g1-릴렉스-체어-그라운드-휴대용-의자-경량-등받이-좌식",
+     "answers": 1
+    },
+    {
+     "name": "매드독캠프 캠핑 릴렉스 경량체어 카몬 UP 70프레임 내하중 180kg 탄베이지",
+     "slug": "매드독캠프-캠핑-릴렉스-경량체어-카몬-up-70프레임-내하중-180kg-탄베이지",
+     "answers": 1
+    }
+   ]
+  },
+  "camping-heater": {
+   "questions": [
+    {
+     "slug": "sports-camping-best-general-3",
+     "text": "동계 캠핑용 난로 추천해 줘",
+     "answers": 6
+    }
+   ],
+   "answers": 6,
+   "mentions": [],
+   "price": null,
+   "named": [
+    {
+     "name": "파세코 CAMP-27",
+     "slug": "파세코-camp-27",
+     "answers": 3
+    },
+    {
+     "name": "파세코 CAMP-25S",
+     "slug": "파세코-camp-25s",
+     "answers": 3
+    },
+    {
+     "name": "KS-67H",
+     "slug": "ks-67h",
+     "answers": 2
+    },
+    {
+     "name": "코베아 큐빅 히터",
+     "slug": "코베아-큐빅-히터",
+     "answers": 2
+    },
+    {
+     "name": "토요토미 옴니230",
+     "slug": "토요토미-옴니230",
+     "answers": 2
+    },
+    {
+     "name": "신일 SFH-1200IR",
+     "slug": "신일-sfh-1200ir",
+     "answers": 2
+    },
+    {
+     "name": "알파카 포터블",
+     "slug": "알파카-포터블",
+     "answers": 1
+    },
+    {
+     "name": "로요토미 LC류",
+     "slug": "로요토미-lc류",
+     "answers": 1
+    },
+    {
+     "name": "알파카 TS-77A",
+     "slug": "알파카-ts-77a",
+     "answers": 1
+    },
+    {
+     "name": "알파카 TS-88S",
+     "slug": "알파카-ts-88s",
+     "answers": 1
+    },
+    {
+     "name": "파세코 P-8000",
+     "slug": "파세코-p-8000",
+     "answers": 1
+    },
+    {
+     "name": "메세타 앤트 화목난로",
+     "slug": "메세타-앤트-화목난로",
+     "answers": 1
+    },
+    {
+     "name": "위너웰 노매드 뷰 M",
+     "slug": "위너웰-노매드-뷰-m",
+     "answers": 1
+    },
+    {
+     "name": "파세코 CAMP-25",
+     "slug": "파세코-camp-25",
+     "answers": 1
+    },
+    {
+     "name": "코베아 큐빅 ODS 히터",
+     "slug": "코베아-큐빅-ods-히터",
+     "answers": 1
+    },
+    {
+     "name": "신일 SFH-C304DMA",
+     "slug": "신일-sfh-c304dma",
+     "answers": 1
+    },
+    {
+     "name": "신일 팬히터 SFH-1200",
+     "slug": "신일-팬히터-sfh-1200",
+     "answers": 1
+    },
+    {
+     "name": "이와타니 CB-STV-MYD2",
+     "slug": "이와타니-cb-stv-myd2",
+     "answers": 1
+    },
+    {
+     "name": "신일전자 SFH-CJ2600SV",
+     "slug": "신일전자-sfh-cj2600sv",
+     "answers": 1
+    },
+    {
+     "name": "파세코 CAMP-10 선셋 PRO",
+     "slug": "파세코-camp-10-선셋-pro",
+     "answers": 1
+    },
+    {
+     "name": "파세코 CAMP-10 SUNSET",
+     "slug": "파세코-camp-10-sunset",
+     "answers": 1
+    },
+    {
+     "name": "신일 부탄 가스난로 경량 미니 히터",
+     "slug": "신일-부탄-가스난로-경량-미니-히터",
+     "answers": 1
+    },
+    {
+     "name": "코베아 파워센스 가스히터 KGH-2006BK",
+     "slug": "코베아-파워센스-가스히터-kgh-2006bk",
+     "answers": 1
+    },
+    {
+     "name": "Shinil Fan Heater 1200 series",
+     "slug": "shinil-fan-heater-1200-series",
+     "answers": 1
+    }
+   ]
+  },
+  "fire-pit": {
+   "questions": [
+    {
+     "slug": "home-grills-best-charcoal-grill-2",
+     "text": "캠핑용 화로대 추천해 줘",
+     "answers": 6
+    }
+   ],
+   "answers": 6,
+   "mentions": [],
+   "price": {
+    "median": 96850,
+    "count": 14
+   },
+   "named": [
+    {
+     "name": "카고컨테이너 화로대",
+     "slug": "카고컨테이너-화로대",
+     "answers": 3
+    },
+    {
+     "name": "솔로스토브 본파이어",
+     "slug": "솔로스토브-본파이어",
+     "answers": 2
+    },
+    {
+     "name": "코멧 아웃도어 접이식 화로대",
+     "slug": "코멧-아웃도어-접이식-화로대",
+     "answers": 2
+    },
+    {
+     "name": "파이어네이도",
+     "slug": "파이어네이도",
+     "answers": 1
+    },
+    {
+     "name": "묠니르 화로대",
+     "slug": "묠니르-화로대",
+     "answers": 1
+    },
+    {
+     "name": "쿠디 파이어모프",
+     "slug": "쿠디-파이어모프",
+     "answers": 1
+    },
+    {
+     "name": "벤딕트 파이로엑스",
+     "slug": "벤딕트-파이로엑스",
+     "answers": 1
+    },
+    {
+     "name": "솔로스토브 레인저",
+     "slug": "솔로스토브-레인저",
+     "answers": 1
+    },
+    {
+     "name": "온키친 블랙 대형",
+     "slug": "온키친-블랙-대형",
+     "answers": 1
+    },
+    {
+     "name": "온키친 블랙 소형",
+     "slug": "온키친-블랙-소형",
+     "answers": 1
+    },
+    {
+     "name": "카릭스 벌컨 26",
+     "slug": "카릭스-벌컨-26",
+     "answers": 1
+    },
+    {
+     "name": "카르닉 육각 화로대",
+     "slug": "카르닉-육각-화로대",
+     "answers": 1
+    },
+    {
+     "name": "IGT 미니 화로대",
+     "slug": "igt-미니-화로대",
+     "answers": 1
+    },
+    {
+     "name": "리컬렉터 캠핑 화로대",
+     "slug": "리컬렉터-캠핑-화로대",
+     "answers": 1
+    },
+    {
+     "name": "블렌드 접이식 화로대",
+     "slug": "블렌드-접이식-화로대",
+     "answers": 1
+    },
+    {
+     "name": "스노우피크 화로대 M",
+     "slug": "스노우피크-화로대-m",
+     "answers": 1
+    },
+    {
+     "name": "스노우피크 화로대 S",
+     "slug": "스노우피크-화로대-s",
+     "answers": 1
+    },
+    {
+     "name": "영데코 접이식 화로대",
+     "slug": "영데코-접이식-화로대",
+     "answers": 1
+    },
+    {
+     "name": "유니프레임 파이어그릴",
+     "slug": "유니프레임-파이어그릴",
+     "answers": 1
+    },
+    {
+     "name": "밥캠핑 엑스그릴 접이식",
+     "slug": "밥캠핑-엑스그릴-접이식",
+     "answers": 1
+    },
+    {
+     "name": "영라이즌 접이식 화로대",
+     "slug": "영라이즌-접이식-화로대",
+     "answers": 1
+    },
+    {
+     "name": "카밀라이트 육각 화로대",
+     "slug": "카밀라이트-육각-화로대",
+     "answers": 1
+    },
+    {
+     "name": "캠프파이어 메쉬 화로대",
+     "slug": "캠프파이어-메쉬-화로대",
+     "answers": 1
+    },
+    {
+     "name": "캠핑투게더 카시오페아 L",
+     "slug": "캠핑투게더-카시오페아-l",
+     "answers": 1
+    },
+    {
+     "name": "쿠디 사각 접이식 화로대",
+     "slug": "쿠디-사각-접이식-화로대",
+     "answers": 1
+    },
+    {
+     "name": "휘케이 육각 화로대 세트",
+     "slug": "휘케이-육각-화로대-세트",
+     "answers": 1
+    },
+    {
+     "name": "레토 이중연소 캠핑 화로대",
+     "slug": "레토-이중연소-캠핑-화로대",
+     "answers": 1
+    },
+    {
+     "name": "코베아 헥사 아이언 화로대",
+     "slug": "코베아-헥사-아이언-화로대",
+     "answers": 1
+    },
+    {
+     "name": "노마드레스트 접이식 화목난로형",
+     "slug": "노마드레스트-접이식-화목난로형",
+     "answers": 1
+    },
+    {
+     "name": "레토 파이어핏 LCP-FP08",
+     "slug": "레토-파이어핏-lcp-fp08",
+     "answers": 1
+    },
+    {
+     "name": "레토 오픈뷰 접이식 사각 화로대",
+     "slug": "레토-오픈뷰-접이식-사각-화로대",
+     "answers": 1
+    },
+    {
+     "name": "콜맨 파이어디스크 솔로 30cm",
+     "slug": "콜맨-파이어디스크-솔로-30cm",
+     "answers": 1
+    },
+    {
+     "name": "로티캠프 불멍 바베큐그릴 캠핑 화로대",
+     "slug": "로티캠프-불멍-바베큐그릴-캠핑-화로대",
+     "answers": 1
+    },
+    {
+     "name": "코베아 035 STS 이중연소 화로대",
+     "slug": "코베아-035-sts-이중연소-화로대",
+     "answers": 1
+    },
+    {
+     "name": "핑고 화로대 캠핑화로대 접이식 특대형 바베큐그릴",
+     "slug": "핑고-화로대-캠핑화로대-접이식-특대형-바베큐그릴",
+     "answers": 1
+    }
+   ]
+  },
+  "drill": {
+   "questions": [
+    {
+     "slug": "home-tools-best-cordless-drill",
+     "text": "아파트 가정용으로 쓰기 좋은 충전식 전동 드릴 추천해 줘",
+     "answers": 6
+    }
+   ],
+   "answers": 6,
+   "mentions": [
+    {
+     "slug": "home-tools-best-cordless-drill",
+     "model": "Google AI Overviews",
+     "quote": "드물게 큰 구멍을 뚫어야 한다면 무리해서 고가 장비를 사기보다 주민센터(행정복지센터)의 무료 공구 대여 서비스를 통해 유선 로터리 해머드릴을 빌려 쓰시는 것을 추천합니다."
+    }
+   ],
+   "price": {
+    "median": 93500,
+    "count": 8
+   },
+   "named": [
+    {
+     "name": "보쉬 GO 3",
+     "slug": "보쉬-go-3",
+     "answers": 1
+    },
+    {
+     "name": "우스틴스 TCR300",
+     "slug": "우스틴스-tcr300",
+     "answers": 1
+    },
+    {
+     "name": "웍스 4V WX242",
+     "slug": "웍스-4v-wx242",
+     "answers": 1
+    },
+    {
+     "name": "듀플렉스 DP-120CD",
+     "slug": "듀플렉스-dp-120cd",
+     "answers": 1
+    },
+    {
+     "name": "보쉬 GSB 120-LI",
+     "slug": "보쉬-gsb-120-li",
+     "answers": 1
+    },
+    {
+     "name": "보쉬 GSB 12V-35",
+     "slug": "보쉬-gsb-12v-35",
+     "answers": 1
+    },
+    {
+     "name": "스탠리 SBD716D1K",
+     "slug": "스탠리-sbd716d1k",
+     "answers": 1
+    },
+    {
+     "name": "블랙앤데커 BDCDD12K",
+     "slug": "블랙앤데커-bdcdd12k",
+     "answers": 1
+    },
+    {
+     "name": "스매쉬 SMH18LiK-2",
+     "slug": "스매쉬-smh18lik-2",
+     "answers": 1
+    },
+    {
+     "name": "툴앤툴 TNT-REX18S",
+     "slug": "툴앤툴-tnt-rex18s",
+     "answers": 1
+    },
+    {
+     "name": "나리온 21V 해머 드라이버",
+     "slug": "나리온-21v-해머-드라이버",
+     "answers": 1
+    },
+    {
+     "name": "보쉬 GSR 120-LI 세트",
+     "slug": "보쉬-gsr-120-li-세트",
+     "answers": 1
+    },
+    {
+     "name": "스위스밀리터리 SM-1200M",
+     "slug": "스위스밀리터리-sm-1200m",
+     "answers": 1
+    },
+    {
+     "name": "효자 충전 전동 드라이버 (3.6V)",
+     "slug": "효자-충전-전동-드라이버-3-6v",
+     "answers": 1
+    },
+    {
+     "name": "디월트 20V 해머 드릴 DCD709N",
+     "slug": "디월트-20v-해머-드릴-dcd709n",
+     "answers": 1
+    },
+    {
+     "name": "마끼다 10.8V/12V 해머드릴 세트",
+     "slug": "마끼다-10-8v-12v-해머드릴-세트",
+     "answers": 1
+    },
+    {
+     "name": "보쉬 12V 계열 (GSR 120 등)",
+     "slug": "보쉬-12v-계열-gsr-120-등",
+     "answers": 1
+    },
+    {
+     "name": "샤오미 3.6V MJDDLSD001QW",
+     "slug": "샤오미-3-6v-mjddlsd001qw",
+     "answers": 1
+    },
+    {
+     "name": "툴앤툴 21V 충전식 전동드릴 수공구세트 80P",
+     "slug": "툴앤툴-21v-충전식-전동드릴-수공구세트-80p",
+     "answers": 1
+    },
+    {
+     "name": "나리온 무선 드라이버 가정용 12V 전동드릴 기본세트",
+     "slug": "나리온-무선-드라이버-가정용-12v-전동드릴-기본세트",
+     "answers": 1
+    },
+    {
+     "name": "효자 전동드릴 21V 무선 충전 해머 드라이버 가정용",
+     "slug": "효자-전동드릴-21v-무선-충전-해머-드라이버-가정용",
+     "answers": 1
+    },
+    {
+     "name": "마끼다 18V 충전 경량 해머드릴 베이직 2.0 1팩 세트",
+     "slug": "마끼다-18v-충전-경량-해머드릴-베이직-2-0-1팩-세트",
+     "answers": 1
+    },
+    {
+     "name": "계양전기 전문작업용 충전함마드릴 18V충전드릴세트 18BL-W(2.0)",
+     "slug": "계양전기-전문작업용-충전함마드릴-18v충전드릴세트-18bl-w-2-0",
+     "answers": 1
+    },
+    {
+     "name": "솔리드 충전 전동 드라이버 드릴 가정용 미니 소형 무선 세트 스크류 S-MD40",
+     "slug": "솔리드-충전-전동-드라이버-드릴-가정용-미니-소형-무선-세트-스크류-s-md40",
+     "answers": 1
+    },
+    {
+     "name": "디월트 20V 충전해머드릴 DCD806 5.0배터리 1팩 세트 무선 전동 함마드릴",
+     "slug": "디월트-20v-충전해머드릴-dcd806-5-0배터리-1팩-세트-무선-전동-함마드릴",
+     "answers": 1
+    },
+    {
+     "name": "스탠리 12V SCH10D1KA 충전 해머드릴 드라이버 120pcs 가정용 공구세트",
+     "slug": "스탠리-12v-sch10d1ka-충전-해머드릴-드라이버-120pcs-가정용-공구세트",
+     "answers": 1
+    },
+    {
+     "name": "보쉬 18V 충전 해머 드릴 드라이버 4.0배터리 1개 세트 비트포함 가정용 무선 전동",
+     "slug": "보쉬-18v-충전-해머-드릴-드라이버-4-0배터리-1개-세트-비트포함-가정용-무선-전동",
+     "answers": 1
+    },
+    {
+     "name": "보쉬 전동드릴 충전 무선 임팩 가정용 드라이버 세트 해머드릴 GSB 18V-25 고속충전",
+     "slug": "보쉬-전동드릴-충전-무선-임팩-가정용-드라이버-세트-해머드릴-gsb-18v-25-고속충전",
+     "answers": 1
+    },
+    {
+     "name": "툴박스 20V 충전 전동드릴 해머 드라이버 렌치 가정용 공구세트 배터리2개 T-7718S",
+     "slug": "툴박스-20v-충전-전동드릴-해머-드라이버-렌치-가정용-공구세트-배터리2개-t-7718s",
+     "answers": 1
+    }
+   ]
+  },
+  "tool-set": {
+   "questions": [
+    {
+     "slug": "home-tools-transactional-hand-tools",
+     "text": "3만원 이하 가정용 공구 세트 추천해 줘",
+     "answers": 6
+    },
+    {
+     "slug": "tool-kits-beginner-diyers-ko",
+     "text": "DIY 초보자에게 좋은 공구 세트는?",
+     "answers": 6
+    }
+   ],
+   "answers": 12,
+   "mentions": [],
+   "price": {
+    "median": 15900,
+    "count": 16
+   },
+   "named": [
+    {
+     "name": "탐사 수공구세트 취향의시작",
+     "slug": "탐사-수공구세트-취향의시작",
+     "answers": 3
+    },
+    {
+     "name": "Bosch",
+     "slug": "bosch-2",
+     "answers": 2
+    },
+    {
+     "name": "보쉬 GO 3",
+     "slug": "보쉬-go-3",
+     "answers": 2
+    },
+    {
+     "name": "켄도 86128N",
+     "slug": "켄도-86128n",
+     "answers": 2
+    },
+    {
+     "name": "웍스",
+     "slug": "웍스",
+     "answers": 1
+    },
+    {
+     "name": "탐사",
+     "slug": "탐사",
+     "answers": 1
+    },
+    {
+     "name": "토탈",
+     "slug": "토탈",
+     "answers": 1
+    },
+    {
+     "name": "스마토",
+     "slug": "스마토",
+     "answers": 1
+    },
+    {
+     "name": "유스툴",
+     "slug": "유스툴",
+     "answers": 1
+    },
+    {
+     "name": "홈어스",
+     "slug": "홈어스",
+     "answers": 1
+    },
+    {
+     "name": "라온누리",
+     "slug": "라온누리",
+     "answers": 1
+    },
+    {
+     "name": "하이브로",
+     "slug": "하이브로",
+     "answers": 1
+    },
+    {
+     "name": "캔도 공구세트 라인업",
+     "slug": "캔도-공구세트-라인업",
+     "answers": 1
+    },
+    {
+     "name": "툴박스 T-7718S",
+     "slug": "툴박스-t-7718s",
+     "answers": 1
+    },
+    {
+     "name": "보쉬 15P 핸드툴 세트",
+     "slug": "보쉬-15p-핸드툴-세트",
+     "answers": 1
+    },
+    {
+     "name": "보쉬 가정용 수공구 세트",
+     "slug": "보쉬-가정용-수공구-세트",
+     "answers": 1
+    },
+    {
+     "name": "샤오미 미지아 무선 드릴",
+     "slug": "샤오미-미지아-무선-드릴",
+     "answers": 1
+    },
+    {
+     "name": "스마토 TS41B 공구세트",
+     "slug": "스마토-ts41b-공구세트",
+     "answers": 1
+    },
+    {
+     "name": "스탠리 68PCS 수공구세트",
+     "slug": "스탠리-68pcs-수공구세트",
+     "answers": 1
+    },
+    {
+     "name": "스탠리 STHT80960 세트",
+     "slug": "스탠리-stht80960-세트",
+     "answers": 1
+    },
+    {
+     "name": "토네 비트라쳇 세트 BRS20",
+     "slug": "토네-비트라쳇-세트-brs20",
+     "answers": 1
+    },
+    {
+     "name": "프리폼 가정용 공구세트 22P",
+     "slug": "프리폼-가정용-공구세트-22p",
+     "answers": 1
+    },
+    {
+     "name": "이케아 공구 세트 가정용 15종",
+     "slug": "이케아-공구-세트-가정용-15종",
+     "answers": 1
+    },
+    {
+     "name": "종원 실속형 가정용 수공구 세트",
+     "slug": "종원-실속형-가정용-수공구-세트",
+     "answers": 1
+    },
+    {
+     "name": "보쉬 가정용 108pcs 공구세트",
+     "slug": "보쉬-가정용-108pcs-공구세트",
+     "answers": 1
+    },
+    {
+     "name": "이케아(IKEA) FIXA 시리즈",
+     "slug": "이케아-ikea-fixa-시리즈",
+     "answers": 1
+    },
+    {
+     "name": "켄도 3종 플라이어세트 85101",
+     "slug": "켄도-3종-플라이어세트-85101",
+     "answers": 1
+    },
+    {
+     "name": "Hi-Spec DIY 24개 세트",
+     "slug": "hi-spec-diy-24개-세트",
+     "answers": 1
+    },
+    {
+     "name": "툴스터치 욕실주방 수전용 2종 세트",
+     "slug": "툴스터치-욕실주방-수전용-2종-세트",
+     "answers": 1
+    },
+    {
+     "name": "스탠리 수공구세트 STHT0-75949",
+     "slug": "스탠리-수공구세트-stht0-75949",
+     "answers": 1
+    },
+    {
+     "name": "나리온 가정용 수공구 세트 18종 풀세트",
+     "slug": "나리온-가정용-수공구-세트-18종-풀세트",
+     "answers": 1
+    },
+    {
+     "name": "벡스톤 가정용 다용도 공구세트 GX-01A",
+     "slug": "벡스톤-가정용-다용도-공구세트-gx-01a",
+     "answers": 1
+    },
+    {
+     "name": "탐사 무선 전동 드라이버 세트 (3.7V)",
+     "slug": "탐사-무선-전동-드라이버-세트-3-7v",
+     "answers": 1
+    },
+    {
+     "name": "홈어스 가정용 실속 공구세트 (12pcs)",
+     "slug": "홈어스-가정용-실속-공구세트-12pcs",
+     "answers": 1
+    },
+    {
+     "name": "럭키안전 툴쎈 공구세트 9P NO.85300",
+     "slug": "럭키안전-툴쎈-공구세트-9p-no-85300",
+     "answers": 1
+    },
+    {
+     "name": "루이빌 C타입 전동 드라이버 올인원 공구세트",
+     "slug": "루이빌-c타입-전동-드라이버-올인원-공구세트",
+     "answers": 1
+    },
+    {
+     "name": "루이온 C타입 전동 드라이버 올인원 공구세트",
+     "slug": "루이온-c타입-전동-드라이버-올인원-공구세트",
+     "answers": 1
+    },
+    {
+     "name": "브리사 가정용 공구 세트 수공구세트 16pcs",
+     "slug": "브리사-가정용-공구-세트-수공구세트-16pcs",
+     "answers": 1
+    },
+    {
+     "name": "IKEA TRIXIG 트릭시그 공구세트 15종",
+     "slug": "ikea-trixig-트릭시그-공구세트-15종",
+     "answers": 1
+    },
+    {
+     "name": "이노툴즈 19종 미니 수공구세트 INNT-H19",
+     "slug": "이노툴즈-19종-미니-수공구세트-innt-h19",
+     "answers": 1
+    }
+   ]
+  },
+  "projector": {
+   "questions": [
+    {
+     "slug": "budget-projectors-ko",
+     "text": "가성비 좋은 프로젝터는?",
+     "answers": 6
+    },
+    {
+     "slug": "electronics-projectors-best-general",
+     "text": "자취방에서 쓰기 좋은 빔프로젝터 추천해 줘",
+     "answers": 6
+    },
+    {
+     "slug": "portable-mini-projectors-camping-travel-ko",
+     "text": "캠핑이나 여행에 들고 가기 좋은 미니 프로젝터는?",
+     "answers": 6
+    }
+   ],
+   "answers": 18,
+   "mentions": [],
+   "price": {
+    "median": 159000,
+    "count": 7
+   },
+   "named": [
+    {
+     "name": "XGIMI MoGo 4",
+     "slug": "xgimi-mogo-4",
+     "answers": 7
+    },
+    {
+     "name": "Samsung The Freestyle 2nd Gen",
+     "slug": "samsung-the-freestyle-2nd-gen",
+     "answers": 4
+    },
+    {
+     "name": "NICESUN",
+     "slug": "nicesun",
+     "answers": 3
+    },
+    {
+     "name": "BIKASU 미니빔",
+     "slug": "bikasu-미니빔",
+     "answers": 3
+    },
+    {
+     "name": "뷰소닉 홈앤빔 LX60HD",
+     "slug": "뷰소닉-홈앤빔-lx60hd",
+     "answers": 3
+    },
+    {
+     "name": "Anker Nebula Capsule 3",
+     "slug": "anker-nebula-capsule-3-2",
+     "answers": 3
+    },
+    {
+     "name": "저스 미니빔",
+     "slug": "저스-미니빔",
+     "answers": 2
+    },
+    {
+     "name": "마큐빅 HY310",
+     "slug": "마큐빅-hy310",
+     "answers": 2
+    },
+    {
+     "name": "뷰소닉 M1 MAX",
+     "slug": "뷰소닉-m1-max",
+     "answers": 2
+    },
+    {
+     "name": "Hisense M2 Pro",
+     "slug": "hisense-m2-pro-2",
+     "answers": 2
+    },
+    {
+     "name": "완보 T2 Ultra 프로젝터",
+     "slug": "완보-t2-ultra-프로젝터",
+     "answers": 2
+    },
+    {
+     "name": "LG 시네빔 큐브 2026년형",
+     "slug": "lg-시네빔-큐브-2026년형",
+     "answers": 2
+    },
+    {
+     "name": "오브룸 이지플레이 OV-BP13",
+     "slug": "오브룸-이지플레이-ov-bp13",
+     "answers": 2
+    },
+    {
+     "name": "LG 시네빔 큐브 (HU710PB)",
+     "slug": "lg-시네빔-큐브-hu710pb",
+     "answers": 2
+    },
+    {
+     "name": "Projector Mania PJM500F",
+     "slug": "projector-mania-pjm500f",
+     "answers": 2
+    },
+    {
+     "name": "Epson EpiqVision Flex CO-FH02",
+     "slug": "epson-epiqvision-flex-co-fh02-2",
+     "answers": 2
+    },
+    {
+     "name": "LG Electronics CineBeam PF510QA",
+     "slug": "lg-electronics-cinebeam-pf510qa",
+     "answers": 2
+    },
+    {
+     "name": "비비텍",
+     "slug": "비비텍",
+     "answers": 1
+    },
+    {
+     "name": "반쿄200",
+     "slug": "반쿄200",
+     "answers": 1
+    },
+    {
+     "name": "HY300",
+     "slug": "hy300",
+     "answers": 1
+    },
+    {
+     "name": "뷰소닉 포터블",
+     "slug": "뷰소닉-포터블",
+     "answers": 1
+    },
+    {
+     "name": "위미어스 L1",
+     "slug": "위미어스-l1",
+     "answers": 1
+    },
+    {
+     "name": "짐베오 E18",
+     "slug": "짐베오-e18",
+     "answers": 1
+    },
+    {
+     "name": "태리 TK18",
+     "slug": "태리-tk18",
+     "answers": 1
+    },
+    {
+     "name": "AVUE Q7",
+     "slug": "avue-q7",
+     "answers": 1
+    },
+    {
+     "name": "벤큐 GV1미니",
+     "slug": "벤큐-gv1미니",
+     "answers": 1
+    },
+    {
+     "name": "옵토마 PK31",
+     "slug": "옵토마-pk31",
+     "answers": 1
+    },
+    {
+     "name": "이지캐스트 V3",
+     "slug": "이지캐스트-v3",
+     "answers": 1
+    },
+    {
+     "name": "비비텍 DU857",
+     "slug": "비비텍-du857",
+     "answers": 1
+    },
+    {
+     "name": "에이서 M456P",
+     "slug": "에이서-m456p",
+     "answers": 1
+    },
+    {
+     "name": "옵토마 UHD35",
+     "slug": "옵토마-uhd35",
+     "answers": 1
+    },
+    {
+     "name": "제우스 C1000",
+     "slug": "제우스-c1000",
+     "answers": 1
+    },
+    {
+     "name": "BenQ GV50",
+     "slug": "benq-gv50-2",
+     "answers": 1
+    },
+    {
+     "name": "반쿄 리저브 200",
+     "slug": "반쿄-리저브-200",
+     "answers": 1
+    },
+    {
+     "name": "뷰소닉 PT5533",
+     "slug": "뷰소닉-pt5533",
+     "answers": 1
+    },
+    {
+     "name": "원보 T2 맥스 뉴",
+     "slug": "원보-t2-맥스-뉴",
+     "answers": 1
+    },
+    {
+     "name": "XGIMI Nova",
+     "slug": "xgimi-nova",
+     "answers": 1
+    },
+    {
+     "name": "Zeus L1300",
+     "slug": "zeus-l1300",
+     "answers": 1
+    },
+    {
+     "name": "비카수(BIKASU)",
+     "slug": "비카수-bikasu",
+     "answers": 1
+    },
+    {
+     "name": "삼성 더 프리스타일+",
+     "slug": "삼성-더-프리스타일",
+     "answers": 1
+    }
+   ]
+  },
+  "suitcase": {
+   "questions": [
+    {
+     "slug": "fashion-luggage-best-size-capacity",
+     "text": "장기 여행용 28인치 캐리어 추천해 줘",
+     "answers": 6
+    },
+    {
+     "slug": "fashion-luggage-transactional-size-capacity",
+     "text": "10만원대 24인치 캐리어 추천해 줘",
+     "answers": 6
+    },
+    {
+     "slug": "budget-friendly-suitcases-ko",
+     "text": "가성비 좋은 캐리어는?",
+     "answers": 6
+    }
+   ],
+   "answers": 18,
+   "mentions": [],
+   "price": {
+    "median": 110400,
+    "count": 19
+   },
+   "named": [
+    {
+     "name": "브라이튼",
+     "slug": "브라이튼",
+     "answers": 3
+    },
+    {
+     "name": "리드볼트 쿼디",
+     "slug": "리드볼트-쿼디",
+     "answers": 3
+    },
+    {
+     "name": "아메리칸투어리스트",
+     "slug": "아메리칸투어리스트",
+     "answers": 3
+    },
+    {
+     "name": "보튼",
+     "slug": "보튼",
+     "answers": 2
+    },
+    {
+     "name": "앙뜨레",
+     "slug": "앙뜨레",
+     "answers": 2
+    },
+    {
+     "name": "샘소나이트",
+     "slug": "샘소나이트",
+     "answers": 2
+    },
+    {
+     "name": "스위스밀리터리",
+     "slug": "스위스밀리터리",
+     "answers": 2
+    },
+    {
+     "name": "브라이튼 셀본 (24인치)",
+     "slug": "브라이튼-셀본-24인치",
+     "answers": 2
+    },
+    {
+     "name": "앙뜨레 HA9130 하드캐리어",
+     "slug": "앙뜨레-ha9130-하드캐리어",
+     "answers": 2
+    },
+    {
+     "name": "아메리칸투어리스터 PARA-LITE",
+     "slug": "아메리칸투어리스터-para-lite",
+     "answers": 2
+    },
+    {
+     "name": "Botton Carrier CL15 Adventure",
+     "slug": "botton-carrier-cl15-adventure",
+     "answers": 2
+    },
+    {
+     "name": "아메리칸투어리스터 SQUASEM 66/24 EXP TSA V2",
+     "slug": "아메리칸투어리스터-squasem-66-24-exp-tsa-v2",
+     "answers": 2
+    },
+    {
+     "name": "셀본",
+     "slug": "셀본",
+     "answers": 1
+    },
+    {
+     "name": "포빅",
+     "slug": "포빅",
+     "answers": 1
+    },
+    {
+     "name": "반토라",
+     "slug": "반토라",
+     "answers": 1
+    },
+    {
+     "name": "코레란",
+     "slug": "코레란",
+     "answers": 1
+    },
+    {
+     "name": "아이프라브",
+     "slug": "아이프라브",
+     "answers": 1
+    },
+    {
+     "name": "유랑 캐리어",
+     "slug": "유랑-캐리어",
+     "answers": 1
+    },
+    {
+     "name": "코르딕스 론",
+     "slug": "코르딕스-론",
+     "answers": 1
+    },
+    {
+     "name": "라쓰 67cm",
+     "slug": "라쓰-67cm",
+     "answers": 1
+    },
+    {
+     "name": "로들리 카미노",
+     "slug": "로들리-카미노",
+     "answers": 1
+    },
+    {
+     "name": "리드볼트 몬딱",
+     "slug": "리드볼트-몬딱",
+     "answers": 1
+    },
+    {
+     "name": "벨라뷰 에센셜",
+     "slug": "벨라뷰-에센셜",
+     "answers": 1
+    },
+    {
+     "name": "본드 67cm",
+     "slug": "본드-67cm",
+     "answers": 1
+    },
+    {
+     "name": "브라이튼 레븐",
+     "slug": "브라이튼-레븐",
+     "answers": 1
+    },
+    {
+     "name": "브라이튼 로든",
+     "slug": "브라이튼-로든",
+     "answers": 1
+    },
+    {
+     "name": "브라이튼 셀본",
+     "slug": "브라이튼-셀본",
+     "answers": 1
+    },
+    {
+     "name": "셀본 66cm",
+     "slug": "셀본-66cm",
+     "answers": 1
+    },
+    {
+     "name": "코르딕스 그랑",
+     "slug": "코르딕스-그랑",
+     "answers": 1
+    },
+    {
+     "name": "트윈 78cm",
+     "slug": "트윈-78cm",
+     "answers": 1
+    },
+    {
+     "name": "진스백 28인치",
+     "slug": "진스백-28인치",
+     "answers": 1
+    },
+    {
+     "name": "트래블러스초이스",
+     "slug": "트래블러스초이스",
+     "answers": 1
+    },
+    {
+     "name": "발렌티노루디 몬자",
+     "slug": "발렌티노루디-몬자",
+     "answers": 1
+    },
+    {
+     "name": "밤켈 아웃트래블러",
+     "slug": "밤켈-아웃트래블러",
+     "answers": 1
+    },
+    {
+     "name": "브라이튼 V 하드",
+     "slug": "브라이튼-v-하드",
+     "answers": 1
+    },
+    {
+     "name": "아트 오브 트래블",
+     "slug": "아트-오브-트래블",
+     "answers": 1
+    },
+    {
+     "name": "타임리스 68cm",
+     "slug": "타임리스-68cm",
+     "answers": 1
+    },
+    {
+     "name": "드오지오 대형 화물용",
+     "slug": "드오지오-대형-화물용",
+     "answers": 1
+    },
+    {
+     "name": "리오 캐리어 24인치",
+     "slug": "리오-캐리어-24인치",
+     "answers": 1
+    },
+    {
+     "name": "빌리브나인 메탈프레임",
+     "slug": "빌리브나인-메탈프레임",
+     "answers": 1
+    }
+   ]
+  },
+  "stroller": {
+   "questions": [
+    {
+     "slug": "lightweight-strollers-travel-ko",
+     "text": "여행용으로 좋은 경량 유모차는?",
+     "answers": 6
+    },
+    {
+     "slug": "strollers-offer-value-money-ko",
+     "text": "가성비 좋은 유모차는?",
+     "answers": 6
+    }
+   ],
+   "answers": 12,
+   "mentions": [],
+   "price": {
+    "median": 150000,
+    "count": 26
+   },
+   "named": [
+    {
+     "name": "조이로 JR2",
+     "slug": "조이로-jr2",
+     "answers": 6
+    },
+    {
+     "name": "리안 솔로",
+     "slug": "리안-솔로",
+     "answers": 4
+    },
+    {
+     "name": "리안 그램플러스",
+     "slug": "리안-그램플러스",
+     "answers": 4
+    },
+    {
+     "name": "Stokke Yoyo³",
+     "slug": "stokke-yoyo³",
+     "answers": 3
+    },
+    {
+     "name": "Aer+",
+     "slug": "aer",
+     "answers": 2
+    },
+    {
+     "name": "리안 네스트",
+     "slug": "리안-네스트",
+     "answers": 2
+    },
+    {
+     "name": "시크 나노5",
+     "slug": "시크-나노5",
+     "answers": 2
+    },
+    {
+     "name": "피에고 L1",
+     "slug": "피에고-l1",
+     "answers": 2
+    },
+    {
+     "name": "조이로 JR5",
+     "slug": "조이로-jr5",
+     "answers": 2
+    },
+    {
+     "name": "누비 트래블러M",
+     "slug": "누비-트래블러m",
+     "answers": 2
+    },
+    {
+     "name": "에어보스 하이퍼",
+     "slug": "에어보스-하이퍼",
+     "answers": 2
+    },
+    {
+     "name": "와이업 지니에스3",
+     "slug": "와이업-지니에스3",
+     "answers": 2
+    },
+    {
+     "name": "Joolz Aer 2",
+     "slug": "joolz-aer-2",
+     "answers": 2
+    },
+    {
+     "name": "Bugaboo Butterfly 2",
+     "slug": "bugaboo-butterfly-2-2",
+     "answers": 2
+    },
+    {
+     "name": "당근",
+     "slug": "당근",
+     "answers": 1
+    },
+    {
+     "name": "부가부",
+     "slug": "bugaboo",
+     "answers": 1
+    },
+    {
+     "name": "페이도",
+     "slug": "페이도",
+     "answers": 1
+    },
+    {
+     "name": "미마 밀리",
+     "slug": "미마-밀리",
+     "answers": 1
+    },
+    {
+     "name": "타보 레노",
+     "slug": "타보-레노",
+     "answers": 1
+    },
+    {
+     "name": "다이치 앨리",
+     "slug": "다이치-앨리",
+     "answers": 1
+    },
+    {
+     "name": "맘푸쉬 위즈",
+     "slug": "맘푸쉬-위즈",
+     "answers": 1
+    },
+    {
+     "name": "스토케 요요",
+     "slug": "스토케-요요",
+     "answers": 1
+    },
+    {
+     "name": "와이업 지니",
+     "slug": "와이업-지니",
+     "answers": 1
+    },
+    {
+     "name": "Stokke",
+     "slug": "stokke",
+     "answers": 1
+    },
+    {
+     "name": "스토케 요요5",
+     "slug": "스토케-요요5",
+     "answers": 1
+    },
+    {
+     "name": "아이카본 4W",
+     "slug": "아이카본-4w",
+     "answers": 1
+    },
+    {
+     "name": "베이블퓨어리 T2",
+     "slug": "베이블퓨어리-t2",
+     "answers": 1
+    },
+    {
+     "name": "부가부 버터플라이",
+     "slug": "부가부-버터플라이",
+     "answers": 1
+    },
+    {
+     "name": "아이빌리브 절충형",
+     "slug": "아이빌리브-절충형",
+     "answers": 1
+    },
+    {
+     "name": "에이블 트래블캠퍼",
+     "slug": "에이블-트래블캠퍼",
+     "answers": 1
+    },
+    {
+     "name": "조이 파르셀 LX",
+     "slug": "조이-파르셀-lx",
+     "answers": 1
+    },
+    {
+     "name": "쿨키즈 CK플러스",
+     "slug": "쿨키즈-ck플러스",
+     "answers": 1
+    },
+    {
+     "name": "타보 MKT699",
+     "slug": "타보-mkt699",
+     "answers": 1
+    },
+    {
+     "name": "피에고 S1 오토폴딩",
+     "slug": "피에고-s1-오토폴딩",
+     "answers": 1
+    },
+    {
+     "name": "Babyzen YOYO",
+     "slug": "babyzen-yoyo",
+     "answers": 1
+    },
+    {
+     "name": "Mompush Jeto",
+     "slug": "mompush-jeto",
+     "answers": 1
+    },
+    {
+     "name": "삼천리 키즈 앨리스100",
+     "slug": "삼천리-키즈-앨리스100",
+     "answers": 1
+    },
+    {
+     "name": "에어보스 하이퍼 프리미엄",
+     "slug": "에어보스-하이퍼-프리미엄",
+     "answers": 1
+    },
+    {
+     "name": "에이블트라이크 스핀플러스",
+     "slug": "에이블트라이크-스핀플러스",
+     "answers": 1
+    },
+    {
+     "name": "조이 파르셀 LX 시그니처",
+     "slug": "조이-파르셀-lx-시그니처",
+     "answers": 1
+    }
+   ]
+  },
+  "board-game": {
+   "questions": [
+    {
+     "slug": "board-games-families-kids-ko",
+     "text": "아이와 가족이 함께 즐기기 좋은 보드게임은?",
+     "answers": 6
+    },
+    {
+     "slug": "baby-boardgames-best-general",
+     "text": "초등학생이랑 하기 좋은 보드게임 추천해 줘",
+     "answers": 6
+    }
+   ],
+   "answers": 12,
+   "mentions": [],
+   "price": null,
+   "named": [
+    {
+     "name": "스팟 잇!",
+     "slug": "스팟-잇",
+     "answers": 9
+    },
+    {
+     "name": "할리갈리",
+     "slug": "할리갈리",
+     "answers": 8
+    },
+    {
+     "name": "다빈치 코드",
+     "slug": "다빈치-코드",
+     "answers": 7
+    },
+    {
+     "name": "우봉고",
+     "slug": "우봉고",
+     "answers": 5
+    },
+    {
+     "name": "스플렌더",
+     "slug": "스플렌더",
+     "answers": 4
+    },
+    {
+     "name": "킹도미노",
+     "slug": "킹도미노",
+     "answers": 4
+    },
+    {
+     "name": "우노",
+     "slug": "우노",
+     "answers": 3
+    },
+    {
+     "name": "Blokus",
+     "slug": "blokus-2",
+     "answers": 3
+    },
+    {
+     "name": "카탄",
+     "slug": "카탄",
+     "answers": 2
+    },
+    {
+     "name": "달무티",
+     "slug": "달무티",
+     "answers": 2
+    },
+    {
+     "name": "스컬킹",
+     "slug": "스컬킹",
+     "answers": 2
+    },
+    {
+     "name": "원카드",
+     "slug": "원카드",
+     "answers": 2
+    },
+    {
+     "name": "루미큐브",
+     "slug": "루미큐브",
+     "answers": 2
+    },
+    {
+     "name": "코드네임",
+     "slug": "코드네임",
+     "answers": 2
+    },
+    {
+     "name": "상어 아일랜드",
+     "slug": "shark-island-board-game",
+     "answers": 2
+    },
+    {
+     "name": "Qwirkle",
+     "slug": "qwirkle-2",
+     "answers": 2
+    },
+    {
+     "name": "류미큐브 클래식",
+     "slug": "류미큐브-클래식",
+     "answers": 2
+    },
+    {
+     "name": "스플렌더 주니어",
+     "slug": "스플렌더-주니어",
+     "answers": 2
+    },
+    {
+     "name": "할리갈리 딜럭스",
+     "slug": "할리갈리-딜럭스",
+     "answers": 2
+    },
+    {
+     "name": "티켓투라이드 유럽",
+     "slug": "티켓투라이드-유럽",
+     "answers": 2
+    },
+    {
+     "name": "딕싯",
+     "slug": "딕싯",
+     "answers": 1
+    },
+    {
+     "name": "젠가",
+     "slug": "젠가",
+     "answers": 1
+    },
+    {
+     "name": "태플",
+     "slug": "태플",
+     "answers": 1
+    },
+    {
+     "name": "스릴팡",
+     "slug": "스릴팡",
+     "answers": 1
+    },
+    {
+     "name": "오델로",
+     "slug": "오델로",
+     "answers": 1
+    },
+    {
+     "name": "도토리산",
+     "slug": "도토리산",
+     "answers": 1
+    },
+    {
+     "name": "드롭 잇",
+     "slug": "드롭-잇",
+     "answers": 1
+    },
+    {
+     "name": "루핑루이",
+     "slug": "루핑루이",
+     "answers": 1
+    },
+    {
+     "name": "수시 고",
+     "slug": "수시-고",
+     "answers": 1
+    },
+    {
+     "name": "젝스님트",
+     "slug": "젝스님트",
+     "answers": 1
+    },
+    {
+     "name": "카르카손",
+     "slug": "카르카손",
+     "answers": 1
+    },
+    {
+     "name": "푸시푸시",
+     "slug": "푸시푸시",
+     "answers": 1
+    },
+    {
+     "name": "딕싯 키즈",
+     "slug": "딕싯-키즈",
+     "answers": 1
+    },
+    {
+     "name": "라쿠카라차",
+     "slug": "라쿠카라차",
+     "answers": 1
+    },
+    {
+     "name": "스피디컵스",
+     "slug": "스피디컵스",
+     "answers": 1
+    },
+    {
+     "name": "치킨 차차",
+     "slug": "치킨-차차",
+     "answers": 1
+    },
+    {
+     "name": "쿠키 박스",
+     "slug": "쿠키-박스",
+     "answers": 1
+    },
+    {
+     "name": "꼬치의 달인",
+     "slug": "꼬치의-달인",
+     "answers": 1
+    },
+    {
+     "name": "낼름사우루스",
+     "slug": "낼름사우루스",
+     "answers": 1
+    },
+    {
+     "name": "도블 포켓몬",
+     "slug": "도블-포켓몬",
+     "answers": 1
+    }
+   ]
+  },
+  "speaker": {
+   "questions": [
+    {
+     "slug": "electronics-speakers-best-general",
+     "text": "휴대용 블루투스 스피커 추천해 줘",
+     "answers": 6
+    }
+   ],
+   "answers": 6,
+   "mentions": [],
+   "price": {
+    "median": 119000,
+    "count": 13
+   },
+   "named": [
+    {
+     "name": "JBL 플립 7",
+     "slug": "jbl-플립-7",
+     "answers": 4
+    },
+    {
+     "name": "JBL Charge 6",
+     "slug": "jbl-charge-6",
+     "answers": 4
+    },
+    {
+     "name": "마샬 엠버튼 3",
+     "slug": "마샬-엠버튼-3",
+     "answers": 3
+    },
+    {
+     "name": "Bose SoundLink Flex",
+     "slug": "bose-soundlink-flex",
+     "answers": 3
+    },
+    {
+     "name": "Sony SRS-XB100",
+     "slug": "sony-srs-xb100",
+     "answers": 2
+    },
+    {
+     "name": "보스 사운드링크 플렉스 2세대",
+     "slug": "보스-사운드링크-플렉스-2세대",
+     "answers": 2
+    },
+    {
+     "name": "앤커 사운드코어 셀렉트4 Go",
+     "slug": "앤커-사운드코어-셀렉트4-go",
+     "answers": 2
+    },
+    {
+     "name": "Marshall Emberton II",
+     "slug": "marshall-emberton-ii",
+     "answers": 2
+    },
+    {
+     "name": "마샬 엠버톤",
+     "slug": "마샬-엠버톤",
+     "answers": 1
+    },
+    {
+     "name": "마샬 월렌2",
+     "slug": "마샬-월렌2",
+     "answers": 1
+    },
+    {
+     "name": "마샬 미들톤 2",
+     "slug": "마샬-미들톤-2",
+     "answers": 1
+    },
+    {
+     "name": "JBL Go 5",
+     "slug": "jbl-go-5",
+     "answers": 1
+    },
+    {
+     "name": "비파노 HB-01",
+     "slug": "비파노-hb-01",
+     "answers": 1
+    },
+    {
+     "name": "앤커 사운드코어2",
+     "slug": "앤커-사운드코어2",
+     "answers": 1
+    },
+    {
+     "name": "LG 엑스붐 미니",
+     "slug": "lg-엑스붐-미니",
+     "answers": 1
+    },
+    {
+     "name": "JBL 플립 시리즈",
+     "slug": "jbl-플립-시리즈",
+     "answers": 1
+    },
+    {
+     "name": "JBL Flip 6",
+     "slug": "jbl-flip-6",
+     "answers": 1
+    },
+    {
+     "name": "소니 ULT 필드 1",
+     "slug": "소니-ult-필드-1",
+     "answers": 1
+    },
+    {
+     "name": "플레이고 우주인 스피커",
+     "slug": "플레이고-우주인-스피커",
+     "answers": 1
+    },
+    {
+     "name": "Tronsmart T8",
+     "slug": "tronsmart-t8",
+     "answers": 1
+    },
+    {
+     "name": "Mirtune C3 Plus",
+     "slug": "mirtune-c3-plus",
+     "answers": 1
+    },
+    {
+     "name": "오아 아이브릭 OA-SP600",
+     "slug": "오아-아이브릭-oa-sp600",
+     "answers": 1
+    },
+    {
+     "name": "BOSE 사운드링크 마이크로 2세대",
+     "slug": "bose-사운드링크-마이크로-2세대",
+     "answers": 1
+    }
+   ]
+  },
+  "toy": {
+   "questions": [
+    {
+     "slug": "baby-toys-best-general",
+     "text": "아기 국민 장난감 뭐 있어?",
+     "answers": 6
+    },
+    {
+     "slug": "budget-friendly-toy-brands-ko",
+     "text": "가성비 좋은 장난감 브랜드는?",
+     "answers": 6
+    }
+   ],
+   "answers": 12,
+   "mentions": [
+    {
+     "slug": "baby-toys-best-general",
+     "model": "Gemini 3.5 Flash-Lite",
+     "quote": "대여 서비스를 이용해보는 것도 좋은 방법이니 참고해 보세요!"
+    },
+    {
+     "slug": "baby-toys-best-general",
+     "model": "Google AI Overviews",
+     "quote": "국민 장난감은 사용 기간이 짧고 부피가 큰 제품(모빌, 점퍼루, 걸음마 보조기 등)이 많으므로, 지자체 장난감 도서관 대여나 중고 거래를 적극 활용하시면 비용과 보관 부담을 크게 줄일 수 있습니다."
+    }
+   ],
+   "price": {
+    "median": 18650,
+    "count": 12
+   },
+   "named": [
+    {
+     "name": "코니스 에듀테이블",
+     "slug": "코니스-에듀테이블",
+     "answers": 4
+    },
+    {
+     "name": "오볼",
+     "slug": "오볼",
+     "answers": 3
+    },
+    {
+     "name": "다이소",
+     "slug": "다이소",
+     "answers": 3
+    },
+    {
+     "name": "옥스포드",
+     "slug": "옥스포드",
+     "answers": 3
+    },
+    {
+     "name": "스마트베어 튤립 사운드북",
+     "slug": "스마트베어-튤립-사운드북",
+     "answers": 3
+    },
+    {
+     "name": "하베브릭스 멀티 변신큐브",
+     "slug": "하베브릭스-멀티-변신큐브",
+     "answers": 3
+    },
+    {
+     "name": "당근",
+     "slug": "당근",
+     "answers": 2
+    },
+    {
+     "name": "레고",
+     "slug": "레고",
+     "answers": 2
+    },
+    {
+     "name": "꼬꼬맘",
+     "slug": "꼬꼬맘",
+     "answers": 2
+    },
+    {
+     "name": "영실업",
+     "slug": "영실업",
+     "answers": 2
+    },
+    {
+     "name": "코니스",
+     "slug": "코니스",
+     "answers": 2
+    },
+    {
+     "name": "하베브릭스",
+     "slug": "하베브릭스",
+     "answers": 2
+    },
+    {
+     "name": "피셔프라이스",
+     "slug": "피셔프라이스",
+     "answers": 2
+    },
+    {
+     "name": "타이니 러브 모빌",
+     "slug": "타이니-러브-모빌",
+     "answers": 2
+    },
+    {
+     "name": "브이텍 걸음마 보조기",
+     "slug": "브이텍-걸음마-보조기",
+     "answers": 2
+    },
+    {
+     "name": "Around We Go",
+     "slug": "around-we-go",
+     "answers": 2
+    },
+    {
+     "name": "투칸",
+     "slug": "투칸",
+     "answers": 1
+    },
+    {
+     "name": "하페",
+     "slug": "하페",
+     "answers": 1
+    },
+    {
+     "name": "호비",
+     "slug": "호비",
+     "answers": 1
+    },
+    {
+     "name": "버디부",
+     "slug": "버디부",
+     "answers": 1
+    },
+    {
+     "name": "블록킹",
+     "slug": "블록킹",
+     "answers": 1
+    },
+    {
+     "name": "이케아",
+     "slug": "이케아",
+     "answers": 1
+    },
+    {
+     "name": "콩순이",
+     "slug": "콩순이",
+     "answers": 1
+    },
+    {
+     "name": "키저스",
+     "slug": "키저스",
+     "answers": 1
+    },
+    {
+     "name": "호르메",
+     "slug": "호르메",
+     "answers": 1
+    },
+    {
+     "name": "롯데마트",
+     "slug": "롯데마트",
+     "answers": 1
+    },
+    {
+     "name": "미미월드",
+     "slug": "미미월드",
+     "answers": 1
+    },
+    {
+     "name": "브랜드B",
+     "slug": "브랜드b",
+     "answers": 1
+    },
+    {
+     "name": "블루레빗",
+     "slug": "블루레빗",
+     "answers": 1
+    },
+    {
+     "name": "비바베베",
+     "slug": "비바베베",
+     "answers": 1
+    },
+    {
+     "name": "슈퍼포우",
+     "slug": "슈퍼포우",
+     "answers": 1
+    },
+    {
+     "name": "에듀큐브",
+     "slug": "에듀큐브",
+     "answers": 1
+    },
+    {
+     "name": "오즈토이",
+     "slug": "오즈토이",
+     "answers": 1
+    },
+    {
+     "name": "졸리점퍼",
+     "slug": "졸리점퍼",
+     "answers": 1
+    },
+    {
+     "name": "고려베이비",
+     "slug": "고려베이비",
+     "answers": 1
+    },
+    {
+     "name": "아이챌린지",
+     "slug": "아이챌린지",
+     "answers": 1
+    },
+    {
+     "name": "쿠팡 탐사",
+     "slug": "쿠팡-탐사",
+     "answers": 1
+    },
+    {
+     "name": "토이저러스",
+     "slug": "토이저러스",
+     "answers": 1
+    },
+    {
+     "name": "플레이도우",
+     "slug": "플레이도우",
+     "answers": 1
+    },
+    {
+     "name": "한립토이스",
+     "slug": "한립토이스",
+     "answers": 1
+    }
+   ]
+  }
+ }
+}
