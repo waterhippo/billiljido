@@ -2,12 +2,12 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import type { Lead } from '@/lib/genrank';
+import { questionUrl } from '@/lib/links';
 import { GenRankMark } from './chat-room';
 import { Speech } from './speech';
-import { Versus } from './versus';
 
 export type Post = {
-  id: string; href: string; cats: string[]; title: string; tags: string[]; lead: Lead; weekText: string; where: string;
+  id: string; href: string; cats: string[]; title: string; lead: Lead; weekText: string;
   versus: { buy: string | null; buyNote: string; rent: string | null; rentNote: string; bar: { buy: number; low: number; high: number } | null };
 };
 type Sort = 'best' | 'save' | 'cheap' | 'new';
@@ -21,29 +21,27 @@ const ORDER: Record<Sort, (a: Post, b: Post) => number> = {
   new: (a, b) => b.lead.week.localeCompare(a.lead.week) || strength(b) - strength(a),
 };
 
-/** 글 하나. 썸네일은 GenRank의 질문과 AI 답이고, 글 어디를 눌러도 상세로 간다 */
-function Card({ post: { href, title, tags, lead, weekText, where, versus }, cat }: { post: Post; cat: string }) {
+/**
+ * 글 하나. 개요만 보여 준다: 궁금한 순서대로 AI가 뭐라고 했나(썸네일) → 몇 개가 그렇게 말했나 → 사면·빌리면 한 줄.
+ * 글 어디를 눌러도 상세로 가고, GenRank.com 배지만 그 질문의 원문으로 간다.
+ */
+function Card({ post: { href, title, lead, weekText, versus }, cat }: { post: Post; cat: string }) {
   return (
     <article className="post">
-      <Link href={href} aria-label={`${lead.text} ${title} 자세히 보기`}>
-        <span className="thumb">
-          <span className="badges"><span className="badge src"><GenRankMark />GenRank.com</span><span className="badge">{cat}</span></span>
-          <span className="thumb-chat">
-            <span className="ask">{lead.text}</span>
-            {lead.quotes.slice(0, 1).map((q) => <Speech key={q.model} model={q.model}>{q.text}</Speech>)}
-          </span>
-          <strong>{title}</strong>
-        </span>
-        <span className="post-info">
-          <span className="tags">{tags.map((t) => <span key={t}># {t}</span>)}</span>
-          <span className="brief">
-            <span className="meter"><span className="dots" aria-hidden>{Array.from({ length: lead.answers }, (_, i) => <i key={i} data-on={i < lead.said || undefined} />)}</span><span><b>AI 답 {lead.answers}개 중 {lead.said}개</b>가 {lead.say}</span></span>
-            <Versus {...versus} />
-            <span className="muted">{where}</span>
-          </span>
-          <span className="post-foot"><span>출처: GenRank.com {weekText}</span><b>자세히 보기</b></span>
-        </span>
-      </Link>
+      <Link className="cover" href={href} aria-label={`${lead.text} ${title} 자세히 보기`} />
+      <div className="thumb">
+        <p className="badges"><a className="badge src" href={questionUrl(lead.slug)} target="_blank" rel="noreferrer" aria-label="GenRank.com에서 이 질문 보기"><GenRankMark />GenRank.com</a><span className="badge">{cat}</span></p>
+        <div className="thumb-chat">
+          <p className="ask">{lead.text}</p>
+          {lead.quotes.slice(0, 1).map((q) => <Speech key={q.model} model={q.model}>{q.text}</Speech>)}
+        </div>
+        <h3>{title}</h3>
+      </div>
+      <div className="post-info">
+        <p className="meter"><span className="dots" aria-hidden>{Array.from({ length: lead.answers }, (_, i) => <i key={i} data-on={i < lead.said || undefined} />)}</span><span><b>AI 답 {lead.answers}개 중 {lead.said}개</b>가 {lead.say}</span></p>
+        <p className="gist"><span>사면 <b>{versus.buy ?? '가격 모름'}</b></span><i aria-hidden /><span className="on">빌리면 <b>{versus.rent ?? '전화로 확인'}</b></span></p>
+        <p className="post-foot">출처: GenRank.com {weekText}</p>
+      </div>
     </article>
   );
 }

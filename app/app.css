@@ -173,7 +173,11 @@ html:has(.feed,.detail) .top{position:sticky;top:0;z-index:12;translate:none!imp
 .cats button{flex:none;height:38px;padding-inline:14px;border-radius:19px;font:inherit;font-size:14px;white-space:nowrap}.cats [aria-pressed=true]{font-weight:var(--ds-font-weight-semibold)}
 .feed-tools .Input_selectWrap{justify-self:start}.feed-tools select{height:38px;font-size:14px}
 .feed-group{display:grid;gap:var(--ds-space-6);grid-template-columns:minmax(0,1fr)}.feed-group>h2{display:flex;align-items:baseline;gap:var(--ds-space-2);margin-top:var(--ds-space-2);font-size:var(--ds-font-size-xl)}.feed-group>h2 small{font-size:13px;font-weight:var(--ds-font-weight-regular);color:var(--ds-fg-muted)}
-.post>a{display:block;color:inherit;text-decoration:none}.post>a:active .post-info{background:var(--ds-state-hover)}@media (hover:hover){.post>a:hover .post-info{background:var(--ds-state-hover)}.post>a:hover .thumb strong{translate:0 -3px}}
+.post{position:relative}.post .cover{position:absolute;inset:0;z-index:1;border-radius:inherit}.post .badge.src{position:relative;z-index:2;text-decoration:none}
+.post:has(.cover:active) .post-info{background:var(--ds-state-hover)}@media (hover:hover){.post:has(.cover:hover) .post-info{background:var(--ds-state-hover)}.post:has(.cover:hover) .thumb h3{translate:0 -3px}.post .badge.src:hover{text-decoration:underline}}
+.thumb h3,.thumb p{margin:0}.thumb h3{font-size:var(--ds-font-size-2xl);font-weight:var(--ds-font-weight-bold);line-height:1.28;letter-spacing:var(--ds-font-letter-spacing-tight);text-wrap:balance;transition:translate var(--ds-motion-duration-normal) var(--ds-motion-easing-spring)}
+.gist{display:flex;flex-wrap:wrap;align-items:center;gap:6px var(--ds-space-3);margin:0;font-size:var(--ds-font-size-sm);color:var(--ds-fg-muted)}.gist b{margin-left:2px;font-size:var(--ds-font-size-md);font-weight:var(--ds-font-weight-bold);color:var(--ds-fg-default)}.gist .on b{color:var(--ds-fg-brand)}
+.gist i{width:8px;height:8px;border:solid var(--ds-fg-muted);border-width:2px 2px 0 0;transform:rotate(45deg)}.post-info>p{margin:0}
 .post-info,.brief,.meter,.tags,.post-foot{transition:background-color var(--ds-motion-duration-fast) var(--ds-motion-easing-standard)}
 /* 답 하나가 점 하나. 그 말을 한 답만 칠한다 */
 .meter{display:grid;gap:6px;font-size:var(--ds-font-size-sm)}.dots{display:flex;flex-wrap:wrap;gap:4px}.dots i{width:14px;height:14px;border-radius:50%;background:var(--ds-border-default)}.dots i[data-on]{background:var(--ds-bg-brand)}
@@ -185,17 +189,17 @@ html:has(.feed,.detail) .top{position:sticky;top:0;z-index:12;translate:none!imp
 .post{margin-inline:calc(var(--ds-space-5)*-1);background:var(--ds-bg-surface);border-block:1px solid var(--ds-border-default)}
 @media (min-width:520px){.post{margin-inline:0;border:1px solid var(--ds-border-default);border-radius:var(--ds-radius-lg);overflow:hidden}}
 /* 썸네일은 사진 자리라 밝기와 상관없이 어둡다 */
-.thumb{position:relative;display:grid;align-content:space-between;gap:var(--ds-space-4);min-height:340px;padding:var(--ds-space-4) var(--ds-space-5) var(--ds-space-5);background:linear-gradient(165deg,#34318a,#191826 62%,#101018);color:#fff;text-decoration:none}
+.thumb{display:grid;align-content:space-between;gap:var(--ds-space-4);min-height:300px;padding:var(--ds-space-4) var(--ds-space-5) var(--ds-space-5);background:linear-gradient(165deg,#34318a,#191826 62%,#101018);color:#fff;text-decoration:none}
 .thumb strong{font-size:var(--ds-font-size-2xl);font-weight:var(--ds-font-weight-bold);line-height:1.28;letter-spacing:var(--ds-font-letter-spacing-tight);text-wrap:balance;transition:translate var(--ds-motion-duration-normal) var(--ds-motion-easing-spring)}
 @media (hover:hover){.thumb:hover strong{translate:0 -3px}}.thumb:active strong{translate:0 -3px}
 .thumb-chat{display:grid;gap:var(--ds-space-3)}.thumb .ask{max-width:86%;font-size:var(--ds-font-size-sm)}
 .thumb .speech{max-width:92%}.thumb .speech>b{color:rgb(255 255 255/.8)}.thumb .speech>p{background:rgb(255 255 255/.12);color:#fff;font-size:var(--ds-font-size-sm);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.thumb .speech .face{box-shadow:none;background:#fff}
 .badges{display:flex;flex-wrap:wrap;gap:6px;margin:0}.badge{display:inline-flex;align-items:center;gap:6px;height:26px;padding-inline:10px;border-radius:13px;background:var(--ds-bg-subtle);font-size:12px;font-weight:var(--ds-font-weight-semibold);color:var(--ds-fg-default)}
 .badge.src{padding-left:4px;background:#fff;color:#1d1d25}.thumb .badge:not(.src){background:rgb(255 255 255/.16);color:#fff}.badge .face{width:18px;height:18px;border-radius:5px}.detail .badge.src{box-shadow:0 0 0 1px var(--ds-border-default)}
-.post-info{display:grid;gap:var(--ds-space-3);padding:var(--ds-space-4) var(--ds-space-5) var(--ds-space-3)}
+.post-info{display:grid;gap:var(--ds-space-2);padding:var(--ds-space-4) var(--ds-space-5)}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0}.brief>.muted{font-size:var(--ds-font-size-sm)}.tags span{padding:4px 10px;border-radius:13px;background:var(--ds-bg-subtle);font-size:12px;font-weight:var(--ds-font-weight-semibold)}
 .brief{display:grid;gap:var(--ds-space-3);padding:var(--ds-space-4);border-radius:var(--ds-radius-md);background:var(--ds-bg-canvas)}.brief p{margin:0;font-size:var(--ds-font-size-sm)}.brief b{font-weight:var(--ds-font-weight-semibold)}.brief .versus>div{background:var(--ds-bg-surface)}.brief .versus>.on{background:var(--tint)}
-.post-foot{display:flex;justify-content:space-between;align-items:center;gap:var(--ds-space-3);min-height:44px;margin:0;border-top:1px solid var(--ds-border-default);font-size:13px;color:var(--ds-fg-muted)}.post-foot b{flex:none;color:var(--ds-fg-brand);font-weight:var(--ds-font-weight-semibold)}
+.post-foot{font-size:12px;color:var(--ds-fg-muted)}
 .post.home-found{padding:var(--ds-space-5)}.post.home-found h2{font-size:var(--ds-font-size-lg)}.home-found .muted{margin-top:var(--ds-space-3)}
 /* 상세 끝과 만들기 */
 .plan-main>.badges{margin-bottom:var(--ds-space-3)}.plan-end{margin-top:var(--ds-space-12);padding-top:var(--ds-space-8);border-top:1px solid var(--ds-border-default);scroll-margin-top:var(--top)}

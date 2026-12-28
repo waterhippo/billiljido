@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { GenRankMark } from '@/components/chat-room';
 import { Feed, type Post } from '@/components/feed';
 import { Matching } from '@/components/matching';
-import { ITEMS, findItem, findRegion, fullName, weekText } from '@/lib/data';
+import { ITEMS, findRegion, fullName, weekText } from '@/lib/data';
 import { getWeek, type Lead, type Week } from '@/lib/genrank';
 import { findingOf, itemTopic, planItem, situationsOf, startOf, topicOf, versusOf, type Topic } from '@/lib/plan';
 
@@ -14,11 +14,7 @@ export const metadata: Metadata = { alternates: { canonical: '/' } };
 function postOf(topic: Topic, lead: Lead, w: Week, href: string, cats: string[]): Post | null {
   const items = topic.items.map((k) => planItem(k, w)), at = startOf(topic, items);
   if (!at) return null;
-  const where = `${fullName(findRegion(at.region)!)} ${at.place.name}`;
-  return {
-    id: `${topic.key}:${lead.slug}`, href, cats, title: topic.hook, tags: topic.items.map((k) => findItem(k)!.name), lead, weekText: weekText(lead.week),
-    where: at.total > 1 ? `${where} 한 곳에 준비물 ${at.total}개 중 ${at.solved}개` : where, versus: versusOf(items, at.keys, at.fees, at.place.name),
-  };
+  return { id: `${topic.key}:${lead.slug}`, href, cats, title: topic.hook, lead, weekText: weekText(lead.week), versus: versusOf(items, at.keys, at.fees, at.place.name) };
 }
 
 export default async function Home() {
@@ -40,8 +36,8 @@ export default async function Home() {
   return (
     <div className="feed">
       <div className="feed-lead">
-        <h1>AI는 뭐라고 답했을까요?</h1>
-        <p><a href="https://www.genrank.com" target="_blank" rel="noreferrer"><GenRankMark />GenRank.com</a>이 AI에게 물은 질문 {posts.length}개와 답이에요. 살 때와 동네에서 빌릴 때로 견줘&nbsp;봤어요.</p>
+        <h1>AI가 추천한 물건, 꼭 사야&nbsp;할까요?</h1>
+        <p><a href="https://www.genrank.com" target="_blank" rel="noreferrer"><GenRankMark />GenRank.com</a>이 AI에게 물은 질문 {posts.length}개예요. 글을 누르면 살 때와 동네 공공기관에서 빌릴 때를 지도와 함께 견줘&nbsp;드려요.</p>
         {w.stale && <p className="source"><b>새 자료를 받지 못해 지난번에 저장한 자료를 보여&nbsp;드려요.</b></p>}
       </div>
       <Feed posts={posts} cats={situations.map((s) => ({ key: s.key, name: s.name }))} />
