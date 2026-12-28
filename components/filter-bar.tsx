@@ -5,53 +5,66 @@ import { GROUPS } from '@/lib/items.mjs';
 
 type Cell = { key: string; name: string; sub: string };
 export const BEST = '추천';
+const ALL = 'sido:';
 
-/** 휴대폰 아래 필터. 아래부터 고정 바, 목록, 맨 위에 중분류 탭이 쌓인다 */
-export function FilterBar({ item, region, sidos, free, near, bestItems, bestRegions, regionsIn, itemSub, regionSub, onItem, onRegion, onFree, onLocate }: {
-  item: string; region: Region | null; sidos: string[]; free: boolean; near: boolean;
-  bestItems: string[]; bestRegions: Region[]; regionsIn: (sido: string) => Region[]; itemSub: (k: string) => string; regionSub: (r: Region) => string;
-  onItem: (k: string) => void; onRegion: (k: string | null) => void; onFree: () => void; onLocate: () => void;
+/** 휴대폰 아래 막대. 가운데는 빌리면/사면, 오른쪽 동그라미는 필터 */
+export function FilterBar({ open, onOpen, buying, rent, price, onShow, total, item, region, sido, sidos, free, near, bestItems, bestRegions, regionsIn, itemSub, regionSub, sidoSub, onItem, onRegion, onSido, onFree, onLocate }: {
+  open: boolean; onOpen: (open: boolean) => void; buying: boolean; rent: string; price: string; onShow: (buy: boolean) => void; total: number;
+  item: string; region: Region | null; sido: string | null; sidos: string[]; free: boolean; near: boolean;
+  bestItems: string[]; bestRegions: Region[]; regionsIn: (sido: string) => Region[]; itemSub: (k: string) => string; regionSub: (r: Region) => string; sidoSub: (s: string | null) => string;
+  onItem: (k: string) => void; onRegion: (k: string) => void; onSido: (s: string | null) => void; onFree: () => void; onLocate: () => void;
 }) {
-  const [open, setOpen] = useState<'item' | 'region' | null>(null);
+  const [kind, setKind] = useState<'item' | 'region'>('item');
   const [tab, setTab] = useState(BEST);
-  const root = useRef<HTMLDivElement>(null);
-  const list = useRef<HTMLDivElement>(null);
+  const round = useRef<HTMLButtonElement>(null), list = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!open) return;
-    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') { setOpen(null); root.current?.querySelector<HTMLElement>('[aria-expanded=true]')?.focus(); } };
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') { onOpen(false); round.current?.focus(); } };
     document.addEventListener('keydown', esc);
     return () => document.removeEventListener('keydown', esc);
-  }, [open]);
-  const toggle = (k: 'item' | 'region') => { setTab(BEST); setOpen(open === k ? null : k); };
-  const pick = (f: () => void) => () => { setOpen(null); f(); };
-  const tabs = [BEST, ...(open === 'item' ? GROUPS.map((g) => g.name) : sidos)];
+  }, [open, onOpen]);
+  const pickKind = (k: 'item' | 'region') => { setKind(k); setTab(BEST); list.current?.scrollTo(0, 0); };
+  const where = region ? fullName(region) : sido ?? '전국';
+  const tabs = [BEST, ...(kind === 'item' ? GROUPS.map((g) => g.name) : sidos)];
   const toCell = (r: Region): Cell => ({ key: r.key, name: tab === BEST ? fullName(r) : r.name, sub: regionSub(r) });
-  const cells: Cell[] = open === 'item'
+  const cells: Cell[] = kind === 'item'
     ? (tab === BEST ? bestItems : GROUPS.find((g) => g.name === tab)?.items ?? []).map((k) => ({ key: k, name: findItem(k)!.short, sub: itemSub(k) }))
-    : tab === BEST ? [{ key: '', name: '전국', sub: '모두 보기' }, ...bestRegions.map(toCell)] : regionsIn(tab).map(toCell);
-  const now = open === 'item' ? item : region?.key ?? '';
-  const why = open === 'item' ? '아끼는 돈이 크고 빌릴 곳이 많은 순서' : near ? '내 위치에서 가까운 순서' : '빌려주는 곳이 많은 순서';
+    : tab === BEST ? [{ key: ALL, name: '전국', sub: sidoSub(null) }, ...bestRegions.map(toCell)] : [{ key: ALL + tab, name: `${tab} 전체`, sub: sidoSub(tab) }, ...regionsIn(tab).map(toCell)];
+  const now = kind === 'item' ? item : region?.key ?? ALL + (sido ?? '');
+  const why = kind === 'item' ? `${region ? fullName(region) : sido ?? '서울'}에서 빌리면 돈을 많이 아끼는 순서` : near ? '내 위치에서 가까운 순서' : '빌릴 곳이 많은 순서 (서울 먼저)';
+  const pick = (key: string) => (kind === 'item' ? onItem(key) : key.startsWith(ALL) ? onSido(key.slice(ALL.length) || null) : onRegion(key));
   return (
     <>
-      {open && <div className="scrim" onClick={() => setOpen(null)} aria-hidden />}
-      <div className="dock glass" ref={root} role="group" aria-label="찾는 조건">
+      {open && <div className="scrim" onClick={() => onOpen(false)} aria-hidden />}
+      <div className="dock">
         {open && (
-          <div className="sheet" id="dock-sheet">
-            <div className="sheet-tabs" role="group" aria-label={open === 'item' ? '물건 종류' : '시도'}>
+          <div className="sheet glass" id="dock-sheet" role="group" aria-label="필터">
+            <div className="sheet-kind ds-segment">
+              <button type="button" aria-pressed={kind === 'item'} onClick={() => pickKind('item')}><small className="ds-segment-name">물건</small><b>{findItem(item)!.short}</b></button>
+              <button type="button" aria-pressed={kind === 'region'} onClick={() => pickKind('region')}><small className="ds-segment-name">지역</small><b>{where}</b></button>
+            </div>
+            <div className="sheet-tabs" role="group" aria-label={kind === 'item' ? '물건 종류' : '시도'}>
               {tabs.map((t) => <button key={t} type="button" aria-pressed={t === tab} onClick={(e) => { setTab(t); list.current?.scrollTo(0, 0); e.currentTarget.scrollIntoView({ block: 'nearest', inline: 'center' }); }}>{t}</button>)}
             </div>
             <div className="sheet-list" ref={list}>
               {tab === BEST && <p>{why}</p>}
-              <div>{cells.map((c) => <button key={c.key} type="button" aria-pressed={c.key === now} onClick={pick(() => (open === 'item' ? onItem(c.key) : onRegion(c.key || null)))}><b>{c.name}</b><small>{c.sub}</small></button>)}</div>
+              <div>{cells.map((c) => <button key={c.key} type="button" className="ds-key" aria-pressed={c.key === now} onClick={() => pick(c.key)}><b>{c.name}</b><small>{c.sub}</small></button>)}</div>
+            </div>
+            <div className="sheet-foot">
+              <button type="button" className="toggle ds-key" aria-pressed={free} onClick={onFree}>무료만</button>
+              <button type="button" className="toggle ds-key" onClick={onLocate}>내 주변</button>
+              <button type="button" className="Button_btn Button_md Button_primary" onClick={() => onOpen(false)}>{total ? `${total}곳 보기` : '닫기'}</button>
             </div>
           </div>
         )}
         <div className="bar">
-          <button type="button" aria-expanded={open === 'item'} aria-controls="dock-sheet" onClick={() => toggle('item')}><small>물건</small><b>{findItem(item)!.short}</b></button>
-          <button type="button" aria-expanded={open === 'region'} aria-controls="dock-sheet" onClick={() => toggle('region')}><small>지역</small><b>{region ? fullName(region) : '전국'}</b></button>
-          <button type="button" className="chip" aria-pressed={free} onClick={pick(onFree)}>무료만</button>
-          <button type="button" className="loc" aria-label="내 위치에서 가까운 곳" onClick={pick(onLocate)}>
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden><circle cx="12" cy="12" r="6.500" /><circle cx="12" cy="12" r="1.500" fill="currentColor" /><path d="M12 2v3.500M12 18.500V22M2 12h3.500M18.500 12H22" /></svg></button>
+          <div className="duo glass ds-segment" role="group" aria-label="빌릴지 살지">
+            <button type="button" aria-pressed={!buying} onClick={() => { onOpen(false); onShow(false); }}><small className="ds-segment-name">빌리면</small><b>{rent}</b></button>
+            <button type="button" aria-pressed={buying} onClick={() => { onOpen(false); onShow(true); }}><small className="ds-segment-name">사면</small><b>{price}</b></button>
+          </div>
+          <button type="button" className="round ds-key" ref={round} aria-label={open ? '필터 닫기' : `필터, 지금은 ${where} ${findItem(item)!.name}`} aria-expanded={open} aria-controls="dock-sheet" onClick={() => onOpen(!open)}>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>{open ? <path d="M6 6l12 12M18 6 6 18" /> : <><path d="M4 8h8M18 8h2M4 16h2M12 16h8" /><circle cx="15" cy="8" r="2.500" /><circle cx="9" cy="16" r="2.500" /></>}</svg>
+          </button>
         </div>
       </div>
     </>

@@ -25,7 +25,7 @@ export const regionsFor = (item: string) => REGIONS.filter((r) => PLACES.some((p
 export const itemsIn = (region: string) => ITEMS.filter((i) => PLACES.some((p) => p.items[i.key] && p.regions.includes(region)));
 export const mapUrl = (p: Place) => (p.q === null ? null : `https://map.naver.com/p/search/${encodeURIComponent(p.q ?? p.addr ?? p.name)}`);
 export const sourceUrl = (src: string) => `https://www.data.go.kr/data/${src}/fileData.do`;
-export const weekText = (w: string) => { const [y, m, d] = w.split('-').map(Number); return `${y}.${m}.${d} 주 측정`; };
+export const weekText = (w: string) => { const [y, m, d] = w.split('-').map(Number); return `${y}년 ${m}월 ${d}일 주 측정`; };
 
 export const SITE = process.env.NEXT_PUBLIC_SITE_URL
   ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'http://localhost:3000');

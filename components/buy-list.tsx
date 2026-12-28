@@ -1,30 +1,38 @@
 import type { AiItem } from '@/lib/ai';
 import type { Item } from '@/lib/data';
 import { PriceStrip } from './price-strip';
+import { Speech } from './speech';
 import { entityUrl, questionUrl, shopUrl } from '@/lib/links';
 
-/** 살 사람을 위한 목록. 순서는 AI 답에 나온 횟수이고 판매량이나 품질이 아니다 */
-const TREND = { new: '이번 주에 새로 나옴', up: '지난 3주보다 자주 나옴', down: '지난 3주보다 덜 나옴' };
-export function BuyList({ item, data, panel, all, hidden, onMore }: { item: Item; data: AiItem; panel: number; all: boolean; hidden: boolean; onMore: () => void }) {
-  const { of, list } = data.picks, limit = all ? Infinity : 5;
+/** 살 사람을 위한 도움말: 가격대, 고르는 기준, 살펴볼 제품. 순위를 매기지 않는다 */
+export function BuyList({ item, data, all, onMore }: { item: Item; data: AiItem; all: boolean; onMore: () => void }) {
+  const list = data.picks.list, limit = all ? Infinity : 5;
+  const asked = data.questions.filter((q) => data.tips.some((t) => t.slug === q.slug));
   return (
-    <div hidden={hidden}>
-      {data.price && <><h3 className="list-title">AI가 말한 가격대</h3><PriceStrip price={data.price} /></>}
-      <h3 className="list-title">이번 주 AI가 추천한 {item.name} 브랜드·제품</h3>
-      <p className="muted">최근 4주 답 {of}개에 많이 나온 순서이고, 매주 일요일에 새로 잽니다. 판매량이나 품질 순위가 아닙니다.</p>
-      {list.length === 0 && <p className="empty">이번 주 답에는 이름이 나온 제품이 없습니다.</p>}
-      <ol className="picks">{list.map((p, i) => (
-        <li key={p.slug} hidden={i >= limit}>
-          <div className="place-head"><h4>{p.name}</h4>{p.why?.price && <b className="fee">{p.why.price}</b>}</div>
-          <p className="count"><span className="meter" aria-hidden>{Array.from({ length: panel }, (_, n) => <i key={n} className={n < p.ai ? 'on' : undefined} />)}</span>AI {panel}곳 중 {p.ai}곳이 추천{p.trend && <b className={p.trend}>{TREND[p.trend]}</b>}</p>
-          <p className="muted">4주 답 {of}개 중 {p.month}개, 이번 주 {p.now}개</p>
-          {p.why && <p>{p.why.text} <a className="muted" href={questionUrl(p.why.slug)}>{p.why.model}의 답</a></p>}
-          <p className="pick-links"><a href={shopUrl(p.name)} target="_blank" rel="noreferrer">지금 가격 보기</a><a href={entityUrl(p.slug)} target="_blank" rel="noreferrer">GenRank 기록</a></p>
-        </li>
-      ))}</ol>
-      {!all && list.length > 5 && <button type="button" className="Button_btn Button_md Button_outline more" onClick={onMore}>{list.length - 5}개 더 보기</button>}
-      {data.tips.length > 0 && <div className="tips"><h3 className="list-title">사기 전에 따져 볼 것</h3>
-        <dl>{data.tips.map((t) => <div key={t.title}><dt>{t.title}</dt><dd>{t.text} <a className="muted" href={questionUrl(t.slug)}>{t.model}의 답</a></dd></div>)}</dl></div>}
-    </div>
+    <>
+      {data.price && <section><h3>얼마쯤 할까요?</h3><PriceStrip price={data.price} /></section>}
+      {asked.length > 0 && <section><h3>어떤 걸 고를까요?</h3>
+        {asked.map((q) => <div className="chat" key={q.slug}>
+          <p className="ask">{q.text}</p>
+          {data.tips.filter((t) => t.slug === q.slug).map((t) => <Speech key={t.title} model={t.model}><strong>{t.title}</strong>{t.text}</Speech>)}
+          <a className="more-link" href={questionUrl(q.slug)} target="_blank" rel="noreferrer">GenRank.com에서 전체 답 보기</a>
+        </div>)}</section>}
+      <section><h3>살펴볼 만한 제품</h3>
+        {list.length === 0 ? <p>이번 주에는 AI가 말한 제품이 없어요.</p> : <p className="muted">AI에게 {item.name} 추천을 물었을 때 자주 나온 브랜드와 제품이에요. 판매량이나 품질 순위는 아니에요.</p>}
+        <div className="folds">{list.map((p, i) => {
+          const rent = data.same.find((s) => s.slug === p.slug);
+          return (
+            <details key={p.slug} name="pick" hidden={i >= limit}>
+              <summary><b>{p.name}</b><span>{p.why?.price ?? (rent && '빌릴 수 있어요')}</span></summary>
+              {p.why && <Speech model={p.why.model}>{p.why.text}</Speech>}
+              {rent && <p>사기 전에 빌려서 써 보세요. {rent.where}에서 빌릴 수 있어요.</p>}
+              <div className="pair"><a className="Button_btn Button_md Button_primary" href={shopUrl(p.name)} target="_blank" rel="noreferrer">지금 가격 보기</a>
+                <a className="Button_btn Button_md Button_outline" href={entityUrl(p.slug)} target="_blank" rel="noreferrer">GenRank.com에서 보기</a></div>
+            </details>
+          );
+        })}</div>
+        {!all && list.length > 5 && <button type="button" className="Button_btn Button_md Button_outline more" onClick={onMore}>{list.length - 5}개 더 보기</button>}
+      </section>
+    </>
   );
 }

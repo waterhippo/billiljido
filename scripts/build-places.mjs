@@ -62,7 +62,7 @@ const last = (r) => r.at(-1);
 // 대구: 동 이름만 있고 정확한 장소와 전화번호는 파일에 없다
 for (const [id, region, gu] of [['15135984', 'daegu-dalseo', '달서구'], ['15132049', 'daegu-seo', '서구']])
   for (const [dong, list] of group(rows(id), 0))
-    add({ regions: [region], name: `${dong} 공구 대여`, q: `대구 ${gu} ${dong} 행정복지센터`, note: `목록에 동 이름만 있습니다. 장소는 ${gu}청에 확인하세요.`, src: id },
+    add({ regions: [region], name: `${dong} 공구 대여`, q: `대구 ${gu} ${dong} 행정복지센터`, note: `정확한 장소는 ${gu}청에 확인하세요.`, src: id },
       list.map((x) => ({ name: x[2] ? `${x[1]} ${x[2]}` : x[1], qty: +x[3] || 0 })));
 // 서울
 for (const x of rows('15089899'))
@@ -75,7 +75,7 @@ for (const x of rows('15098015'))
 for (const x of rows('15089904')) {
   const closed = /공사중/.test(x[1]);
   add({ regions: ['seoul-yangcheon'], name: x[1].replace(/\(공사중.*\)/, '').trim(), addr: x[2], phone: x[11], hours: x[6], days: 14, fee: { year: 10000 },
-    ...(closed && { note: '자료에 공사 중으로 적혀 있습니다. 다시 열었는지 확인하세요.' }), src: '15089904', asOf: last(x) }, [{ key: 'toy', name: null }]);
+    ...(closed && { note: '공사 중이라고 안내된 곳이에요. 가기 전에 문을 열었는지 확인하세요.' }), src: '15089904', asOf: last(x) }, [{ key: 'toy', name: null }]);
 }
 {
   const count = (list) => [{ key: 'toy', name: null, qty: list.length }];

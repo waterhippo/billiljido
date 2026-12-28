@@ -1,27 +1,26 @@
 import { mapUrl, sourceUrl, type Place } from '@/lib/data';
 import { feeText } from '@/lib/verdict.mjs';
 
-/** 접힌 곳도 첫 HTML에는 모두 들어 있다 */
-export function PlaceList({ places, item, limit, saved, onSave }: { places: Place[]; item: string; limit: number; saved: string[]; onSave: (p: Place) => void }) {
+/** 한 곳씩 펼쳐 본다. 접힌 곳도 첫 HTML에는 모두 들어 있다 */
+export function PlaceList({ places, item, limit }: { places: Place[]; item: string; limit: number }) {
   return (
-    <ul className="places">{places.map((p, i) => {
+    <div className="folds">{places.map((p, i) => {
       const s = p.items[item], map = mapUrl(p), old = p.asOf < '2026';
       return (
-        <li key={p.id} hidden={i >= limit}>
-          <div className="place-head"><h3>{p.name}</h3><b className="fee">{s.fee ? feeText(s.fee) : '요금 전화 확인'}</b></div>
+        <details key={p.id} name="place" open={i === 0} hidden={i >= limit}>
+          <summary><b>{p.name}</b><span>{s.fee ? feeText(s.fee) : '요금은 전화로 확인'}</span></summary>
           {s.models.length > 0 && <p>{s.models.slice(0, 6).join(', ')}{s.models.length > 6 && ` 외 ${s.models.length - 6}가지`}</p>}
-          <p className="muted">{[s.qty && `${s.qty.toLocaleString('ko-KR')}개 보유`, p.days && `${p.days}일 대여`, p.hours, p.who && `대상 ${p.who}`].filter(Boolean).join(', ')}</p>
+          <p className="muted">{[s.qty && `${s.qty.toLocaleString('ko-KR')}개`, p.days && `${p.days}일 동안 대여`, p.hours, p.who && `대상: ${p.who}`].filter(Boolean).join(', ')}</p>
           {p.addr && <p className="muted">{p.addr}</p>}
           {p.note && <p className="muted">{p.note}</p>}
-          <p className={old ? 'old' : 'muted'}><a href={sourceUrl(p.src)} target="_blank" rel="noreferrer">{p.asOf} 자료</a>{old && ', 방문 전 전화 확인'}</p>
+          <p className={old ? 'old' : 'muted'}><a href={sourceUrl(p.src)} target="_blank" rel="noreferrer">{p.asOf} 기준 정보</a>{old && ', 바뀌었을 수 있으니 전화로 확인하세요'}</p>
           <div className="pair">
-            {p.phone && <a className="Button_btn Button_md Button_primary" href={`tel:${p.phone}`}>전화 {p.phone}</a>}
-            {map && <a className={`Button_btn Button_md ${p.phone ? 'Button_outline' : 'Button_primary'}`} href={map} target="_blank" rel="noreferrer">{p.phone ? '길 찾기' : '네이버 지도에서 찾기'}</a>}
-            {!p.phone && !map && <a className="Button_btn Button_md Button_primary" href="https://www.eshare.go.kr" target="_blank" rel="noreferrer">공유누리에서 예약</a>}
-            <button type="button" className="Button_btn Button_md Button_ghost" disabled={saved.includes(p.id)} onClick={() => onSave(p)}>{saved.includes(p.id) ? '적었습니다' : '적어 두기'}</button>
+            {p.phone && <a className="Button_btn Button_md Button_primary" href={`tel:${p.phone}`}>전화하기 {p.phone}</a>}
+            {map && <a className={`Button_btn Button_md ${p.phone ? 'Button_outline' : 'Button_primary'}`} href={map} target="_blank" rel="noreferrer">길 찾기</a>}
+            {p.web && <a className="Button_btn Button_md Button_ghost" href={p.web} target="_blank" rel="noreferrer">인터넷으로 예약하기</a>}
           </div>
-        </li>
+        </details>
       );
-    })}</ul>
+    })}</div>
   );
 }

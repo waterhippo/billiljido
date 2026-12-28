@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const rs = regionsFor(item.key);
   return {
     title: `${item.name} 빌리는 곳 ${placesFor(item.key).length}곳`,
-    description: `${item.name}${item.josa} 사기 전에 빌릴 수 있는 공공 대여소를 ${rs.slice(0, 4).map(fullName).join(', ')}${rs.length > 4 ? ` 등 ${rs.length}개 지역` : ''}에서 찾아보세요. 요금과 전화번호를 함께 보여 드립니다.`,
+    description: `${item.name}${item.josa} 사기 전에 빌릴 수 있는 공공기관을 ${rs.slice(0, 4).map(fullName).join(', ')}${rs.length > 4 ? ` 등 ${rs.length}개 지역` : ''}에서 찾아보세요. 요금과 전화번호도 함께 볼 수 있어요.`,
     alternates: { canonical: `/${item.key}` },
   };
 }
@@ -25,5 +25,5 @@ export default async function ItemPage({ params }: P) {
   const item = findItem((await params).item);
   if (!item) notFound();
   const w = await getWeek();
-  return <Explorer key={item.key} ai={aiItems(w)} total={{ answers: w.answers, mentions: w.mentions, panel: w.panel }} week={w.week} stale={w.stale} item={item.key} />;
+  return <Explorer key={item.key} ai={aiItems(w)} week={w.week} stale={w.stale} item={item.key} />;
 }

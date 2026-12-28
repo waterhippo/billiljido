@@ -7,17 +7,16 @@ export type Named = { name: string; slug: string; answers: number };
 /** month: 최근 4주 답 가운데 이 이름이 나온 수, now: 이번 주, ai: 4주 동안 이 이름을 말한 AI 서비스 수 */
 export type Pick = { name: string; slug: string; month: number; now: number; ai: number; trend: 'new' | 'up' | 'down' | null; why: { text: string; price: string | null; model: string; slug: string } | null };
 export type Tip = { title: string; text: string; model: string; slug: string };
-export type Chat = { slug: string; text: string; replies: { ai: string; names: string[]; more: number; borrow: boolean }[] };
 export type ItemWeek = {
   questions: { slug: string; text: string; answers: number }[]; answers: number;
-  mentions: { slug: string; model: string; quote: string }[]; price: { median: number; count: number; low: number; high: number; list: number[] } | null; tips: Tip[]; chat: Chat | null; named: Named[]; picks: { of: number; list: Pick[] };
+  mentions: { slug: string; model: string; quote: string }[]; price: { median: number; count: number; low: number; high: number; list: number[] } | null; tips: Tip[]; named: Named[]; picks: { of: number; list: Pick[] };
 };
 export type Week = { week: string; panel: number; answers: number; mentions: number; items: Record<string, ItemWeek> };
 
 // 주 확인은 6시간에 한 번, 한 주치 수치는 주마다 한 번만 요청한다.
 const currentWeek = unstable_cache(() => latestWeek(process.env.GENRANK_API_KEY!), ['genrank-latest-week'], { revalidate: 21600 });
 const weekData = (week: string) =>
-  unstable_cache(() => fetchWeek(process.env.GENRANK_API_KEY!, week) as Promise<Week>, ['genrank-week-v4', week], { revalidate: false })();
+  unstable_cache(() => fetchWeek(process.env.GENRANK_API_KEY!, week) as Promise<Week>, ['genrank-week-v6', week], { revalidate: false })();
 
 type Result = Week & { stale: boolean };
 const saved = snapshot as Week;

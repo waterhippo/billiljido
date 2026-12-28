@@ -21,8 +21,8 @@ function zoom(list: Region[]) {
   return { z, tx: BOX.x + BOX.w / 2 - ((x0 + x1) / 2) * z, ty: BOX.y + BOX.h / 2 - ((y0 + y1) / 2) * z };
 }
 
-export function KoreaMap({ regions, count, sido, region, onSido, onRegion, onReset }: {
-  regions: Region[]; count: (r: Region) => number; sido: string | null; region: string | null;
+export function KoreaMap({ regions, count, sum, sido, region, onSido, onRegion, onReset }: {
+  regions: Region[]; count: (r: Region) => number; sum: (sido: string) => number; sido: string | null; region: string | null;
   onSido: (s: string) => void; onRegion: (key: string) => void; onReset: () => void;
 }) {
   const inside = sido ? regions.filter((r) => r.sido === sido) : [];
@@ -30,7 +30,6 @@ export function KoreaMap({ regions, count, sido, region, onSido, onRegion, onRes
   const place = ([x, y]: number[]): CSSProperties => ({
     left: `${((x * z + tx - BOX.x) / BOX.w) * 100}%`, top: `${((y * z + ty - BOX.y) / BOX.h) * 100}%`,
   });
-  const sum = (s: string) => regions.filter((r) => r.sido === s).reduce((n, r) => n + count(r), 0);
   const active = [...new Set(regions.map((r) => r.sido))];
   const on = new Set(regions.map((r) => r.key));
   return (
@@ -45,15 +44,15 @@ export function KoreaMap({ regions, count, sido, region, onSido, onRegion, onRes
           </g>
         </svg>
         {!sido && active.map((s) => (
-          <button key={s} type="button" className="pin" style={place(LABEL[s])} onClick={() => onSido(s)} aria-label={`${s} ${sum(s)}곳`}><b>{s}</b> {sum(s)}</button>
+          <button key={s} type="button" className="pin ds-key" style={place(LABEL[s])} onClick={() => onSido(s)} aria-label={`${s} ${sum(s)}곳`}><b>{s}</b> {sum(s)}</button>
         ))}
         {/* 지역이 많으면 서로 가리지 않게 이름만 적는다 */}
         {inside.map((r) => (
-          <button key={r.key} type="button" className={`pin${inside.length > 9 ? ' tight' : ''}`} style={place(at(r.key))} aria-pressed={r.key === region} onClick={() => onRegion(r.key)} aria-label={`${r.sido} ${r.name} ${count(r)}곳`}><b>{short(r.name)}</b>{inside.length <= 9 && ` ${count(r)}`}</button>
+          <button key={r.key} type="button" className={`pin ds-key${inside.length > 9 ? ' tight' : ''}`} style={place(at(r.key))} aria-pressed={r.key === region} onClick={() => onRegion(r.key)} aria-label={`${r.sido} ${r.name} ${count(r)}곳`}><b>{short(r.name)}</b>{inside.length <= 9 && ` ${count(r)}`}</button>
         ))}
       </div>
-      {sido && <button type="button" className="map-back" onClick={onReset}>전국 보기</button>}
-      {!regions.length && <p className="map-none">조건에 맞는 곳이 없습니다</p>}
+      {sido && <button type="button" className="map-back ds-key" onClick={onReset}>전국 보기</button>}
+      {!regions.length && <p className="map-none">조건에 맞는 곳이 없어요</p>}
     </div>
   );
 }

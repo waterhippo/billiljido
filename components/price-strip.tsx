@@ -14,15 +14,15 @@ export function PriceStrip({ price }: { price: NonNullable<AiItem['price']> }) {
   const tall = Math.max(3, ...stacks.values()) * 11 + 6;
   return (
     <figure className="strip">
-      <figcaption>대체로 <b>{won(price.low)}~{won(price.high)}</b></figcaption>
+      <figcaption>AI가 알려 준 가격은 보통 <b>{won(price.low)}~{won(price.high)}</b>이에요</figcaption>
       <div className="strip-plot" style={{ height: tall + 26 }} aria-hidden>
-        <span className="strip-mid" style={{ left: at(price.median), transform: `translateX(${mid < 0.2 ? '-10%' : mid > 0.8 ? '-90%' : '-50%'})` }}>가운데 {won(price.median)}</span>
+        <span className="strip-mid" style={{ left: at(price.median), transform: `translateX(${mid < 0.2 ? '-10%' : mid > 0.8 ? '-90%' : '-50%'})` }}>중간 가격 {won(price.median)}</span>
         <i className="band" style={{ left: at(price.low), width: `${((price.high - price.low) / max) * 100}%` }} />
         <i className="line" style={{ left: at(price.median) }} />
         {dots.map((d, i) => <i key={i} className="pt" style={{ left: at(mean(d.col)), bottom: 4 + d.row * 11 }} title={won(d.n)} />)}
       </div>
       <div className="strip-axis" aria-hidden><span>0원</span><span>{won(Math.round(max))}</span></div>
-      <p className="muted">점 하나가 AI 답에 적힌 가격 하나, 모두 {price.count}개{cut > 0 && ` (더 비싼 ${cut}개는 그림 밖)`}. 색칠한 구간에 절반쯤이 모여 있고, 비슷한 값은 위로 쌓았습니다.</p>
+      <p className="muted">점 하나가 AI가 말한 가격 하나예요. 모두 {price.count}개{cut > 0 && `이고, 훨씬 비싼 ${cut}개는 그림에서 뺐어요`}{cut === 0 && '예요'}. 지금 가격은 다를 수 있으니 사기 전에 확인하세요.</p>
     </figure>
   );
 }

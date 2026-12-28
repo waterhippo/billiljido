@@ -15,8 +15,8 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   if (!item || !region) return {};
   const ps = placesFor(item.key, region.key);
   return {
-    title: `${fullName(region)} ${item.name} 대여`,
-    description: `${fullName(region)}에서 ${item.name}${item.josa} 빌릴 수 있는 공공 대여소 ${ps.length}곳: ${ps.slice(0, 3).map((x) => x.name).join(', ')}. 요금과 연락처를 확인하세요.`,
+    title: `${fullName(region)} ${item.name} 빌리는 곳`,
+    description: `${fullName(region)}에서 ${item.name}${item.josa} 빌릴 수 있는 곳 ${ps.length}곳: ${ps.slice(0, 3).map((x) => x.name).join(', ')}. 요금과 전화번호를 확인하세요.`,
     alternates: { canonical: `/${item.key}/${region.key}` },
   };
 }
@@ -25,5 +25,5 @@ export default async function RegionPage({ params }: P) {
   const p = await params, item = findItem(p.item), region = findRegion(p.region);
   if (!item || !region) notFound();
   const w = await getWeek();
-  return <Explorer key={`${item.key}-${region.key}`} ai={aiItems(w)} total={{ answers: w.answers, mentions: w.mentions, panel: w.panel }} week={w.week} stale={w.stale} item={item.key} region={region.key} />;
+  return <Explorer key={`${item.key}-${region.key}`} ai={aiItems(w)} week={w.week} stale={w.stale} item={item.key} region={region.key} />;
 }

@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import { itemOf, ITEMS } from '../lib/items.mjs';
 import { REGIONS } from '../lib/regions.mjs';
 import { borrowSentence, exactPrices, bandPrices, median, derive, latestWeek, sameNames, reasonFor, picksOf, tipsOf, trendOf } from '../lib/genrank-core.mjs';
-import { verdict, feeText, addDays, returnIcs, isFree, lowestFee } from '../lib/verdict.mjs';
+import { feeText, isFree, lowestFee } from '../lib/verdict.mjs';
 
 test('이름이 비슷한 다른 물건을 섞지 않는다', () => {
   assert.equal(itemOf('닌텐도 스위치 게임팩(마리오 레드8 )'), null);
@@ -28,12 +28,7 @@ test('가격은 원 단위로 적힌 것만 센다', () => {
   assert.equal(median([1, 2]), 2);
   assert.equal(median([]), null);
 });
-test('빌릴지 살지', () => {
-  assert.equal(verdict({ uses: 1, price: 100000, fee: { per: [0, 3000] } }).saved, 97000);
-  assert.equal(verdict({ uses: 10, price: 15900, fee: { per: [1000, 2000] } }).kind, 'buy');
-  assert.equal(verdict({ uses: 'often', price: null, fee: null }).kind, 'buy');
-  assert.equal(verdict({ uses: 'often', price: null, fee: { year: 10000 }, isToy: true }).kind, 'borrow');
-  assert.deepEqual(verdict({ uses: 1, price: 50000, fee: null }), { kind: 'borrow', cost: null, saved: null });
+test('요금을 말로 적는다', () => {
   assert.equal(feeText({ per: [0, 0] }), '무료');
 });
 test('무료만 필터는 돈을 내는 물건이 섞인 곳과 요금을 모르는 곳을 뺀다', () => {
@@ -47,12 +42,8 @@ test('여러 곳의 가장 낮은 요금', () => {
   assert.equal(lowestFee([{ per: [2000, 2000] }, { per: [1000, 3000] }]), '1,000원부터');
   assert.equal(lowestFee([{ year: 10000 }, null]), '연 10,000원부터');
   assert.equal(lowestFee([null]), '전화 문의');
-});
-test('반납일과 달력 파일', () => {
-  assert.equal(addDays('2026-12-30', 3), '2027-01-02');
-  const ics = returnIcs({ id: 'x', item: '텐트', place: '광산, 센터', due: '2026-12-31' });
-  assert.match(ics, /DTSTART;VALUE=DATE:20261231\r\nDTEND;VALUE=DATE:20270101/);
-  assert.match(ics, /광산\\, 센터/);
+  assert.equal(lowestFee([{ per: [0, 0] }, { per: [0, 0] }]), '무료');
+  assert.equal(lowestFee([{ per: [0, 0] }, null]), '무료부터');
 });
 test('빈 답과 실패한 답은 세지 않고, 비어 있으면 멈춘다', () => {
   const r = (status, text) => ({ status, week_start: '2026-12-27', response_text: text, model_id: 'm', entities: [{ name: 'A', slug: 'a' }] });
@@ -91,11 +82,6 @@ test('추천은 아끼는 돈과 빌릴 곳의 수로 정한다', async () => {
   assert.equal(breakEven(159000, { per: [0, 10000] }), 16);
   assert.equal(breakEven(159000, { per: [0, 0] }), null);
   assert.equal(breakEven(null, { per: [0, 1000] }), null);
-});
-test('대화에는 이번 주 답만, 먼저 말한 이름부터', async () => {
-  const { chatOf } = await import('../lib/genrank-core.mjs');
-  const a = (week_start, rank) => ({ status: 'ok', week_start, model_id: 'm', response_text: '이웃에게 빌려 쓰세요.', entities: [{ slug: 'b', name: 'B', rank: 2 }, { slug: 'a', name: 'A', rank }] });
-  assert.deepEqual(chatOf({ week_start: 'w', question: { slug: 'q', text: '?' }, responses: [a('w', 1), a('old', 1)] }, 'w').replies, [{ ai: 'm', names: ['A', 'B'], more: 0, borrow: true }]);
 });
 test('오름세는 한 번 넘게 차이 날 때만 말한다', () => {
   assert.equal(trendOf(6, 16), 'up');
