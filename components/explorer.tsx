@@ -10,9 +10,11 @@ import { BuyList } from './buy-list';
 import { BEST, FilterBar } from './filter-bar';
 import { KoreaMap } from './korea-map';
 import { PlaceList } from './place-list';
+import { holdBars } from './scroll-bars';
 import { Source } from './source';
 import { Speech } from './speech';
 
+type Toast = { id: number; title: string; sub: string };
 type Sel = { item: string; sido: string | null; region: string | null; free: boolean };
 const SIDOS = [...new Set(REGIONS.map((r) => r.sido))];
 const FIRST = 5;
@@ -34,10 +36,11 @@ export function Explorer({ ai, week, stale, item: item0, region: region0 }: { ai
   // 물방울이 왼쪽으로 가는지. 먼저 움직일 끝을 정한다
   const [back, setBack] = useState(false);
   const [me, setMe] = useState<{ lat: number; lon: number } | null>(null);
-  const [note, setNote] = useState('');
+  const [toast, setToast] = useState<Toast | null>(null);
   const [buying, setBuying] = useState(false);
   const [all, setAll] = useState(false);
   const [open, setOpen] = useState(false);
+  const changed = useRef(false); // 필터를 연 채로 조건을 바꿨는지
   const panel = useRef<HTMLElement>(null), body = useRef<HTMLDivElement>(null);
   // 뒤로 가기로 돌아오거나 ?free=1 주소로 열었을 때
   useEffect(() => setSel((s) => { const n = fromPath(s); return toPath(n) === toPath(s) ? s : n; }), []);
@@ -48,7 +51,7 @@ export function Explorer({ ai, week, stale, item: item0, region: region0 }: { ai
   const regions = regionsFor(item.key).filter((r) => list(item.key, r.key).length);
   const count = (r: Region) => list(item.key, r.key).length;
   // 여러 구를 함께 맡는 곳은 한 번만 센다
-  const listIn = (k: string, s: string) => list(k).filter((p) => p.regions.some((x) => findRegion(x)!.sido === s));
+  const listIn = (k: string, s: string, free = sel.free) => list(k, undefined, free).filter((p) => p.regions.some((x) => findRegion(x)!.sido === s));
   const inSido = (s: string) => listIn(item.key, s).length;
   const places = list(item.key, sel.region ?? undefined).filter((p) => region || !sel.sido || p.regions.some((k) => findRegion(k)!.sido === sel.sido));
   const near = sel.sido ?? HOME;
@@ -62,28 +65,47 @@ export function Explorer({ ai, week, stale, item: item0, region: region0 }: { ai
   const nearest = (k: string, from: { lat: number; lon: number }, free = sel.free) =>
     regionsFor(k).filter((r) => list(k, r.key, free).length).sort((a, b) => km(from, a) - km(from, b))[0];
 
-  function go(next: Sel, message = '') {
-    setSel(next); setNote(message); setAll(false); body.current?.scrollTo(0, 0);
+  const say = (title: string, sub = '') => setToast(title ? { id: Date.now(), title, sub } : null);
+  function go(next: Sel, message = '', sub = '') {
+    setSel(next); say(message, sub); setAll(false); body.current?.scrollTo(0, 0);
     history.replaceState(null, '', toPath(next));
     const r = next.region && findRegion(next.region);
-    requestAnimationFrame(reveal);
+    // 필터가 열려 있으면 뒤 화면을 움직이지 않고, 닫을 때 옮긴다
+    if (open) changed.current = true; else requestAnimationFrame(reveal);
     document.title = `${r ? `${fullName(r)} ` : ''}${findItem(next.item)!.name} 빌리는 곳 | 빌릴지도`;
+  }
+  function openFilter(next: boolean) {
+    setOpen(next); holdBars();
+    if (!next && changed.current) requestAnimationFrame(reveal);
+    changed.current = false;
   }
   function show(buy: boolean) {
     setBuying(buy); setAll(false); body.current?.scrollTo(0, 0);
+    holdBars();
     if (innerWidth < 900) requestAnimationFrame(() => panel.current?.scrollIntoView({ block: 'start' }));
   }
   /** 고른 뒤 결과가 화면 밖이면 지도와 결과가 함께 보이는 데로 옮긴다 */
   function reveal() {
     const top = panel.current?.getBoundingClientRect().top ?? 0;
-    if (innerWidth < 900 && (top < 0 || top > innerHeight * 0.65)) scrollBy({ top: top - innerHeight * 0.5, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+    if (innerWidth < 900 && (top < 0 || top > innerHeight * 0.65)) holdBars(), scrollBy({ top: top - innerHeight * 0.5, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
   }
   function pickItem(k: string) {
-    if (!region) return !sel.sido || listIn(k, sel.sido).length ? go({ ...sel, item: k }) : go({ ...sel, item: k, sido: null }, `${sel.sido}에는 없어서 전국에서 찾았어요`);
-    if (list(k, region.key).length) return go({ ...sel, item: k });
-    const near = nearest(k, region);
-    if (!near) return go({ ...sel, item: k, sido: null, region: null });
-    go({ ...sel, item: k, sido: near.sido, region: near.key }, `${region.name}에는 없어서 가장 가까운 ${fullName(near)}를 보여 드려요`);
+    // 전국 어디에도 무료가 없으면 빈 화면 대신 무료만을 끈다
+    const free = sel.free && list(k).length > 0, base = { ...sel, item: k, free };
+    const move = (next: Sel, title = '', sub = '') => (sel.free && !free ? go(next, `무료 ${noun(k)} 없어서 무료만을 껐어요`, sub) : go(next, title, sub));
+    if (!region) return !sel.sido || listIn(k, sel.sido, free).length ? move(base) : move({ ...base, sido: null }, `${sel.sido}에는 ${noun(k)} 없어요`, '전국에서 찾아 보여 드려요');
+    if (list(k, region.key, free).length) return move(base);
+    const near = nearest(k, region, free);
+    if (!near) return move({ ...base, sido: null, region: null });
+    move({ ...base, sido: near.sido, region: near.key }, `${region.name}에는 ${noun(k)} 없어요`, `가장 가까운 ${fullName(near)}${ends(near.name) ? '을' : '를'} 보여 드려요`);
+  }
+  /** 무료인 곳이 없으면 켜지 않고, 없다는 것과 대신 볼 곳을 알린다 */
+  function pickFree() {
+    const k = item.key;
+    if (sel.free || (region ? list(k, region.key, true) : sel.sido ? listIn(k, sel.sido, true) : list(k, undefined, true)).length) return go({ ...sel, free: !sel.free });
+    const near = region && nearest(k, region, true), rest = list(k, undefined, true).length;
+    say(`${region ? `${fullName(region)}에는 ` : sel.sido ? `${sel.sido}에는 ` : ''}무료 ${noun(k)} 없어요`,
+      near ? `가장 가까운 무료 대여처는 ${fullName(near)}` : rest ? `전국으로 넓히면 무료인 곳이 ${rest}곳 있어요` : `대신 ${places.length}곳을 그대로 보여 드려요`);
   }
   function pickRegion(key: string, message = '') {
     go({ ...sel, region: key, sido: findRegion(key)!.sido }, message);
@@ -94,14 +116,14 @@ export function Explorer({ ai, week, stale, item: item0, region: region0 }: { ai
   }
   const reset = () => go({ ...sel, sido: null, region: null });
   function locate() {
-    if (!navigator.geolocation) return setNote('이 브라우저에서는 위치를 알 수 없어요. 지역을 직접 골라 주세요');
-    setNote('가까운 곳을 찾고 있어요');
+    if (!navigator.geolocation) return say('이 브라우저에서는 위치를 알 수 없어요. 지역을 직접 골라 주세요');
+    say('가까운 곳을 찾고 있어요');
     navigator.geolocation.getCurrentPosition(({ coords }) => {
       const me = { lat: coords.latitude, lon: coords.longitude }, r = nearest(item.key, me);
       setMe(me);
-      if (!r) return setNote('조건에 맞는 곳이 없어요');
+      if (!r) return say('조건에 맞는 곳이 없어요');
       pickRegion(r.key, `가장 가까운 곳은 ${fullName(r)}, 약 ${Math.max(1, Math.round(km(me, r)))}km 떨어져 있어요`);
-    }, () => setNote('위치를 확인하지 못했어요. 지역을 직접 골라 주세요'), { timeout: 8000, maximumAge: 600000 });
+    }, () => say('위치를 확인하지 못했어요. 지역을 직접 골라 주세요'), { timeout: 8000, maximumAge: 600000 });
   }
   const soft = (f: () => void) => (e: MouseEvent) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); f(); };
 
@@ -113,12 +135,17 @@ export function Explorer({ ai, week, stale, item: item0, region: region0 }: { ai
 
   return (
     <div className="ex">
-      <div className="find">
+      <div className="find" inert={open}>
         <div className="ex-title">
           <h1>살래 말래? 동네에서 빌릴지도</h1>
           <p>가끔 쓰는 물건, 사기 전에 빌릴 수 있는지 찾아보세요.</p>
-          <button type="button" className="now-pick ds-key" onClick={() => setOpen(true)}><b>{item.name}</b> {region ? fullName(region) : sel.sido ?? '전국'}{sel.free && ', 무료만'}<span>바꾸기</span></button>
         </div>
+        {/* 휴대폰: 지금 고른 조건. 바꾸는 일은 아래 필터에서만 한다. 스크롤해도 위에 남는다 */}
+        <dl className="status">
+          <div><dt>물건</dt><dd key={item.key}>{item.short}</dd></div>
+          <div><dt>지역</dt><dd key={region?.key ?? sel.sido ?? ''}>{region ? fullName(region) : sel.sido ? `${sel.sido} 전체` : '전국'}</dd></div>
+          <div><dt>{sel.free ? '무료로 빌릴 곳' : '빌릴 곳'}</dt><dd key={`${places.length}${sel.free}`}>{places.length}곳</dd></div>
+        </dl>
 
         <div className="filters">
           <div className="tabs ds-segment" data-dir={back ? 'back' : undefined} role="group" aria-label="종류">
@@ -130,7 +157,7 @@ export function Explorer({ ai, week, stale, item: item0, region: region0 }: { ai
               {SIDOS.map((s) => { const rs = regions.filter((r) => r.sido === s); return (rs.length > 0 || sel.sido === s) && <optgroup key={s} label={s}><option value={`sido:${s}`}>{s} 전체</option>{rs.map((r) => <option key={r.key} value={r.key}>{fullName(r)}</option>)}</optgroup>; })}
               {region && !count(region) && <option value={region.key}>{fullName(region)}</option>}
             </select><Chevron /></span>
-            <button type="button" className="toggle ds-key" aria-pressed={sel.free} onClick={() => go({ ...sel, free: !sel.free })}>무료만</button>
+            <button type="button" className="toggle ds-key" aria-pressed={sel.free} onClick={pickFree}>무료만</button>
             <button type="button" className="toggle ds-key" onClick={locate}>내 주변</button>
           </div>
           <nav className="items" aria-label={`${tab} 물건`}>
@@ -140,16 +167,15 @@ export function Explorer({ ai, week, stale, item: item0, region: region0 }: { ai
 
         <div className="map-side">
           <KoreaMap regions={regions} count={count} sum={inSido} sido={sel.sido} region={sel.region} onSido={pickSido} onRegion={(k) => pickRegion(k)} onReset={reset} />
-          <p className="note" role="status">{note}</p>
         </div>
       </div>
 
-      <FilterBar open={open} onOpen={setOpen} buying={buying} rent={places.length ? rent : '없음'} price={price ? won(price) : '제품 보기'} onShow={show} total={places.length}
+      <FilterBar open={open} onOpen={openFilter} toast={toast} onToastEnd={() => setToast(null)} buying={buying} rent={places.length ? rent : '없음'} price={price ? won(price) : '제품 보기'} onShow={show} total={places.length}
         item={item.key} region={region} sido={sel.sido} sidos={SIDOS.filter((s) => regions.some((r) => r.sido === s))} free={sel.free} near={!!me} bestItems={best} bestRegions={bestRegions} regionsIn={(s) => regions.filter((r) => r.sido === s)}
         itemSub={(k) => brief(region ? list(k, region.key) : sel.sido ? listIn(k, sel.sido) : list(k), k)} regionSub={(r) => brief(list(item.key, r.key))} sidoSub={(s) => brief(s ? listIn(item.key, s) : list(item.key))}
-        onItem={pickItem} onRegion={(k) => pickRegion(k)} onSido={(s) => (s ? go({ ...sel, sido: s, region: null }) : reset())} onFree={() => go({ ...sel, free: !sel.free })} onLocate={locate} />
+        onItem={pickItem} onRegion={(k) => pickRegion(k)} onSido={(s) => (s ? go({ ...sel, sido: s, region: null }) : reset())} onFree={pickFree} onLocate={locate} />
 
-      <section className="panel" ref={panel} aria-label="찾은 결과">
+      <section className="panel" ref={panel} inert={open} aria-label="찾은 결과">
         <div className="panel-head">
           <h2>{item.name} <span>{region ? fullName(region) : sel.sido ?? '전국'} {places.length}곳</span></h2>
           <div className="cost ds-segment" role="group" aria-label="빌릴지 살지">
@@ -164,7 +190,7 @@ export function Explorer({ ai, week, stale, item: item0, region: region0 }: { ai
             {places.length === 0 ? (
               <div className="empty">
                 <p>{region ? `${fullName(region)}에는 ` : ''}{item.name}{item.josa} 무료로 빌려주는 곳이 없어요. 요금을 알 수 없는 곳은 뺐어요.</p>
-                <div className="pair">
+                <div className="ds-actions">
                   <button type="button" className="Button_btn Button_md Button_primary" onClick={() => go({ ...sel, free: false })}>무료 아닌 곳도 보기</button>
                   {region && nearest(item.key, region) && <button type="button" className="Button_btn Button_md Button_outline" onClick={() => pickRegion(nearest(item.key, region).key)}>{fullName(nearest(item.key, region))} 보기</button>}
                 </div>
@@ -187,4 +213,7 @@ export function Explorer({ ai, week, stale, item: item0, region: region0 }: { ai
     </div>
   );
 }
+/** 받침이 있는지 */
+const ends = (s: string) => (s.charCodeAt(s.length - 1) - 0xac00) % 28 > 0;
+const noun = (k: string) => `${findItem(k)!.name}${findItem(k)!.josa === '을' ? '이' : '가'}`;
 const Chevron = () => <svg className="Input_selectChevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="m6 9 6 6 6-6" /></svg>;

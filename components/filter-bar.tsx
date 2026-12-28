@@ -8,7 +8,8 @@ export const BEST = '추천';
 const ALL = 'sido:';
 
 /** 휴대폰 아래 막대. 가운데는 빌리면/사면, 오른쪽 동그라미는 필터 */
-export function FilterBar({ open, onOpen, buying, rent, price, onShow, total, item, region, sido, sidos, free, near, bestItems, bestRegions, regionsIn, itemSub, regionSub, sidoSub, onItem, onRegion, onSido, onFree, onLocate }: {
+export function FilterBar({ toast, onToastEnd, open, onOpen, buying, rent, price, onShow, total, item, region, sido, sidos, free, near, bestItems, bestRegions, regionsIn, itemSub, regionSub, sidoSub, onItem, onRegion, onSido, onFree, onLocate }: {
+  toast: { id: number; title: string; sub: string } | null; onToastEnd: () => void;
   open: boolean; onOpen: (open: boolean) => void; buying: boolean; rent: string; price: string; onShow: (buy: boolean) => void; total: number;
   item: string; region: Region | null; sido: string | null; sidos: string[]; free: boolean; near: boolean;
   bestItems: string[]; bestRegions: Region[]; regionsIn: (sido: string) => Region[]; itemSub: (k: string) => string; regionSub: (r: Region) => string; sidoSub: (s: string | null) => string;
@@ -20,9 +21,12 @@ export function FilterBar({ open, onOpen, buying, rent, price, onShow, total, it
   useEffect(() => {
     if (!open) return;
     const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') { onOpen(false); round.current?.focus(); } };
-    document.addEventListener('keydown', esc);
-    return () => document.removeEventListener('keydown', esc);
-  }, [open, onOpen]);
+    // 열려 있는 동안 뒤 화면은 움직이지도 눌리지도 않는다. 넓은 화면으로 바뀌면 닫는다
+    const wide = matchMedia('(min-width:900px)'), shut = () => onOpen(false), top = document.querySelector<HTMLElement>('.top');
+    document.addEventListener('keydown', esc); wide.addEventListener('change', shut);
+    if (top) top.inert = true;
+    return () => { document.removeEventListener('keydown', esc); wide.removeEventListener('change', shut); if (top) top.inert = false; };
+  });
   const pickKind = (k: 'item' | 'region') => { setKind(k); setTab(BEST); list.current?.scrollTo(0, 0); };
   const where = region ? fullName(region) : sido ?? '전국';
   const tabs = [BEST, ...(kind === 'item' ? GROUPS.map((g) => g.name) : sidos)];
@@ -37,19 +41,21 @@ export function FilterBar({ open, onOpen, buying, rent, price, onShow, total, it
     <>
       {open && <div className="scrim" onClick={() => onOpen(false)} aria-hidden />}
       <div className="dock">
+        <div role="status">{toast && <div key={toast.id} className="ds-toast" onAnimationEnd={onToastEnd}><b>{toast.title}</b>{toast.sub && <span>{toast.sub}</span>}</div>}</div>
         {open && (
-          <div className="sheet glass" id="dock-sheet" role="group" aria-label="필터">
+          <div className="sheet ds-glass" id="dock-sheet" role="group" aria-label="필터">
             <div className="sheet-kind ds-segment">
-              <button type="button" aria-pressed={kind === 'item'} onClick={() => pickKind('item')}><small className="ds-segment-name">물건</small><b>{findItem(item)!.short}</b></button>
-              <button type="button" aria-pressed={kind === 'region'} onClick={() => pickKind('region')}><small className="ds-segment-name">지역</small><b>{where}</b></button>
+              <button type="button" aria-pressed={kind === 'item'} onClick={() => pickKind('item')}>물건</button>
+              <button type="button" aria-pressed={kind === 'region'} onClick={() => pickKind('region')}>지역</button>
             </div>
-            <div className="sheet-tabs" role="group" aria-label={kind === 'item' ? '물건 종류' : '시도'}>
+            <div className="sheet-tabs ds-tabs" role="group" aria-label={kind === 'item' ? '물건 종류' : '시도'}>
               {tabs.map((t) => <button key={t} type="button" aria-pressed={t === tab} onClick={(e) => { setTab(t); list.current?.scrollTo(0, 0); e.currentTarget.scrollIntoView({ block: 'nearest', inline: 'center' }); }}>{t}</button>)}
             </div>
             <div className="sheet-list" ref={list}>
               {tab === BEST && <p>{why}</p>}
               <div>{cells.map((c) => <button key={c.key} type="button" className="ds-key" aria-pressed={c.key === now} onClick={() => pick(c.key)}><b>{c.name}</b><small>{c.sub}</small></button>)}</div>
             </div>
+            <p className="sheet-sum"><small>지금 선택</small><b>{findItem(item)!.short}</b><b>{region || !sido ? where : `${sido} 전체`}</b>{free && <b>무료만</b>}</p>
             <div className="sheet-foot">
               <button type="button" className="toggle ds-key" aria-pressed={free} onClick={onFree}>무료만</button>
               <button type="button" className="toggle ds-key" onClick={onLocate}>내 주변</button>
@@ -58,8 +64,8 @@ export function FilterBar({ open, onOpen, buying, rent, price, onShow, total, it
           </div>
         )}
         <div className="bar">
-          <div className="duo glass ds-segment" role="group" aria-label="빌릴지 살지">
-            <button type="button" aria-pressed={!buying} onClick={() => { onOpen(false); onShow(false); }}><small className="ds-segment-name">빌리면</small><b>{rent}</b></button>
+          <div className="duo ds-glass ds-segment" role="group" aria-label="빌릴지 살지">
+            <button type="button" className={rent.length > 8 ? 'long' : undefined} aria-pressed={!buying} onClick={() => { onOpen(false); onShow(false); }}><small className="ds-segment-name">빌리면</small><b>{rent}</b></button>
             <button type="button" aria-pressed={buying} onClick={() => { onOpen(false); onShow(true); }}><small className="ds-segment-name">사면</small><b>{price}</b></button>
           </div>
           <button type="button" className="round ds-key" ref={round} aria-label={open ? '필터 닫기' : `필터, 지금은 ${where} ${findItem(item)!.name}`} aria-expanded={open} aria-controls="dock-sheet" onClick={() => onOpen(!open)}>

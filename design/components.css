@@ -256,6 +256,9 @@ code, pre, kbd {
   --ds-key-shine: rgba(255, 255, 255, 0.9);
   --ds-key-ring: rgba(29, 34, 37, 0.06);
   --ds-segment-track: var(--ds-bg-muted);
+  --ds-toast-bg: var(--ds-bg-inverse);
+  --ds-toast-fg: var(--ds-fg-on-inverse);
+  --ds-glass-tint: color-mix(in srgb, var(--ds-color-primary-500) 7%, var(--ds-color-neutral-200));
   --ds-drop-body: rgba(255, 255, 255, 0.62);
   --ds-drop-light: #ffffff;
   --ds-drop-rim: rgba(255, 255, 255, 0.7);
@@ -264,9 +267,9 @@ code, pre, kbd {
   --ds-motion-easing-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme=light]) { --ds-key-face: var(--ds-color-neutral-800); --ds-key-face-hover: var(--ds-color-neutral-700); --ds-key-glow: rgba(0, 0, 0, 0.4); --ds-key-shade: rgba(0, 0, 0, 0.25); --ds-key-shine: rgba(255, 255, 255, 0.1); --ds-key-ring: rgba(255, 255, 255, 0.06); --ds-segment-track: var(--ds-color-neutral-950); --ds-drop-body: rgba(255, 255, 255, 0.12); --ds-drop-light: rgba(255, 255, 255, 0.26); --ds-drop-rim: rgba(255, 255, 255, 0.12); --ds-drop-shade: rgba(0, 0, 0, 0.4); }
+  :root:not([data-theme=light]) { --ds-key-face: var(--ds-color-neutral-800); --ds-key-face-hover: var(--ds-color-neutral-700); --ds-key-glow: rgba(0, 0, 0, 0.4); --ds-key-shade: rgba(0, 0, 0, 0.25); --ds-key-shine: rgba(255, 255, 255, 0.1); --ds-key-ring: rgba(255, 255, 255, 0.06); --ds-segment-track: color-mix(in srgb, var(--ds-color-neutral-800) 70%, var(--ds-color-neutral-900)); --ds-toast-bg: var(--ds-color-neutral-700); --ds-toast-fg: var(--ds-color-neutral-50); --ds-glass-tint: var(--ds-color-neutral-700); --ds-drop-body: rgba(255, 255, 255, 0.12); --ds-drop-light: rgba(255, 255, 255, 0.26); --ds-drop-rim: rgba(255, 255, 255, 0.12); --ds-drop-shade: rgba(0, 0, 0, 0.4); }
 }
-:root[data-theme=dark] { --ds-key-face: var(--ds-color-neutral-800); --ds-key-face-hover: var(--ds-color-neutral-700); --ds-key-glow: rgba(0, 0, 0, 0.4); --ds-key-shade: rgba(0, 0, 0, 0.25); --ds-key-shine: rgba(255, 255, 255, 0.1); --ds-key-ring: rgba(255, 255, 255, 0.06); --ds-segment-track: var(--ds-color-neutral-950); --ds-drop-body: rgba(255, 255, 255, 0.12); --ds-drop-light: rgba(255, 255, 255, 0.26); --ds-drop-rim: rgba(255, 255, 255, 0.12); --ds-drop-shade: rgba(0, 0, 0, 0.4); }
+:root[data-theme=dark] { --ds-key-face: var(--ds-color-neutral-800); --ds-key-face-hover: var(--ds-color-neutral-700); --ds-key-glow: rgba(0, 0, 0, 0.4); --ds-key-shade: rgba(0, 0, 0, 0.25); --ds-key-shine: rgba(255, 255, 255, 0.1); --ds-key-ring: rgba(255, 255, 255, 0.06); --ds-segment-track: color-mix(in srgb, var(--ds-color-neutral-800) 70%, var(--ds-color-neutral-900)); --ds-toast-bg: var(--ds-color-neutral-700); --ds-toast-fg: var(--ds-color-neutral-50); --ds-glass-tint: var(--ds-color-neutral-700); --ds-drop-body: rgba(255, 255, 255, 0.12); --ds-drop-light: rgba(255, 255, 255, 0.26); --ds-drop-rim: rgba(255, 255, 255, 0.12); --ds-drop-shade: rgba(0, 0, 0, 0.4); }
 
 .ds-key,
 .Button_btn {
@@ -346,6 +349,14 @@ code, pre, kbd {
 .Button_btn:focus-visible { outline: 2px solid var(--ds-border-focus); outline-offset: 3px; }
 
 /**
+ * 액션 줄: 버튼들이 담긴 칸의 너비를 똑같이 나눠 채운다. 한 줄에 둘, 홀수로 남는 마지막 버튼은 한 줄 전체.
+ */
+.ds-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ds-space-3) var(--ds-space-2); }
+.ds-actions > * { width: 100%; min-width: 0; --_px: var(--ds-space-2); }
+.ds-actions > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+@media (max-width: 359px) { .ds-actions { grid-template-columns: minmax(0, 1fr); } }
+
+/**
  * 둘 이상에서 하나를 고르는 스위치(segment). 홈 안에서 투명한 물방울이 고른 칸으로 흘러간다.
  * 앞쪽 끝이 먼저 가고 뒤쪽 끝이 따라와서 길게 늘어났다가 다시 뭉친다. 색은 고른 칸의 이름에만 쓴다.
  * 자식은 aria-pressed를 가진 button 2–6개, 너비는 모두 같다. 이름 옆에 값이 있으면 이름을 .ds-segment-name으로 감싼다.
@@ -385,9 +396,42 @@ code, pre, kbd {
 .ds-segment:has(> [aria-pressed=true]:active)::before { top: calc(var(--_pad) + 2px); bottom: calc(var(--_pad) + 2px); }
 @media (hover: hover) { .ds-segment > [aria-pressed=false]:hover { color: var(--ds-fg-default); } }
 
+/**
+ * 유리: 내용 위에 떠 있는 막대와 시트. 배경보다 한 단계 진한 색을 섞고 가장자리에 빛과 그림자를 둬서, 뒤가 하얘도 경계가 보인다.
+ * 화면 끝에 붙이지 않고 여백을 두고 띄운다.
+ */
+.ds-glass { background: linear-gradient(to bottom, color-mix(in srgb, var(--ds-drop-light) 45%, transparent), transparent 60%), color-mix(in srgb, var(--ds-glass-tint) 64%, transparent); -webkit-backdrop-filter: blur(20px) saturate(1.8); backdrop-filter: blur(20px) saturate(1.8); box-shadow: inset 0 1px 1px var(--ds-drop-light), inset 0 0 0 1px var(--ds-drop-rim), inset 0 -8px 12px -8px var(--ds-drop-shade), 0 0 0 1px color-mix(in srgb, var(--ds-fg-default) 7%, transparent), 0 2px 4px rgba(20, 20, 35, 0.05), 0 10px 28px -6px rgba(20, 20, 35, 0.2); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .ds-glass { background: var(--ds-bg-surface); } }
+@media (prefers-reduced-transparency: reduce) { .ds-glass { background: var(--ds-bg-surface); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+
+/**
+ * 밑줄 탭: 안에서 목록을 갈아 끼우는 글자 메뉴. 줄 위에 놓여 누를 수 있어 보이고, 고른 메뉴 아래로 밑줄이 자란다.
+ * 자식은 aria-pressed(또는 role=tab의 aria-selected)를 가진 button. 많으면 옆으로 밀리고 오른쪽 끝이 흐려진다.
+ */
+.ds-tabs { display: flex; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; box-shadow: inset 0 -1px 0 var(--ds-border-default); -webkit-mask-image: linear-gradient(to left, transparent, #000 24px); mask-image: linear-gradient(to left, transparent, #000 24px); }
+.ds-tabs::-webkit-scrollbar { display: none; }
+.ds-tabs > button { position: relative; flex: 1 0 auto; min-height: 44px; padding-inline: var(--ds-space-3); border: 0; background: none; font: inherit; font-size: 15px; white-space: nowrap; color: var(--ds-fg-muted); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: color var(--ds-motion-duration-normal) var(--ds-motion-easing-standard); }
+.ds-tabs > button::after { content: ""; position: absolute; inset: auto var(--ds-space-2) 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--ds-border-strong); scale: 0 1; transition: scale 320ms var(--ds-motion-easing-standard), background-color 320ms var(--ds-motion-easing-standard); }
+.ds-tabs > button:active::after { scale: 0.5 1; }
+.ds-tabs > :is([aria-pressed=true], [aria-selected=true]) { color: var(--ds-fg-brand); font-weight: var(--ds-font-weight-semibold); }
+.ds-tabs > :is([aria-pressed=true], [aria-selected=true])::after { scale: 1; background: var(--ds-fg-brand); }
+@media (hover: hover) { .ds-tabs > :not([aria-pressed=true], [aria-selected=true]):hover { color: var(--ds-fg-default); } .ds-tabs > :not([aria-pressed=true], [aria-selected=true]):hover::after { scale: 0.5 1; } }
+
+/**
+ * 토스트: 고른 결과를 잠깐 알린다. 첫 줄은 무슨 일인지, 둘째 줄은 대신 할 수 있는 것. 한눈에 읽히게 짧게 쓴다.
+ * role=status인 빈 자리에 넣고, 1.6초 뒤 animationend에서 지운다.
+ */
+.ds-toast { display: grid; gap: 2px; padding: var(--ds-space-3) var(--ds-space-5); border-radius: 20px; background: var(--ds-toast-bg); color: var(--ds-toast-fg); font-size: var(--ds-font-size-sm); line-height: 1.45; box-shadow: 0 8px 24px -4px rgba(29, 34, 37, 0.28); animation: ds-toast 1.6s var(--ds-motion-easing-standard) both; }
+.ds-toast b { font-size: 15px; font-weight: var(--ds-font-weight-semibold); }
+.ds-toast span { opacity: 0.8; }
+@keyframes ds-toast { 0% { opacity: 0; translate: 0 12px; } 10%, 88% { opacity: 1; translate: 0 0; } 100% { opacity: 0; translate: 0 6px; } }
+@keyframes ds-toast-still { 0%, 100% { opacity: 0; } 8%, 90% { opacity: 1; } }
+
 /* 움직임을 줄인 환경: 이동 없이 색과 두께만 바뀐다 */
 @media (prefers-reduced-motion: reduce) {
   .ds-key, .Button_btn, .ds-segment > button { transition: background-color var(--ds-motion-duration-fast), color var(--ds-motion-duration-fast); }
+  .ds-toast { animation-name: ds-toast-still; }
+  .ds-tabs > button::after { transition: none; }
   .ds-segment::before, .ds-segment[data-dir=back]::before, .ds-segment:has(> :nth-child(2):last-child):has(> :first-child[aria-pressed=true])::before { transition: none; }
   .ds-key:hover, .ds-key:not(:disabled):active, .Button_btn:hover, .Button_btn:not(:disabled, [aria-disabled=true]):active { translate: none; scale: none; }
 }

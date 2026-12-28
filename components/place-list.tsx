@@ -14,10 +14,10 @@ export function PlaceList({ places, item, limit }: { places: Place[]; item: stri
           {p.addr && <p className="muted">{p.addr}</p>}
           {p.note && <p className="muted">{p.note}</p>}
           <p className={old ? 'old' : 'muted'}><a href={sourceUrl(p.src)} target="_blank" rel="noreferrer">{p.asOf} 기준 정보</a>{old && ', 바뀌었을 수 있으니 전화로 확인하세요'}</p>
-          <div className="pair">
-            {p.phone && <a className="Button_btn Button_md Button_primary" href={`tel:${p.phone}`}>전화하기 {p.phone}</a>}
+          <div className="ds-actions">
+            {p.phone && <a className="Button_btn Button_md Button_primary" href={`tel:${p.phone}`}>전화 {p.phone}</a>}
             {map && <a className={`Button_btn Button_md ${p.phone ? 'Button_outline' : 'Button_primary'}`} href={map} target="_blank" rel="noreferrer">길 찾기</a>}
-            {p.web && <a className="Button_btn Button_md Button_ghost" href={p.web} target="_blank" rel="noreferrer">인터넷으로 예약하기</a>}
+            {p.web && <a className="Button_btn Button_md Button_outline" href={p.web} target="_blank" rel="noreferrer">인터넷으로 예약하기</a>}
           </div>
         </details>
       );

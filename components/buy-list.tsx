@@ -26,8 +26,8 @@ export function BuyList({ item, data, all, onMore }: { item: Item; data: AiItem;
               <summary><b>{p.name}</b><span>{p.why?.price ?? (rent && '빌릴 수 있어요')}</span></summary>
               {p.why && <Speech model={p.why.model}>{p.why.text}</Speech>}
               {rent && <p>사기 전에 빌려서 써 보세요. {rent.where}에서 빌릴 수 있어요.</p>}
-              <div className="pair"><a className="Button_btn Button_md Button_primary" href={shopUrl(p.name)} target="_blank" rel="noreferrer">지금 가격 보기</a>
-                <a className="Button_btn Button_md Button_outline" href={entityUrl(p.slug)} target="_blank" rel="noreferrer">GenRank.com에서 보기</a></div>
+              <div className="ds-actions"><a className="Button_btn Button_md Button_primary" href={shopUrl(p.name)} target="_blank" rel="noreferrer">지금 가격 보기</a>
+                <a className="Button_btn Button_md Button_outline" href={entityUrl(p.slug)} target="_blank" rel="noreferrer">GenRank.com 보기</a></div>
             </details>
           );
         })}</div>
