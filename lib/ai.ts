@@ -5,8 +5,8 @@ import { sameNames } from './genrank-core.mjs';
 export type AiItem = {
   price: { median: number; count: number; low: number; high: number; list: number[] } | null; tips: Tip[];
   mentions: { slug: string; model: string; quote: string }[];
-  questions: { slug: string; text: string; answers: number }[];
-  picks: { of: number; list: Pick[] };
+  questions: { slug: string; text: string }[];
+  picks: Pick[];
   same: { slug: string; where: string }[];
 };
 const cut = (s: string) => (s.length > 130 ? `${s.slice(0, 130)}…` : s);

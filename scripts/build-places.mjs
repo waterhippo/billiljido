@@ -52,7 +52,7 @@ const last = (r) => r.at(-1);
   for (const [c, list] of group(rows('15134778').map((x) => x.with(3, x[3].replace('물품배달', '배달'))), 3)) {
     const deliver = c.includes('배달');
     add({ regions: ['gwangju-seo'], name: deliver ? '서구 공유물품 배달' : `${c} 공유센터`, q: deliver ? null : `광주 서구 ${c}동 공유센터`.replace(/(서로|동천|서창)동/, '$1'),
-      phone: list[0][4], who: '광주 서구 주민', how: deliver ? '온라인 예약' : '방문 대여', src: '15134778' }, list.map((x) => ({ name: x[1], qty: +x[2] || 0 })));
+      phone: list[0][4], who: '광주 서구 주민', src: '15134778' }, list.map((x) => ({ name: x[1], qty: +x[2] || 0 })));
   }
   add({ regions: ['gwangju-seo', 'gwangju-gwangsan', 'gwangju-nam'], name: '광주공유센터', q: '광주공유센터', src: '15073986' },
     rows('15073986').filter((x) => /자치행정과/.test(x[0]) && /용품|공구|기계/.test(x[1])).map((x) => ({ name: x[2] })));

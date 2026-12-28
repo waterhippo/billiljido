@@ -53,7 +53,9 @@ export function Explorer({ ai, week, stale, item: item0, region: region0 }: { ai
   // 여러 구를 함께 맡는 곳은 한 번만 센다
   const listIn = (k: string, s: string, free = sel.free) => list(k, undefined, free).filter((p) => p.regions.some((x) => findRegion(x)!.sido === s));
   const inSido = (s: string) => listIn(item.key, s).length;
-  const places = list(item.key, sel.region ?? undefined).filter((p) => region || !sel.sido || p.regions.some((k) => findRegion(k)!.sido === sel.sido));
+  /** 지금 고른 지역에서 이 물건을 빌려주는 곳 */
+  const here = (k: string, free = sel.free) => (region ? list(k, region.key, free) : sel.sido ? listIn(k, sel.sido, free) : list(k, undefined, free));
+  const places = here(item.key);
   const near = sel.sido ?? HOME;
   const shown = sel.sido ? regions.filter((r) => r.sido === sel.sido) : [...regions].sort((a, b) => count(b) - count(a));
   const low = (ps: Place[], k: string) => { const n = ps.flatMap((p) => p.items[k].fee?.per?.[0] ?? []); return n.length ? Math.min(...n) : null; };
@@ -102,7 +104,7 @@ export function Explorer({ ai, week, stale, item: item0, region: region0 }: { ai
   /** 무료인 곳이 없으면 켜지 않고, 없다는 것과 대신 볼 곳을 알린다 */
   function pickFree() {
     const k = item.key;
-    if (sel.free || (region ? list(k, region.key, true) : sel.sido ? listIn(k, sel.sido, true) : list(k, undefined, true)).length) return go({ ...sel, free: !sel.free });
+    if (sel.free || here(k, true).length) return go({ ...sel, free: !sel.free });
     const near = region && nearest(k, region, true), rest = list(k, undefined, true).length;
     say(`${region ? `${fullName(region)}에는 ` : sel.sido ? `${sel.sido}에는 ` : ''}무료 ${noun(k)} 없어요`,
       near ? `가장 가까운 무료 대여처는 ${fullName(near)}` : rest ? `전국으로 넓히면 무료인 곳이 ${rest}곳 있어요` : `대신 ${places.length}곳을 그대로 보여 드려요`);
@@ -129,8 +131,9 @@ export function Explorer({ ai, week, stale, item: item0, region: region0 }: { ai
 
   const known = places.find((p) => p.items[item.key].fee)?.items[item.key].fee ?? null;
   const price = info.price?.median ?? null, turn = breakEven(price, known);
-  const advice = turn ? `${turn}번 넘게 쓸 거라면 사는 게 더 싸요.` : price && known?.per ? `한두 번만 쓸 거라면 빌려서 약 ${won(price)}을 아낄 수 있어요.` : '';
-  const rent = lowestFee(places.map((p) => p.items[item.key].fee));
+  const advice = turn ? `${turn}번 넘게 쓸 거라면 사는 게 더\u00a0싸요.` : price && known?.per ? `한두 번만 쓸 거라면 빌려서 약 ${won(price)}을 아낄\u00a0수\u00a0있어요.` : '';
+  const rent = places.length ? lowestFee(places.map((p) => p.items[item.key].fee)) : '없음', cost = price ? won(price) : '제품 보기';
+  const next = region && !places.length ? nearest(item.key, region) : null;
   const total = region ? places.length : shown.length;
 
   return (
@@ -170,17 +173,17 @@ export function Explorer({ ai, week, stale, item: item0, region: region0 }: { ai
         </div>
       </div>
 
-      <FilterBar open={open} onOpen={openFilter} toast={toast} onToastEnd={() => setToast(null)} buying={buying} rent={places.length ? rent : '없음'} price={price ? won(price) : '제품 보기'} onShow={show} total={places.length}
+      <FilterBar open={open} onOpen={openFilter} toast={toast} onToastEnd={() => setToast(null)} buying={buying} rent={rent} price={cost} onShow={show} total={places.length}
         item={item.key} region={region} sido={sel.sido} sidos={SIDOS.filter((s) => regions.some((r) => r.sido === s))} free={sel.free} near={!!me} bestItems={best} bestRegions={bestRegions} regionsIn={(s) => regions.filter((r) => r.sido === s)}
-        itemSub={(k) => brief(region ? list(k, region.key) : sel.sido ? listIn(k, sel.sido) : list(k), k)} regionSub={(r) => brief(list(item.key, r.key))} sidoSub={(s) => brief(s ? listIn(item.key, s) : list(item.key))}
+        itemSub={(k) => brief(here(k), k)} regionSub={(r) => brief(list(item.key, r.key))} sidoSub={(s) => brief(s ? listIn(item.key, s) : list(item.key))}
         onItem={pickItem} onRegion={(k) => pickRegion(k)} onSido={(s) => (s ? go({ ...sel, sido: s, region: null }) : reset())} onFree={pickFree} onLocate={locate} />
 
       <section className="panel" ref={panel} inert={open} aria-label="찾은 결과">
         <div className="panel-head">
           <h2>{item.name} <span>{region ? fullName(region) : sel.sido ?? '전국'} {places.length}곳</span></h2>
           <div className="cost ds-segment" role="group" aria-label="빌릴지 살지">
-            <button type="button" aria-pressed={!buying} onClick={() => show(false)}><span className="ds-segment-name">빌리면</span><b>{places.length ? rent : '없음'}</b></button>
-            <button type="button" aria-pressed={buying} onClick={() => show(true)}><span className="ds-segment-name">사면</span><b>{price ? won(price) : '제품 보기'}</b></button>
+            <button type="button" aria-pressed={!buying} onClick={() => show(false)}><span className="ds-segment-name">빌리면</span><b>{rent}</b></button>
+            <button type="button" aria-pressed={buying} onClick={() => show(true)}><span className="ds-segment-name">사면</span><b>{cost}</b></button>
           </div>
         </div>
         <div className="panel-body" ref={body}>
@@ -192,7 +195,7 @@ export function Explorer({ ai, week, stale, item: item0, region: region0 }: { ai
                 <p>{region ? `${fullName(region)}에는 ` : ''}{item.name}{item.josa} 무료로 빌려주는 곳이 없어요. 요금을 알 수 없는 곳은 뺐어요.</p>
                 <div className="ds-actions">
                   <button type="button" className="Button_btn Button_md Button_primary" onClick={() => go({ ...sel, free: false })}>무료 아닌 곳도 보기</button>
-                  {region && nearest(item.key, region) && <button type="button" className="Button_btn Button_md Button_outline" onClick={() => pickRegion(nearest(item.key, region).key)}>{fullName(nearest(item.key, region))} 보기</button>}
+                  {next && <button type="button" className="Button_btn Button_md Button_outline" onClick={() => pickRegion(next.key)}>{fullName(next)} 보기</button>}
                 </div>
               </div>
             ) : region ? <PlaceList key={`${item.key}/${region.key}`} places={places} item={item.key} limit={all ? Infinity : FIRST} /> : (

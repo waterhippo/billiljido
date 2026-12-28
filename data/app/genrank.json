@@ -8,137 +8,93 @@
    "questions": [
     {
      "slug": "sports-camping-best-general",
-     "text": "캠핑 텐트 브랜드 추천해 줘",
-     "answers": 6
+     "text": "캠핑 텐트 브랜드 추천해 줘"
     }
    ],
    "answers": 6,
    "mentions": [],
-   "picks": {
-    "of": 24,
-    "list": [
-     {
-      "name": "코베아",
-      "slug": "코베아",
-      "month": 20,
-      "now": 3,
-      "why": {
-       "text": "AS가 편하고 가성비가 뛰어나 입문자와 실용적인 캠퍼에게 무난한 선택으로 소개됩니다.",
-       "price": null,
-       "model": "Claude Haiku 5.5",
-       "slug": "sports-camping-best-general"
-      },
-      "ai": 6,
-      "trend": "down"
-     },
-     {
-      "name": "스노우피크",
-      "slug": "스노우피크",
-      "month": 19,
-      "now": 3,
-      "why": {
-       "text": "일본의 대표적인 캠핑 브랜드로 깔끔한 디자인과 뛰어난 만듦새, 사후 서비스(AS)로 유명합니다.",
-       "price": null,
-       "model": "Gemini 3.5 Flash-Lite",
-       "slug": "sports-camping-best-general"
-      },
-      "ai": 6,
-      "trend": "down"
-     },
-     {
-      "name": "네이처하이크",
-      "slug": "네이처하이크",
-      "month": 16,
-      "now": 3,
-      "why": {
-       "text": "'가성비 텐트'의 대명사로 불리는 중국 브랜드입니다.",
-       "price": null,
-       "model": "Gemini 3.5 Flash-Lite",
-       "slug": "sports-camping-best-general"
-      },
-      "ai": 5,
-      "trend": "down"
-     },
-     {
-      "name": "노스피크",
-      "slug": "노스피크",
-      "month": 11,
-      "now": 4,
-      "why": {
-       "text": "패밀리 텐트와 에어 텐트 선택지가 다양하고, 공식몰에서 수리 부품과 제품 안내를 확인하기 편해요.",
-       "price": null,
-       "model": "GPT-6 Luna",
-       "slug": "sports-camping-best-general"
-      },
-      "ai": 5,
-      "trend": "up"
-     },
-     {
-      "name": "Hilleberg",
-      "slug": "hilleberg-2",
-      "month": 10,
-      "now": 4,
-      "why": null,
-      "ai": 6,
-      "trend": "up"
-     },
-     {
-      "name": "미니멀웍스",
-      "slug": "미니멀웍스",
-      "month": 9,
-      "now": 2,
-      "why": {
-       "text": "감성적인 디자인과 글램핑 스타일에 강점이 있다고 소개됩니다.",
-       "price": null,
-       "model": "Claude Haiku 5.5",
-       "slug": "sports-camping-best-general"
-      },
-      "ai": 5,
-      "trend": null
-     },
-     {
-      "name": "스노우라인",
-      "slug": "스노우라인",
-      "month": 9,
-      "now": 1,
-      "why": null,
-      "ai": 5,
-      "trend": "down"
-     },
-     {
-      "name": "콜맨",
-      "slug": "콜맨",
-      "month": 6,
-      "now": 2,
-      "why": null,
-      "ai": 4,
-      "trend": null
-     },
-     {
-      "name": "헬스포츠",
-      "slug": "헬스포츠",
-      "month": 6,
-      "now": 1,
-      "why": {
-       "text": "대형 터널·돔 계열로 바람과 동계 환경을 염두에 둘 때 자주 언급됩니다.",
-       "price": null,
-       "model": "Google AI Overviews",
-       "slug": "sports-camping-best-general"
-      },
-      "ai": 3,
-      "trend": null
-     },
-     {
-      "name": "쿠디",
-      "slug": "쿠디",
-      "month": 6,
-      "now": 1,
-      "why": null,
-      "ai": 4,
-      "trend": null
+   "picks": [
+    {
+     "name": "코베아",
+     "slug": "코베아",
+     "why": {
+      "text": "AS가 편하고 가성비가 뛰어나 입문자와 실용적인 캠퍼에게 무난한 선택으로 소개됩니다.",
+      "price": null,
+      "model": "Claude Haiku 5.5",
+      "slug": "sports-camping-best-general"
      }
-    ]
-   },
+    },
+    {
+     "name": "스노우피크",
+     "slug": "스노우피크",
+     "why": {
+      "text": "일본의 대표적인 캠핑 브랜드로 깔끔한 디자인과 뛰어난 만듦새, 사후 서비스(AS)로 유명합니다.",
+      "price": null,
+      "model": "Gemini 3.5 Flash-Lite",
+      "slug": "sports-camping-best-general"
+     }
+    },
+    {
+     "name": "네이처하이크",
+     "slug": "네이처하이크",
+     "why": {
+      "text": "'가성비 텐트'의 대명사로 불리는 중국 브랜드입니다.",
+      "price": null,
+      "model": "Gemini 3.5 Flash-Lite",
+      "slug": "sports-camping-best-general"
+     }
+    },
+    {
+     "name": "노스피크",
+     "slug": "노스피크",
+     "why": {
+      "text": "패밀리 텐트와 에어 텐트 선택지가 다양하고, 공식몰에서 수리 부품과 제품 안내를 확인하기 편해요.",
+      "price": null,
+      "model": "GPT-6 Luna",
+      "slug": "sports-camping-best-general"
+     }
+    },
+    {
+     "name": "Hilleberg",
+     "slug": "hilleberg-2",
+     "why": null
+    },
+    {
+     "name": "미니멀웍스",
+     "slug": "미니멀웍스",
+     "why": {
+      "text": "감성적인 디자인과 글램핑 스타일에 강점이 있다고 소개됩니다.",
+      "price": null,
+      "model": "Claude Haiku 5.5",
+      "slug": "sports-camping-best-general"
+     }
+    },
+    {
+     "name": "스노우라인",
+     "slug": "스노우라인",
+     "why": null
+    },
+    {
+     "name": "콜맨",
+     "slug": "콜맨",
+     "why": null
+    },
+    {
+     "name": "헬스포츠",
+     "slug": "헬스포츠",
+     "why": {
+      "text": "대형 터널·돔 계열로 바람과 동계 환경을 염두에 둘 때 자주 언급됩니다.",
+      "price": null,
+      "model": "Google AI Overviews",
+      "slug": "sports-camping-best-general"
+     }
+    },
+    {
+     "name": "쿠디",
+     "slug": "쿠디",
+     "why": null
+    }
+   ],
    "price": null,
    "tips": [
     {
@@ -281,112 +237,68 @@
    "questions": [
     {
      "slug": "sports-camping-best-general-2",
-     "text": "가볍고 튼튼한 캠핑 의자 추천해 줘",
-     "answers": 6
+     "text": "가볍고 튼튼한 캠핑 의자 추천해 줘"
     }
    ],
    "answers": 6,
    "mentions": [],
-   "picks": {
-    "of": 24,
-    "list": [
-     {
-      "name": "헬리녹스 체어원",
-      "slug": "헬리녹스-체어원",
-      "month": 12,
-      "now": 3,
-      "why": {
-       "text": "무게 890g으로 백패킹에 최적화된 제품이며, 가격은 12만 원대로 높은 편입니다.",
-       "price": "12만 원대",
-       "model": "Claude Haiku 5.5",
-       "slug": "sports-camping-best-general-2"
-      },
-      "ai": 5,
-      "trend": null
-     },
-     {
-      "name": "로티캠프 MC-111",
-      "slug": "로티캠프-mc-111",
-      "month": 5,
-      "now": 1,
-      "why": null,
-      "ai": 2,
-      "trend": null
-     },
-     {
-      "name": "선셋체어",
-      "slug": "선셋체어",
-      "month": 5,
-      "now": 1,
-      "why": null,
-      "ai": 2,
-      "trend": null
-     },
-     {
-      "name": "네이처하이크 경량/접이식 체어",
-      "slug": "네이처하이크-경량-접이식-체어",
-      "month": 4,
-      "now": 1,
-      "why": null,
-      "ai": 1,
-      "trend": null
-     },
-     {
-      "name": "브리즈피크 그라운드체어",
-      "slug": "브리즈피크-그라운드체어",
-      "month": 4,
-      "now": 1,
-      "why": null,
-      "ai": 1,
-      "trend": null
-     },
-     {
-      "name": "원스위크라이프 백패킹 컴팩트 체어",
-      "slug": "원스위크라이프-백패킹-컴팩트-체어",
-      "month": 4,
-      "now": 1,
-      "why": null,
-      "ai": 1,
-      "trend": null
-     },
-     {
-      "name": "폴라리스 실렌티움",
-      "slug": "폴라리스-실렌티움",
-      "month": 4,
-      "now": 1,
-      "why": null,
-      "ai": 1,
-      "trend": null
-     },
-     {
-      "name": "헬리녹스 체어 제로 LT",
-      "slug": "헬리녹스-체어-제로-lt",
-      "month": 3,
-      "now": 1,
-      "why": null,
-      "ai": 2,
-      "trend": null
-     },
-     {
-      "name": "헬리녹스 체어원 (re)",
-      "slug": "헬리녹스-체어원-re",
-      "month": 3,
-      "now": 1,
-      "why": null,
-      "ai": 2,
-      "trend": null
-     },
-     {
-      "name": "헬리녹스 선셋체어 re",
-      "slug": "헬리녹스-선셋체어-re",
-      "month": 2,
-      "now": 2,
-      "why": null,
-      "ai": 2,
-      "trend": "new"
+   "picks": [
+    {
+     "name": "헬리녹스 체어원",
+     "slug": "헬리녹스-체어원",
+     "why": {
+      "text": "무게 890g으로 백패킹에 최적화된 제품이며, 가격은 12만 원대로 높은 편입니다.",
+      "price": "12만 원대",
+      "model": "Claude Haiku 5.5",
+      "slug": "sports-camping-best-general-2"
      }
-    ]
-   },
+    },
+    {
+     "name": "로티캠프 MC-111",
+     "slug": "로티캠프-mc-111",
+     "why": null
+    },
+    {
+     "name": "선셋체어",
+     "slug": "선셋체어",
+     "why": null
+    },
+    {
+     "name": "네이처하이크 경량/접이식 체어",
+     "slug": "네이처하이크-경량-접이식-체어",
+     "why": null
+    },
+    {
+     "name": "브리즈피크 그라운드체어",
+     "slug": "브리즈피크-그라운드체어",
+     "why": null
+    },
+    {
+     "name": "원스위크라이프 백패킹 컴팩트 체어",
+     "slug": "원스위크라이프-백패킹-컴팩트-체어",
+     "why": null
+    },
+    {
+     "name": "폴라리스 실렌티움",
+     "slug": "폴라리스-실렌티움",
+     "why": null
+    },
+    {
+     "name": "헬리녹스 체어 제로 LT",
+     "slug": "헬리녹스-체어-제로-lt",
+     "why": null
+    },
+    {
+     "name": "헬리녹스 체어원 (re)",
+     "slug": "헬리녹스-체어원-re",
+     "why": null
+    },
+    {
+     "name": "헬리녹스 선셋체어 re",
+     "slug": "헬리녹스-선셋체어-re",
+     "why": null
+    }
+   ],
    "price": {
     "median": 38000,
     "count": 7,
@@ -589,117 +501,73 @@
    "questions": [
     {
      "slug": "sports-camping-best-general-3",
-     "text": "동계 캠핑용 난로 추천해 줘",
-     "answers": 6
+     "text": "동계 캠핑용 난로 추천해 줘"
     }
    ],
    "answers": 6,
    "mentions": [],
-   "picks": {
-    "of": 24,
-    "list": [
-     {
-      "name": "파세코 CAMP-25S",
-      "slug": "파세코-camp-25s",
-      "month": 13,
-      "now": 3,
-      "why": {
-       "text": "한 후기 사이트는 가족 거실형 텐트용으로 고민된다면 이 제품으로 충분하다고 평가했습니다.",
-       "price": null,
-       "model": "Claude Haiku 5.5",
-       "slug": "sports-camping-best-general-3"
-      },
-      "ai": 4,
-      "trend": null
-     },
-     {
-      "name": "파세코 CAMP-27",
-      "slug": "파세코-camp-27",
-      "month": 10,
-      "now": 3,
-      "why": {
-       "text": "등유 심지식이에요. 공식몰에 35만 9천 원으로 표시되지만 현재 구매 불가 상태라 재고는 확인이 필요해요.",
-       "price": "35만 9천 원",
-       "model": "GPT-6 Luna",
-       "slug": "sports-camping-best-general-3"
-      },
-      "ai": 4,
-      "trend": null
-     },
-     {
-      "name": "토요토미 옴니230",
-      "slug": "토요토미-옴니230",
-      "month": 7,
-      "now": 2,
-      "why": null,
-      "ai": 4,
-      "trend": null
-     },
-     {
-      "name": "코베아 큐빅 히터",
-      "slug": "코베아-큐빅-히터",
-      "month": 6,
-      "now": 2,
-      "why": null,
-      "ai": 3,
-      "trend": null
-     },
-     {
-      "name": "신일 팬히터 SFH-1200",
-      "slug": "신일-팬히터-sfh-1200",
-      "month": 6,
-      "now": 1,
-      "why": null,
-      "ai": 4,
-      "trend": null
-     },
-     {
-      "name": "신일 SFH-1200IR",
-      "slug": "신일-sfh-1200ir",
-      "month": 5,
-      "now": 2,
-      "why": null,
-      "ai": 3,
-      "trend": null
-     },
-     {
-      "name": "KS-67H",
-      "slug": "ks-67h",
-      "month": 4,
-      "now": 2,
-      "why": null,
-      "ai": 2,
-      "trend": "up"
-     },
-     {
-      "name": "신일 부탄 가스난로 경량 미니 히터",
-      "slug": "신일-부탄-가스난로-경량-미니-히터",
-      "month": 4,
-      "now": 1,
-      "why": null,
-      "ai": 1,
-      "trend": null
-     },
-     {
-      "name": "알파카 TS-88S",
-      "slug": "알파카-ts-88s",
-      "month": 4,
-      "now": 1,
-      "why": null,
-      "ai": 1,
-      "trend": null
-     },
-     {
-      "name": "신일 SFH-C304DMA",
-      "slug": "신일-sfh-c304dma",
-      "month": 3,
-      "now": 1,
-      "why": null,
-      "ai": 1,
-      "trend": null
+   "picks": [
+    {
+     "name": "파세코 CAMP-25S",
+     "slug": "파세코-camp-25s",
+     "why": {
+      "text": "한 후기 사이트는 가족 거실형 텐트용으로 고민된다면 이 제품으로 충분하다고 평가했습니다.",
+      "price": null,
+      "model": "Claude Haiku 5.5",
+      "slug": "sports-camping-best-general-3"
      }
-    ]
-   },
+    },
+    {
+     "name": "파세코 CAMP-27",
+     "slug": "파세코-camp-27",
+     "why": {
+      "text": "등유 심지식이에요. 공식몰에 35만 9천 원으로 표시되지만 현재 구매 불가 상태라 재고는 확인이 필요해요.",
+      "price": "35만 9천 원",
+      "model": "GPT-6 Luna",
+      "slug": "sports-camping-best-general-3"
+     }
+    },
+    {
+     "name": "토요토미 옴니230",
+     "slug": "토요토미-옴니230",
+     "why": null
+    },
+    {
+     "name": "코베아 큐빅 히터",
+     "slug": "코베아-큐빅-히터",
+     "why": null
+    },
+    {
+     "name": "신일 팬히터 SFH-1200",
+     "slug": "신일-팬히터-sfh-1200",
+     "why": null
+    },
+    {
+     "name": "신일 SFH-1200IR",
+     "slug": "신일-sfh-1200ir",
+     "why": null
+    },
+    {
+     "name": "KS-67H",
+     "slug": "ks-67h",
+     "why": null
+    },
+    {
+     "name": "신일 부탄 가스난로 경량 미니 히터",
+     "slug": "신일-부탄-가스난로-경량-미니-히터",
+     "why": null
+    },
+    {
+     "name": "알파카 TS-88S",
+     "slug": "알파카-ts-88s",
+     "why": null
+    },
+    {
+     "name": "신일 SFH-C304DMA",
+     "slug": "신일-sfh-c304dma",
+     "why": null
+    }
+   ],
    "price": null,
    "tips": [
     {
@@ -848,117 +716,73 @@
    "questions": [
     {
      "slug": "home-grills-best-charcoal-grill-2",
-     "text": "캠핑용 화로대 추천해 줘",
-     "answers": 6
+     "text": "캠핑용 화로대 추천해 줘"
     }
    ],
    "answers": 6,
    "mentions": [],
-   "picks": {
-    "of": 24,
-    "list": [
-     {
-      "name": "코멧 아웃도어 접이식 화로대",
-      "slug": "코멧-아웃도어-접이식-화로대",
-      "month": 9,
-      "now": 2,
-      "why": {
-       "text": "2만 원대 초반이고 접이식이라 보관이 편합니다.",
-       "price": "2만 원대",
-       "model": "Claude Haiku 5.5",
-       "slug": "home-grills-best-charcoal-grill-2"
-      },
-      "ai": 3,
-      "trend": null
-     },
-     {
-      "name": "카고컨테이너 화로대",
-      "slug": "카고컨테이너-화로대",
-      "month": 6,
-      "now": 3,
-      "why": null,
-      "ai": 3,
-      "trend": "up"
-     },
-     {
-      "name": "카밀라이트 육각 화로대",
-      "slug": "카밀라이트-육각-화로대",
-      "month": 5,
-      "now": 1,
-      "why": null,
-      "ai": 2,
-      "trend": null
-     },
-     {
-      "name": "노마드레스트 접이식 화목난로형",
-      "slug": "노마드레스트-접이식-화목난로형",
-      "month": 4,
-      "now": 1,
-      "why": {
-       "text": "불멍과 야외 난방을 한 번에 해결하고 싶은 감성 캠퍼에게 맞습니다.",
-       "price": "3만 원대",
-       "model": "Claude Haiku 5.5",
-       "slug": "home-grills-best-charcoal-grill-2"
-      },
-      "ai": 1,
-      "trend": null
-     },
-     {
-      "name": "밥캠핑 엑스그릴 접이식",
-      "slug": "밥캠핑-엑스그릴-접이식",
-      "month": 4,
-      "now": 1,
-      "why": null,
-      "ai": 1,
-      "trend": null
-     },
-     {
-      "name": "벤딕트 파이로엑스",
-      "slug": "벤딕트-파이로엑스",
-      "month": 4,
-      "now": 1,
-      "why": null,
-      "ai": 2,
-      "trend": null
-     },
-     {
-      "name": "온키친 블랙 대형",
-      "slug": "온키친-블랙-대형",
-      "month": 4,
-      "now": 1,
-      "why": null,
-      "ai": 1,
-      "trend": null
-     },
-     {
-      "name": "온키친 블랙 소형",
-      "slug": "온키친-블랙-소형",
-      "month": 4,
-      "now": 1,
-      "why": null,
-      "ai": 1,
-      "trend": null
-     },
-     {
-      "name": "유니프레임 파이어그릴",
-      "slug": "유니프레임-파이어그릴",
-      "month": 3,
-      "now": 1,
-      "why": null,
-      "ai": 1,
-      "trend": null
-     },
-     {
-      "name": "캠핑투게더 카시오페아 L",
-      "slug": "캠핑투게더-카시오페아-l",
-      "month": 3,
-      "now": 1,
-      "why": null,
-      "ai": 1,
-      "trend": null
+   "picks": [
+    {
+     "name": "코멧 아웃도어 접이식 화로대",
+     "slug": "코멧-아웃도어-접이식-화로대",
+     "why": {
+      "text": "2만 원대 초반이고 접이식이라 보관이 편합니다.",
+      "price": "2만 원대",
+      "model": "Claude Haiku 5.5",
+      "slug": "home-grills-best-charcoal-grill-2"
      }
-    ]
-   },
+    },
+    {
+     "name": "카고컨테이너 화로대",
+     "slug": "카고컨테이너-화로대",
+     "why": null
+    },
+    {
+     "name": "카밀라이트 육각 화로대",
+     "slug": "카밀라이트-육각-화로대",
+     "why": null
+    },
+    {
+     "name": "노마드레스트 접이식 화목난로형",
+     "slug": "노마드레스트-접이식-화목난로형",
+     "why": {
+      "text": "불멍과 야외 난방을 한 번에 해결하고 싶은 감성 캠퍼에게 맞습니다.",
+      "price": "3만 원대",
+      "model": "Claude Haiku 5.5",
+      "slug": "home-grills-best-charcoal-grill-2"
+     }
+    },
+    {
+     "name": "밥캠핑 엑스그릴 접이식",
+     "slug": "밥캠핑-엑스그릴-접이식",
+     "why": null
+    },
+    {
+     "name": "벤딕트 파이로엑스",
+     "slug": "벤딕트-파이로엑스",
+     "why": null
+    },
+    {
+     "name": "온키친 블랙 대형",
+     "slug": "온키친-블랙-대형",
+     "why": null
+    },
+    {
+     "name": "온키친 블랙 소형",
+     "slug": "온키친-블랙-소형",
+     "why": null
+    },
+    {
+     "name": "유니프레임 파이어그릴",
+     "slug": "유니프레임-파이어그릴",
+     "why": null
+    },
+    {
+     "name": "캠핑투게더 카시오페아 L",
+     "slug": "캠핑투게더-카시오페아-l",
+     "why": null
+    }
+   ],
    "price": {
     "median": 96850,
     "count": 14,
@@ -1183,8 +1007,7 @@
    "questions": [
     {
      "slug": "home-tools-best-cordless-drill",
-     "text": "아파트 가정용으로 쓰기 좋은 충전식 전동 드릴 추천해 줘",
-     "answers": 6
+     "text": "아파트 가정용으로 쓰기 좋은 충전식 전동 드릴 추천해 줘"
     }
    ],
    "answers": 6,
@@ -1195,131 +1018,88 @@
      "quote": "드물게 큰 구멍을 뚫어야 한다면 무리해서 고가 장비를 사기보다 주민센터(행정복지센터)의 무료 공구 대여 서비스를 통해 유선 로터리 해머드릴을 빌려 쓰시는 것을 추천합니다."
     }
    ],
-   "picks": {
-    "of": 24,
-    "list": [
-     {
-      "name": "보쉬 GSB 120-LI",
-      "slug": "보쉬-gsb-120-li",
-      "month": 7,
-      "now": 1,
-      "why": {
-       "text": "해머 기능이 있어 가정용 드릴 중 성능이 높다는 평가가 많습니다.",
-       "price": null,
-       "model": "Claude Haiku 5.5",
-       "slug": "home-tools-best-cordless-drill"
-      },
-      "ai": 4,
-      "trend": null
-     },
-     {
-      "name": "나리온 무선 드라이버 가정용 12V 전동드릴 기본세트",
-      "slug": "나리온-무선-드라이버-가정용-12v-전동드릴-기본세트",
-      "month": 4,
-      "now": 1,
-      "why": {
-       "text": "가벼운 본체와 탈착식 배터리가 특징이에요. 가구 조립처럼 드릴을 자주 들고 작업하는 일이 많다면 무게 부담이 적은 편입니다.",
-       "price": null,
-       "model": "Naver AI Tab",
-       "slug": "home-tools-best-cordless-drill"
-      },
-      "ai": 1,
-      "trend": null
-     },
-     {
-      "name": "블랙앤데커 BDCDD12K",
-      "slug": "블랙앤데커-bdcdd12k",
-      "month": 3,
-      "now": 1,
-      "why": {
-       "text": "10.8V 사양으로 최저가 기준 4만원대에 구할 수 있다고 소개됩니다.",
-       "price": "4만원대",
-       "model": "Claude Haiku 5.5",
-       "slug": "home-tools-best-cordless-drill"
-      },
-      "ai": 1,
-      "trend": null
-     },
-     {
-      "name": "효자 전동드릴 21V 무선 충전 해머 드라이버 가정용",
-      "slug": "효자-전동드릴-21v-무선-충전-해머-드라이버-가정용",
-      "month": 3,
-      "now": 1,
-      "why": {
-       "text": "킥백 방지 기능이 있어 드릴 비트가 갑자기 걸릴 때 반동을 줄이는 데 도움이 돼요.",
-       "price": null,
-       "model": "Naver AI Tab",
-       "slug": "home-tools-best-cordless-drill"
-      },
-      "ai": 1,
-      "trend": null
-     },
-     {
-      "name": "나리온 21V 해머 드라이버",
-      "slug": "나리온-21v-해머-드라이버",
-      "month": 3,
-      "now": 1,
-      "why": null,
-      "ai": 1,
-      "trend": null
-     },
-     {
-      "name": "스탠리 SBD716D1K",
-      "slug": "스탠리-sbd716d1k",
-      "month": 3,
-      "now": 1,
-      "why": null,
-      "ai": 1,
-      "trend": null
-     },
-     {
-      "name": "듀플렉스 DP-120CD",
-      "slug": "듀플렉스-dp-120cd",
-      "month": 2,
-      "now": 1,
-      "why": {
-       "text": "12V면 가정용으로 충분하다는 평가입니다. 무게는 1.06kg이고, LED 라이트와 토크 조절, 전자식 속도 조절을 갖췄습니다.",
-       "price": null,
-       "model": "Claude Haiku 5.5",
-       "slug": "home-tools-best-cordless-drill"
-      },
-      "ai": 1,
-      "trend": null
-     },
-     {
-      "name": "스위스밀리터리 SM-1200M",
-      "slug": "스위스밀리터리-sm-1200m",
-      "month": 2,
-      "now": 1,
-      "why": {
-       "text": "입문용 가성비 제품으로 소개되며, 기본 비트가 함께 들어 있다는 점이 장점으로 꼽힙니다.",
-       "price": null,
-       "model": "Claude Haiku 5.5",
-       "slug": "home-tools-best-cordless-drill"
-      },
-      "ai": 1,
-      "trend": null
-     },
-     {
-      "name": "디월트 20V 해머 드릴 DCD709N",
-      "slug": "디월트-20v-해머-드릴-dcd709n",
-      "month": 2,
-      "now": 1,
-      "why": null,
-      "ai": 1,
-      "trend": null
-     },
-     {
-      "name": "마끼다 18V 충전 경량 해머드릴 베이직 2.0 1팩 세트",
-      "slug": "마끼다-18v-충전-경량-해머드릴-베이직-2-0-1팩-세트",
-      "month": 2,
-      "now": 1,
-      "why": null,
-      "ai": 1,
-      "trend": null
+   "picks": [
+    {
+     "name": "보쉬 GSB 120-LI",
+     "slug": "보쉬-gsb-120-li",
+     "why": {
+      "text": "해머 기능이 있어 가정용 드릴 중 성능이 높다는 평가가 많습니다.",
+      "price": null,
+      "model": "Claude Haiku 5.5",
+      "slug": "home-tools-best-cordless-drill"
      }
-    ]
-   },
+    },
+    {
+     "name": "나리온 무선 드라이버 가정용 12V 전동드릴 기본세트",
+     "slug": "나리온-무선-드라이버-가정용-12v-전동드릴-기본세트",
+     "why": {
+      "text": "가벼운 본체와 탈착식 배터리가 특징이에요. 가구 조립처럼 드릴을 자주 들고 작업하는 일이 많다면 무게 부담이 적은 편입니다.",
+      "price": null,
+      "model": "Naver AI Tab",
+      "slug": "home-tools-best-cordless-drill"
+     }
+    },
+    {
+     "name": "블랙앤데커 BDCDD12K",
+     "slug": "블랙앤데커-bdcdd12k",
+     "why": {
+      "text": "10.8V 사양으로 최저가 기준 4만원대에 구할 수 있다고 소개됩니다.",
+      "price": "4만원대",
+      "model": "Claude Haiku 5.5",
+      "slug": "home-tools-best-cordless-drill"
+     }
+    },
+    {
+     "name": "효자 전동드릴 21V 무선 충전 해머 드라이버 가정용",
+     "slug": "효자-전동드릴-21v-무선-충전-해머-드라이버-가정용",
+     "why": {
+      "text": "킥백 방지 기능이 있어 드릴 비트가 갑자기 걸릴 때 반동을 줄이는 데 도움이 돼요.",
+      "price": null,
+      "model": "Naver AI Tab",
+      "slug": "home-tools-best-cordless-drill"
+     }
+    },
+    {
+     "name": "나리온 21V 해머 드라이버",
+     "slug": "나리온-21v-해머-드라이버",
+     "why": null
+    },
+    {
+     "name": "스탠리 SBD716D1K",
+     "slug": "스탠리-sbd716d1k",
+     "why": null
+    },
+    {
+     "name": "듀플렉스 DP-120CD",
+     "slug": "듀플렉스-dp-120cd",
+     "why": {
+      "text": "12V면 가정용으로 충분하다는 평가입니다. 무게는 1.06kg이고, LED 라이트와 토크 조절, 전자식 속도 조절을 갖췄습니다.",
+      "price": null,
+      "model": "Claude Haiku 5.5",
+      "slug": "home-tools-best-cordless-drill"
+     }
+    },
+    {
+     "name": "스위스밀리터리 SM-1200M",
+     "slug": "스위스밀리터리-sm-1200m",
+     "why": {
+      "text": "입문용 가성비 제품으로 소개되며, 기본 비트가 함께 들어 있다는 점이 장점으로 꼽힙니다.",
+      "price": null,
+      "model": "Claude Haiku 5.5",
+      "slug": "home-tools-best-cordless-drill"
+     }
+    },
+    {
+     "name": "디월트 20V 해머 드릴 DCD709N",
+     "slug": "디월트-20v-해머-드릴-dcd709n",
+     "why": null
+    },
+    {
+     "name": "마끼다 18V 충전 경량 해머드릴 베이직 2.0 1팩 세트",
+     "slug": "마끼다-18v-충전-경량-해머드릴-베이직-2-0-1팩-세트",
+     "why": null
+    }
+   ],
    "price": {
     "median": 93500,
     "count": 8,
@@ -1502,122 +1282,77 @@
    "questions": [
     {
      "slug": "home-tools-transactional-hand-tools",
-     "text": "3만원 이하 가정용 공구 세트 추천해 줘",
-     "answers": 6
+     "text": "3만원 이하 가정용 공구 세트 추천해 줘"
     },
     {
      "slug": "tool-kits-beginner-diyers-ko",
-     "text": "DIY 초보자에게 좋은 공구 세트는?",
-     "answers": 6
+     "text": "DIY 초보자에게 좋은 공구 세트는?"
     }
    ],
    "answers": 12,
    "mentions": [],
-   "picks": {
-    "of": 48,
-    "list": [
-     {
-      "name": "탐사 수공구세트 취향의시작",
-      "slug": "탐사-수공구세트-취향의시작",
-      "month": 13,
-      "now": 3,
-      "why": null,
-      "ai": 4,
-      "trend": null
-     },
-     {
-      "name": "벡스톤 가정용 다용도 공구세트 GX-01A",
-      "slug": "벡스톤-가정용-다용도-공구세트-gx-01a",
-      "month": 5,
-      "now": 1,
-      "why": null,
-      "ai": 2,
-      "trend": null
-     },
-     {
-      "name": "보쉬 GO 3",
-      "slug": "보쉬-go-3",
-      "month": 4,
-      "now": 2,
-      "why": null,
-      "ai": 3,
-      "trend": "up"
-     },
-     {
-      "name": "켄도 86128N",
-      "slug": "켄도-86128n",
-      "month": 4,
-      "now": 2,
-      "why": null,
-      "ai": 2,
-      "trend": "up"
-     },
-     {
-      "name": "스마토 TS41B 공구세트",
-      "slug": "스마토-ts41b-공구세트",
-      "month": 4,
-      "now": 1,
-      "why": {
-       "text": "콤비네이션 플라이어, 커터칼, 정밀드라이버, L렌치, 몽키, 줄자 등으로 구성되어 있고 2만원대라는 소개가 있습니다.",
-       "price": "2만원대",
-       "model": "Claude Haiku 5.5",
-       "slug": "home-tools-transactional-hand-tools"
-      },
-      "ai": 1,
-      "trend": null
-     },
-     {
-      "name": "보쉬 가정용 108pcs 공구세트",
-      "slug": "보쉬-가정용-108pcs-공구세트",
-      "month": 4,
-      "now": 1,
-      "why": null,
-      "ai": 2,
-      "trend": null
-     },
-     {
-      "name": "토네 비트라쳇 세트 BRS20",
-      "slug": "토네-비트라쳇-세트-brs20",
-      "month": 4,
-      "now": 1,
-      "why": null,
-      "ai": 1,
-      "trend": null
-     },
-     {
-      "name": "IKEA TRIXIG 트릭시그 공구세트 15종",
-      "slug": "ikea-trixig-트릭시그-공구세트-15종",
-      "month": 4,
-      "now": 1,
-      "why": null,
-      "ai": 1,
-      "trend": null
-     },
-     {
-      "name": "이노툴즈 19종 미니 수공구세트 INNT-H19",
-      "slug": "이노툴즈-19종-미니-수공구세트-innt-h19",
-      "month": 3,
-      "now": 1,
-      "why": {
-       "text": "작은 크기와 1만 원대 중반의 가격으로 원룸이나 자취방에 비상용으로 구비해 두기 알맞습니다.",
-       "price": "1만 원대",
-       "model": "Google AI Overviews",
-       "slug": "home-tools-transactional-hand-tools"
-      },
-      "ai": 1,
-      "trend": null
-     },
-     {
-      "name": "보쉬 가정용 수공구 세트",
-      "slug": "보쉬-가정용-수공구-세트",
-      "month": 3,
-      "now": 1,
-      "why": null,
-      "ai": 1,
-      "trend": null
+   "picks": [
+    {
+     "name": "탐사 수공구세트 취향의시작",
+     "slug": "탐사-수공구세트-취향의시작",
+     "why": null
+    },
+    {
+     "name": "벡스톤 가정용 다용도 공구세트 GX-01A",
+     "slug": "벡스톤-가정용-다용도-공구세트-gx-01a",
+     "why": null
+    },
+    {
+     "name": "보쉬 GO 3",
+     "slug": "보쉬-go-3",
+     "why": null
+    },
+    {
+     "name": "켄도 86128N",
+     "slug": "켄도-86128n",
+     "why": null
+    },
+    {
+     "name": "스마토 TS41B 공구세트",
+     "slug": "스마토-ts41b-공구세트",
+     "why": {
+      "text": "콤비네이션 플라이어, 커터칼, 정밀드라이버, L렌치, 몽키, 줄자 등으로 구성되어 있고 2만원대라는 소개가 있습니다.",
+      "price": "2만원대",
+      "model": "Claude Haiku 5.5",
+      "slug": "home-tools-transactional-hand-tools"
      }
-    ]
-   },
+    },
+    {
+     "name": "보쉬 가정용 108pcs 공구세트",
+     "slug": "보쉬-가정용-108pcs-공구세트",
+     "why": null
+    },
+    {
+     "name": "토네 비트라쳇 세트 BRS20",
+     "slug": "토네-비트라쳇-세트-brs20",
+     "why": null
+    },
+    {
+     "name": "IKEA TRIXIG 트릭시그 공구세트 15종",
+     "slug": "ikea-trixig-트릭시그-공구세트-15종",
+     "why": null
+    },
+    {
+     "name": "이노툴즈 19종 미니 수공구세트 INNT-H19",
+     "slug": "이노툴즈-19종-미니-수공구세트-innt-h19",
+     "why": {
+      "text": "작은 크기와 1만 원대 중반의 가격으로 원룸이나 자취방에 비상용으로 구비해 두기 알맞습니다.",
+      "price": "1만 원대",
+      "model": "Google AI Overviews",
+      "slug": "home-tools-transactional-hand-tools"
+     }
+    },
+    {
+     "name": "보쉬 가정용 수공구 세트",
+     "slug": "보쉬-가정용-수공구-세트",
+     "why": null
+    }
+   ],
    "price": {
     "median": 15900,
     "count": 16,
@@ -1869,127 +1604,81 @@
    "questions": [
     {
      "slug": "budget-projectors-ko",
-     "text": "가성비 좋은 프로젝터는?",
-     "answers": 6
+     "text": "가성비 좋은 프로젝터는?"
     },
     {
      "slug": "electronics-projectors-best-general",
-     "text": "자취방에서 쓰기 좋은 빔프로젝터 추천해 줘",
-     "answers": 6
+     "text": "자취방에서 쓰기 좋은 빔프로젝터 추천해 줘"
     },
     {
      "slug": "portable-mini-projectors-camping-travel-ko",
-     "text": "캠핑이나 여행에 들고 가기 좋은 미니 프로젝터는?",
-     "answers": 6
+     "text": "캠핑이나 여행에 들고 가기 좋은 미니 프로젝터는?"
     }
    ],
    "answers": 18,
    "mentions": [],
-   "picks": {
-    "of": 72,
-    "list": [
-     {
-      "name": "XGIMI MoGo 4",
-      "slug": "xgimi-mogo-4",
-      "month": 28,
-      "now": 7,
-      "why": null,
-      "ai": 6,
-      "trend": null
-     },
-     {
-      "name": "Samsung The Freestyle 2nd Gen",
-      "slug": "samsung-the-freestyle-2nd-gen",
-      "month": 16,
-      "now": 4,
-      "why": null,
-      "ai": 5,
-      "trend": null
-     },
-     {
-      "name": "뷰소닉 홈앤빔 LX60HD",
-      "slug": "뷰소닉-홈앤빔-lx60hd",
-      "month": 10,
-      "now": 3,
-      "why": {
-       "text": "약 35만 원대의 합리적인 가격에 구글 TV(안드로이드 TV)가 내장되어 있어 별도의 기기 연결 없이 넷플릭스, 유튜브 등을 바로 시청할 수 있습니다.",
-       "price": "35만 원대",
-       "model": "Gemini 3.5 Flash-Lite",
-       "slug": "electronics-projectors-best-general"
-      },
-      "ai": 5,
-      "trend": null
-     },
-     {
-      "name": "LG Electronics CineBeam PF510QA",
-      "slug": "lg-electronics-cinebeam-pf510qa",
-      "month": 10,
-      "now": 2,
-      "why": null,
-      "ai": 2,
-      "trend": null
-     },
-     {
-      "name": "Anker Nebula Capsule 3",
-      "slug": "anker-nebula-capsule-3-2",
-      "month": 9,
-      "now": 3,
-      "why": null,
-      "ai": 5,
-      "trend": null
-     },
-     {
-      "name": "LG 시네빔 큐브 (HU710PB)",
-      "slug": "lg-시네빔-큐브-hu710pb",
-      "month": 9,
-      "now": 2,
-      "why": {
-       "text": "추천 대상: 야외에서도 타협 없는 4K 초고화질과 밝은 화면을 즐기고 싶은 분.",
-       "price": null,
-       "model": "Google AI Overviews",
-       "slug": "portable-mini-projectors-camping-travel-ko"
-      },
-      "ai": 4,
-      "trend": null
-     },
-     {
-      "name": "XGIMI MoGo 3 Pro",
-      "slug": "xgimi-mogo-3-pro",
-      "month": 9,
-      "now": 1,
-      "why": null,
-      "ai": 3,
-      "trend": "down"
-     },
-     {
-      "name": "BIKASU 미니빔",
-      "slug": "bikasu-미니빔",
-      "month": 8,
-      "now": 3,
-      "why": null,
-      "ai": 1,
-      "trend": "up"
-     },
-     {
-      "name": "XGIMI Nova",
-      "slug": "xgimi-nova",
-      "month": 8,
-      "now": 1,
-      "why": null,
-      "ai": 4,
-      "trend": "down"
-     },
-     {
-      "name": "저스 미니빔",
-      "slug": "저스-미니빔",
-      "month": 7,
-      "now": 2,
-      "why": null,
-      "ai": 2,
-      "trend": null
+   "picks": [
+    {
+     "name": "XGIMI MoGo 4",
+     "slug": "xgimi-mogo-4",
+     "why": null
+    },
+    {
+     "name": "Samsung The Freestyle 2nd Gen",
+     "slug": "samsung-the-freestyle-2nd-gen",
+     "why": null
+    },
+    {
+     "name": "뷰소닉 홈앤빔 LX60HD",
+     "slug": "뷰소닉-홈앤빔-lx60hd",
+     "why": {
+      "text": "약 35만 원대의 합리적인 가격에 구글 TV(안드로이드 TV)가 내장되어 있어 별도의 기기 연결 없이 넷플릭스, 유튜브 등을 바로 시청할 수 있습니다.",
+      "price": "35만 원대",
+      "model": "Gemini 3.5 Flash-Lite",
+      "slug": "electronics-projectors-best-general"
      }
-    ]
-   },
+    },
+    {
+     "name": "LG Electronics CineBeam PF510QA",
+     "slug": "lg-electronics-cinebeam-pf510qa",
+     "why": null
+    },
+    {
+     "name": "Anker Nebula Capsule 3",
+     "slug": "anker-nebula-capsule-3-2",
+     "why": null
+    },
+    {
+     "name": "LG 시네빔 큐브 (HU710PB)",
+     "slug": "lg-시네빔-큐브-hu710pb",
+     "why": {
+      "text": "추천 대상: 야외에서도 타협 없는 4K 초고화질과 밝은 화면을 즐기고 싶은 분.",
+      "price": null,
+      "model": "Google AI Overviews",
+      "slug": "portable-mini-projectors-camping-travel-ko"
+     }
+    },
+    {
+     "name": "XGIMI MoGo 3 Pro",
+     "slug": "xgimi-mogo-3-pro",
+     "why": null
+    },
+    {
+     "name": "BIKASU 미니빔",
+     "slug": "bikasu-미니빔",
+     "why": null
+    },
+    {
+     "name": "XGIMI Nova",
+     "slug": "xgimi-nova",
+     "why": null
+    },
+    {
+     "name": "저스 미니빔",
+     "slug": "저스-미니빔",
+     "why": null
+    }
+   ],
    "price": {
     "median": 159000,
     "count": 7,
@@ -2232,127 +1921,81 @@
    "questions": [
     {
      "slug": "fashion-luggage-best-size-capacity",
-     "text": "장기 여행용 28인치 캐리어 추천해 줘",
-     "answers": 6
+     "text": "장기 여행용 28인치 캐리어 추천해 줘"
     },
     {
      "slug": "fashion-luggage-transactional-size-capacity",
-     "text": "10만원대 24인치 캐리어 추천해 줘",
-     "answers": 6
+     "text": "10만원대 24인치 캐리어 추천해 줘"
     },
     {
      "slug": "budget-friendly-suitcases-ko",
-     "text": "가성비 좋은 캐리어는?",
-     "answers": 6
+     "text": "가성비 좋은 캐리어는?"
     }
    ],
    "answers": 18,
    "mentions": [],
-   "picks": {
-    "of": 72,
-    "list": [
-     {
-      "name": "아메리칸투어리스트",
-      "slug": "아메리칸투어리스트",
-      "month": 16,
-      "now": 3,
-      "why": null,
-      "ai": 5,
-      "trend": "down"
-     },
-     {
-      "name": "앙뜨레 HA9130 하드캐리어",
-      "slug": "앙뜨레-ha9130-하드캐리어",
-      "month": 9,
-      "now": 2,
-      "why": null,
-      "ai": 3,
-      "trend": null
-     },
-     {
-      "name": "리드볼트 쿼디",
-      "slug": "리드볼트-쿼디",
-      "month": 8,
-      "now": 3,
-      "why": {
-       "text": "알루미늄 프레임형이라 지퍼 벌어짐 걱정이 적고 히노모토 360도 더블 휠이 적용됐어요(리뷰 기준 28인치 5.2kg, 기획전가 289,000원 확인).",
-       "price": "289,000원",
-       "model": "Google AI Overviews",
-       "slug": "fashion-luggage-best-size-capacity"
-      },
-      "ai": 3,
-      "trend": "up"
-     },
-     {
-      "name": "브라이튼",
-      "slug": "브라이튼",
-      "month": 8,
-      "now": 3,
-      "why": null,
-      "ai": 2,
-      "trend": "up"
-     },
-     {
-      "name": "스위스밀리터리",
-      "slug": "스위스밀리터리",
-      "month": 8,
-      "now": 2,
-      "why": {
-       "text": "지퍼형 캐리어를 중심으로 튼튼하고 깔끔한 디자인의 제품을 많이 선보입니다.",
-       "price": null,
-       "model": "Gemini 3.5 Flash-Lite",
-       "slug": "budget-friendly-suitcases-ko"
-      },
-      "ai": 3,
-      "trend": null
-     },
-     {
-      "name": "브라이튼 셀본 (24인치)",
-      "slug": "브라이튼-셀본-24인치",
-      "month": 6,
-      "now": 2,
-      "why": null,
-      "ai": 3,
-      "trend": null
-     },
-     {
-      "name": "Botton Carrier CL15 Adventure",
-      "slug": "botton-carrier-cl15-adventure",
-      "month": 6,
-      "now": 2,
-      "why": null,
-      "ai": 2,
-      "trend": null
-     },
-     {
-      "name": "브라이튼 브이 확장형 캐리어",
-      "slug": "브라이튼-브이-확장형-캐리어",
-      "month": 6,
-      "now": 1,
-      "why": null,
-      "ai": 3,
-      "trend": null
-     },
-     {
-      "name": "샘소나이트",
-      "slug": "샘소나이트",
-      "month": 5,
-      "now": 2,
-      "why": null,
-      "ai": 1,
-      "trend": null
-     },
-     {
-      "name": "아메리칸투어리스터 PARA-LITE",
-      "slug": "아메리칸투어리스터-para-lite",
-      "month": 5,
-      "now": 2,
-      "why": null,
-      "ai": 3,
-      "trend": null
+   "picks": [
+    {
+     "name": "아메리칸투어리스트",
+     "slug": "아메리칸투어리스트",
+     "why": null
+    },
+    {
+     "name": "앙뜨레 HA9130 하드캐리어",
+     "slug": "앙뜨레-ha9130-하드캐리어",
+     "why": null
+    },
+    {
+     "name": "리드볼트 쿼디",
+     "slug": "리드볼트-쿼디",
+     "why": {
+      "text": "알루미늄 프레임형이라 지퍼 벌어짐 걱정이 적고 히노모토 360도 더블 휠이 적용됐어요(리뷰 기준 28인치 5.2kg, 기획전가 289,000원 확인).",
+      "price": "289,000원",
+      "model": "Google AI Overviews",
+      "slug": "fashion-luggage-best-size-capacity"
      }
-    ]
-   },
+    },
+    {
+     "name": "브라이튼",
+     "slug": "브라이튼",
+     "why": null
+    },
+    {
+     "name": "스위스밀리터리",
+     "slug": "스위스밀리터리",
+     "why": {
+      "text": "지퍼형 캐리어를 중심으로 튼튼하고 깔끔한 디자인의 제품을 많이 선보입니다.",
+      "price": null,
+      "model": "Gemini 3.5 Flash-Lite",
+      "slug": "budget-friendly-suitcases-ko"
+     }
+    },
+    {
+     "name": "브라이튼 셀본 (24인치)",
+     "slug": "브라이튼-셀본-24인치",
+     "why": null
+    },
+    {
+     "name": "Botton Carrier CL15 Adventure",
+     "slug": "botton-carrier-cl15-adventure",
+     "why": null
+    },
+    {
+     "name": "브라이튼 브이 확장형 캐리어",
+     "slug": "브라이튼-브이-확장형-캐리어",
+     "why": null
+    },
+    {
+     "name": "샘소나이트",
+     "slug": "샘소나이트",
+     "why": null
+    },
+    {
+     "name": "아메리칸투어리스터 PARA-LITE",
+     "slug": "아메리칸투어리스터-para-lite",
+     "why": null
+    }
+   ],
    "price": {
     "median": 110400,
     "count": 19,
@@ -2607,132 +2250,87 @@
    "questions": [
     {
      "slug": "lightweight-strollers-travel-ko",
-     "text": "여행용으로 좋은 경량 유모차는?",
-     "answers": 6
+     "text": "여행용으로 좋은 경량 유모차는?"
     },
     {
      "slug": "strollers-offer-value-money-ko",
-     "text": "가성비 좋은 유모차는?",
-     "answers": 6
+     "text": "가성비 좋은 유모차는?"
     }
    ],
    "answers": 12,
    "mentions": [],
-   "picks": {
-    "of": 48,
-    "list": [
-     {
-      "name": "조이로 JR2",
-      "slug": "조이로-jr2",
-      "month": 16,
-      "now": 6,
-      "why": {
-       "text": "가격이 9만 원대라 부담이 적습니다. 한 비교 글은 여행 가서 막 굴릴 초저가가 필요하면 조이로 JR2를 고르라고 권합니다.",
-       "price": "9만 원대",
-       "model": "Claude Haiku 5.5",
-       "slug": "lightweight-strollers-travel-ko"
-      },
-      "ai": 4,
-      "trend": "up"
-     },
-     {
-      "name": "리안 그램플러스",
-      "slug": "리안-그램플러스",
-      "month": 15,
-      "now": 4,
-      "why": {
-       "text": "여러 글에서 첫 여행용으로 무난하다고 평가합니다.",
-       "price": null,
-       "model": "Claude Haiku 5.5",
-       "slug": "lightweight-strollers-travel-ko"
-      },
-      "ai": 5,
-      "trend": null
-     },
-     {
-      "name": "리안 솔로",
-      "slug": "리안-솔로",
-      "month": 13,
-      "now": 4,
-      "why": {
-       "text": "공식몰 판매가 64만 8천 원, 양대면이 가능하지만 약 9.8kg이라 들고 옮길 일이 많으면 무겁게 느껴질 수 있어요.",
-       "price": "64만 8천 원",
-       "model": "GPT-6 Luna",
-       "slug": "strollers-offer-value-money-ko"
-      },
-      "ai": 4,
-      "trend": null
-     },
-     {
-      "name": "Joolz Aer 2",
-      "slug": "joolz-aer-2",
-      "month": 12,
-      "now": 2,
-      "why": null,
-      "ai": 5,
-      "trend": "down"
-     },
-     {
-      "name": "Inglesina Quid³",
-      "slug": "inglesina-quid³",
-      "month": 10,
-      "now": 1,
-      "why": null,
-      "ai": 5,
-      "trend": "down"
-     },
-     {
-      "name": "조이로 JR5",
-      "slug": "조이로-jr5",
-      "month": 9,
-      "now": 2,
-      "why": null,
-      "ai": 4,
-      "trend": null
-     },
-     {
-      "name": "Stokke Yoyo³",
-      "slug": "stokke-yoyo³",
-      "month": 7,
-      "now": 3,
-      "why": null,
-      "ai": 5,
-      "trend": "up"
-     },
-     {
-      "name": "와이업 지니에스3",
-      "slug": "와이업-지니에스3",
-      "month": 7,
-      "now": 2,
-      "why": null,
-      "ai": 3,
-      "trend": null
-     },
-     {
-      "name": "Bugaboo Butterfly 2",
-      "slug": "bugaboo-butterfly-2-2",
-      "month": 7,
-      "now": 2,
-      "why": null,
-      "ai": 4,
-      "trend": null
-     },
-     {
-      "name": "누비 트래블러M",
-      "slug": "누비-트래블러m",
-      "month": 6,
-      "now": 2,
-      "why": {
-       "text": "3.9kg으로 가벼우며, 어깨에 멜 수 있는 스트랩이 있어 휴대성이 좋고 부드러운 주행감을 제공합니다.",
-       "price": null,
-       "model": "Naver AI Briefing",
-       "slug": "lightweight-strollers-travel-ko"
-      },
-      "ai": 3,
-      "trend": null
+   "picks": [
+    {
+     "name": "조이로 JR2",
+     "slug": "조이로-jr2",
+     "why": {
+      "text": "가격이 9만 원대라 부담이 적습니다. 한 비교 글은 여행 가서 막 굴릴 초저가가 필요하면 조이로 JR2를 고르라고 권합니다.",
+      "price": "9만 원대",
+      "model": "Claude Haiku 5.5",
+      "slug": "lightweight-strollers-travel-ko"
      }
-    ]
-   },
+    },
+    {
+     "name": "리안 그램플러스",
+     "slug": "리안-그램플러스",
+     "why": {
+      "text": "여러 글에서 첫 여행용으로 무난하다고 평가합니다.",
+      "price": null,
+      "model": "Claude Haiku 5.5",
+      "slug": "lightweight-strollers-travel-ko"
+     }
+    },
+    {
+     "name": "리안 솔로",
+     "slug": "리안-솔로",
+     "why": {
+      "text": "공식몰 판매가 64만 8천 원, 양대면이 가능하지만 약 9.8kg이라 들고 옮길 일이 많으면 무겁게 느껴질 수 있어요.",
+      "price": "64만 8천 원",
+      "model": "GPT-6 Luna",
+      "slug": "strollers-offer-value-money-ko"
+     }
+    },
+    {
+     "name": "Joolz Aer 2",
+     "slug": "joolz-aer-2",
+     "why": null
+    },
+    {
+     "name": "Inglesina Quid³",
+     "slug": "inglesina-quid³",
+     "why": null
+    },
+    {
+     "name": "조이로 JR5",
+     "slug": "조이로-jr5",
+     "why": null
+    },
+    {
+     "name": "Stokke Yoyo³",
+     "slug": "stokke-yoyo³",
+     "why": null
+    },
+    {
+     "name": "와이업 지니에스3",
+     "slug": "와이업-지니에스3",
+     "why": null
+    },
+    {
+     "name": "Bugaboo Butterfly 2",
+     "slug": "bugaboo-butterfly-2-2",
+     "why": null
+    },
+    {
+     "name": "누비 트래블러M",
+     "slug": "누비-트래블러m",
+     "why": {
+      "text": "3.9kg으로 가벼우며, 어깨에 멜 수 있는 스트랩이 있어 휴대성이 좋고 부드러운 주행감을 제공합니다.",
+      "price": null,
+      "model": "Naver AI Briefing",
+      "slug": "lightweight-strollers-travel-ko"
+     }
+    }
+   ],
    "price": {
     "median": 150000,
     "count": 26,
@@ -2994,142 +2592,97 @@
    "questions": [
     {
      "slug": "board-games-families-kids-ko",
-     "text": "아이와 가족이 함께 즐기기 좋은 보드게임은?",
-     "answers": 6
+     "text": "아이와 가족이 함께 즐기기 좋은 보드게임은?"
     },
     {
      "slug": "baby-boardgames-best-general",
-     "text": "초등학생이랑 하기 좋은 보드게임 추천해 줘",
-     "answers": 6
+     "text": "초등학생이랑 하기 좋은 보드게임 추천해 줘"
     }
    ],
    "answers": 12,
    "mentions": [],
-   "picks": {
-    "of": 48,
-    "list": [
-     {
-      "name": "스팟 잇!",
-      "slug": "스팟-잇",
-      "month": 32,
-      "now": 9,
-      "why": null,
-      "ai": 6,
-      "trend": "up"
-     },
-     {
-      "name": "할리갈리",
-      "slug": "할리갈리",
-      "month": 32,
-      "now": 8,
-      "why": {
-       "text": "규칙이 단순해서 세대와 상관없이 같이 하기 좋습니다.",
-       "price": null,
-       "model": "Claude Haiku 5.5",
-       "slug": "board-games-families-kids-ko"
-      },
-      "ai": 6,
-      "trend": null
-     },
-     {
-      "name": "다빈치 코드",
-      "slug": "다빈치-코드",
-      "month": 22,
-      "now": 7,
-      "why": {
-       "text": "상대의 숫자 패를 추리하는 게임으로, 규칙이 쉬워서 입문용으로 좋습니다.",
-       "price": null,
-       "model": "Claude Haiku 5.5",
-       "slug": "board-games-families-kids-ko"
-      },
-      "ai": 6,
-      "trend": "up"
-     },
-     {
-      "name": "루미큐브",
-      "slug": "루미큐브",
-      "month": 20,
-      "now": 2,
-      "why": null,
-      "ai": 6,
-      "trend": "down"
-     },
-     {
-      "name": "우봉고",
-      "slug": "우봉고",
-      "month": 18,
-      "now": 5,
-      "why": {
-       "text": "주사위를 굴려 나온 모양의 퍼즐 조각들을 제한 시간 내에 빈틈없이 채워 넣는 입체/평면 퍼즐 게임.",
-       "price": null,
-       "model": "Gemini 3.5 Flash-Lite",
-       "slug": "board-games-families-kids-ko"
-      },
-      "ai": 5,
-      "trend": null
-     },
-     {
-      "name": "스플렌더",
-      "slug": "스플렌더",
-      "month": 18,
-      "now": 4,
-      "why": {
-       "text": "규칙 설명이 짧고 한 판이 30분 안팎이며, 운보다 판단 비중이 높아요.",
-       "price": null,
-       "model": "Claude Haiku 5.5",
-       "slug": "baby-boardgames-best-general"
-      },
-      "ai": 5,
-      "trend": null
-     },
-     {
-      "name": "우노",
-      "slug": "우노",
-      "month": 12,
-      "now": 3,
-      "why": {
-       "text": "색과 숫자를 맞춰 카드를 내는 방식으로, 설명이 거의 필요 없어서 가족 게임의 클래식으로 꼽힙니다.",
-       "price": null,
-       "model": "Claude Haiku 5.5",
-       "slug": "board-games-families-kids-ko"
-      },
-      "ai": 5,
-      "trend": null
-     },
-     {
-      "name": "Blokus",
-      "slug": "blokus-2",
-      "month": 11,
-      "now": 3,
-      "why": null,
-      "ai": 5,
-      "trend": null
-     },
-     {
-      "name": "킹도미노",
-      "slug": "킹도미노",
-      "month": 8,
-      "now": 4,
-      "why": {
-       "text": "도미노 조각처럼 생긴 지형 타일(숲, 호수, 초원 등)을 가져와 자신의 왕국을 넓히는 타일 배치 게임.",
-       "price": null,
-       "model": "Gemini 3.5 Flash-Lite",
-       "slug": "board-games-families-kids-ko"
-      },
-      "ai": 4,
-      "trend": "up"
-     },
-     {
-      "name": "Qwirkle",
-      "slug": "qwirkle-2",
-      "month": 8,
-      "now": 2,
-      "why": null,
-      "ai": 4,
-      "trend": null
+   "picks": [
+    {
+     "name": "스팟 잇!",
+     "slug": "스팟-잇",
+     "why": null
+    },
+    {
+     "name": "할리갈리",
+     "slug": "할리갈리",
+     "why": {
+      "text": "규칙이 단순해서 세대와 상관없이 같이 하기 좋습니다.",
+      "price": null,
+      "model": "Claude Haiku 5.5",
+      "slug": "board-games-families-kids-ko"
      }
-    ]
-   },
+    },
+    {
+     "name": "다빈치 코드",
+     "slug": "다빈치-코드",
+     "why": {
+      "text": "상대의 숫자 패를 추리하는 게임으로, 규칙이 쉬워서 입문용으로 좋습니다.",
+      "price": null,
+      "model": "Claude Haiku 5.5",
+      "slug": "board-games-families-kids-ko"
+     }
+    },
+    {
+     "name": "루미큐브",
+     "slug": "루미큐브",
+     "why": null
+    },
+    {
+     "name": "우봉고",
+     "slug": "우봉고",
+     "why": {
+      "text": "주사위를 굴려 나온 모양의 퍼즐 조각들을 제한 시간 내에 빈틈없이 채워 넣는 입체/평면 퍼즐 게임.",
+      "price": null,
+      "model": "Gemini 3.5 Flash-Lite",
+      "slug": "board-games-families-kids-ko"
+     }
+    },
+    {
+     "name": "스플렌더",
+     "slug": "스플렌더",
+     "why": {
+      "text": "규칙 설명이 짧고 한 판이 30분 안팎이며, 운보다 판단 비중이 높아요.",
+      "price": null,
+      "model": "Claude Haiku 5.5",
+      "slug": "baby-boardgames-best-general"
+     }
+    },
+    {
+     "name": "우노",
+     "slug": "우노",
+     "why": {
+      "text": "색과 숫자를 맞춰 카드를 내는 방식으로, 설명이 거의 필요 없어서 가족 게임의 클래식으로 꼽힙니다.",
+      "price": null,
+      "model": "Claude Haiku 5.5",
+      "slug": "board-games-families-kids-ko"
+     }
+    },
+    {
+     "name": "Blokus",
+     "slug": "blokus-2",
+     "why": null
+    },
+    {
+     "name": "킹도미노",
+     "slug": "킹도미노",
+     "why": {
+      "text": "도미노 조각처럼 생긴 지형 타일(숲, 호수, 초원 등)을 가져와 자신의 왕국을 넓히는 타일 배치 게임.",
+      "price": null,
+      "model": "Gemini 3.5 Flash-Lite",
+      "slug": "board-games-families-kids-ko"
+     }
+    },
+    {
+     "name": "Qwirkle",
+     "slug": "qwirkle-2",
+     "why": null
+    }
+   ],
    "price": null,
    "tips": [],
    "named": [
@@ -3339,127 +2892,83 @@
    "questions": [
     {
      "slug": "electronics-speakers-best-general",
-     "text": "휴대용 블루투스 스피커 추천해 줘",
-     "answers": 6
+     "text": "휴대용 블루투스 스피커 추천해 줘"
     }
    ],
    "answers": 6,
    "mentions": [],
-   "picks": {
-    "of": 24,
-    "list": [
-     {
-      "name": "JBL 플립 7",
-      "slug": "jbl-플립-7",
-      "month": 15,
-      "now": 4,
-      "why": {
-       "text": "출력은 약 35W급, 배터리는 14시간(부스트 시 16시간), 방수방진은 IP68, 무게는 약 830g입니다.",
-       "price": "16만 원대",
-       "model": "Claude Haiku 5.5",
-       "slug": "electronics-speakers-best-general"
-      },
-      "ai": 5,
-      "trend": null
-     },
-     {
-      "name": "JBL Charge 6",
-      "slug": "jbl-charge-6",
-      "month": 13,
-      "now": 4,
-      "why": {
-       "text": "약 19만~21만 원대 판매가가 확인돼요. Flip 7보다 크고 무겁지만(약 990g), 최대 28시간 재생과 휴대폰 충전용 보조배터리 기능이 장점입니다.",
-       "price": null,
-       "model": "GPT-6 Luna",
-       "slug": "electronics-speakers-best-general"
-      },
-      "ai": 4,
-      "trend": null
-     },
-     {
-      "name": "Sony SRS-XB100",
-      "slug": "sony-srs-xb100",
-      "month": 10,
-      "now": 2,
-      "why": null,
-      "ai": 4,
-      "trend": null
-     },
-     {
-      "name": "보스 사운드링크 플렉스 2세대",
-      "slug": "보스-사운드링크-플렉스-2세대",
-      "month": 9,
-      "now": 2,
-      "why": {
-       "text": "크기에 비해 균형 잡힌 음색을 내어 실내외에서 무난하게 듣기 좋습니다.",
-       "price": null,
-       "model": "Google AI Overviews",
-       "slug": "electronics-speakers-best-general"
-      },
-      "ai": 4,
-      "trend": null
-     },
-     {
-      "name": "마샬 엠버튼 3",
-      "slug": "마샬-엠버튼-3",
-      "month": 8,
-      "now": 3,
-      "why": null,
-      "ai": 5,
-      "trend": "up"
-     },
-     {
-      "name": "Bose SoundLink Flex",
-      "slug": "bose-soundlink-flex",
-      "month": 8,
-      "now": 3,
-      "why": null,
-      "ai": 3,
-      "trend": "up"
-     },
-     {
-      "name": "앤커 사운드코어 셀렉트4 Go",
-      "slug": "앤커-사운드코어-셀렉트4-go",
-      "month": 8,
-      "now": 2,
-      "why": null,
-      "ai": 3,
-      "trend": null
-     },
-     {
-      "name": "JBL Go 5",
-      "slug": "jbl-go-5",
-      "month": 7,
-      "now": 1,
-      "why": null,
-      "ai": 4,
-      "trend": null
-     },
-     {
-      "name": "Marshall Emberton II",
-      "slug": "marshall-emberton-ii",
-      "month": 3,
-      "now": 2,
-      "why": null,
-      "ai": 2,
-      "trend": "up"
-     },
-     {
-      "name": "JBL 플립 시리즈",
-      "slug": "jbl-플립-시리즈",
-      "month": 3,
-      "now": 1,
-      "why": {
-       "text": "휴대용 블루투스 스피커의 표준이라 불리는 모델입니다.",
-       "price": null,
-       "model": "Gemini 3.5 Flash-Lite",
-       "slug": "electronics-speakers-best-general"
-      },
-      "ai": 1,
-      "trend": null
+   "picks": [
+    {
+     "name": "JBL 플립 7",
+     "slug": "jbl-플립-7",
+     "why": {
+      "text": "출력은 약 35W급, 배터리는 14시간(부스트 시 16시간), 방수방진은 IP68, 무게는 약 830g입니다.",
+      "price": "16만 원대",
+      "model": "Claude Haiku 5.5",
+      "slug": "electronics-speakers-best-general"
      }
-    ]
-   },
+    },
+    {
+     "name": "JBL Charge 6",
+     "slug": "jbl-charge-6",
+     "why": {
+      "text": "약 19만~21만 원대 판매가가 확인돼요. Flip 7보다 크고 무겁지만(약 990g), 최대 28시간 재생과 휴대폰 충전용 보조배터리 기능이 장점입니다.",
+      "price": null,
+      "model": "GPT-6 Luna",
+      "slug": "electronics-speakers-best-general"
+     }
+    },
+    {
+     "name": "Sony SRS-XB100",
+     "slug": "sony-srs-xb100",
+     "why": null
+    },
+    {
+     "name": "보스 사운드링크 플렉스 2세대",
+     "slug": "보스-사운드링크-플렉스-2세대",
+     "why": {
+      "text": "크기에 비해 균형 잡힌 음색을 내어 실내외에서 무난하게 듣기 좋습니다.",
+      "price": null,
+      "model": "Google AI Overviews",
+      "slug": "electronics-speakers-best-general"
+     }
+    },
+    {
+     "name": "마샬 엠버튼 3",
+     "slug": "마샬-엠버튼-3",
+     "why": null
+    },
+    {
+     "name": "Bose SoundLink Flex",
+     "slug": "bose-soundlink-flex",
+     "why": null
+    },
+    {
+     "name": "앤커 사운드코어 셀렉트4 Go",
+     "slug": "앤커-사운드코어-셀렉트4-go",
+     "why": null
+    },
+    {
+     "name": "JBL Go 5",
+     "slug": "jbl-go-5",
+     "why": null
+    },
+    {
+     "name": "Marshall Emberton II",
+     "slug": "marshall-emberton-ii",
+     "why": null
+    },
+    {
+     "name": "JBL 플립 시리즈",
+     "slug": "jbl-플립-시리즈",
+     "why": {
+      "text": "휴대용 블루투스 스피커의 표준이라 불리는 모델입니다.",
+      "price": null,
+      "model": "Gemini 3.5 Flash-Lite",
+      "slug": "electronics-speakers-best-general"
+     }
+    }
+   ],
    "price": {
     "median": 119000,
     "count": 13,
@@ -3604,13 +3113,11 @@
    "questions": [
     {
      "slug": "baby-toys-best-general",
-     "text": "아기 국민 장난감 뭐 있어?",
-     "answers": 6
+     "text": "아기 국민 장난감 뭐 있어?"
     },
     {
      "slug": "budget-friendly-toy-brands-ko",
-     "text": "가성비 좋은 장난감 브랜드는?",
-     "answers": 6
+     "text": "가성비 좋은 장난감 브랜드는?"
     }
    ],
    "answers": 12,
@@ -3626,121 +3133,78 @@
      "quote": "국민 장난감은 사용 기간이 짧고 부피가 큰 제품(모빌, 점퍼루, 걸음마 보조기 등)이 많으므로, 지자체 장난감 도서관 대여나 중고 거래를 적극 활용하시면 비용과 보관 부담을 크게 줄일 수 있습니다."
     }
    ],
-   "picks": {
-    "of": 48,
-    "list": [
-     {
-      "name": "코니스 에듀테이블",
-      "slug": "코니스-에듀테이블",
-      "month": 15,
-      "now": 4,
-      "why": {
-       "text": "모서리에 다리를 끼워 앉아서 놀 수도 있고, 다리를 빼고 바닥에 눕혀서 아기 때부터 돌 이후까지 길게 쓰는 장난감입니다.",
-       "price": null,
-       "model": "Gemini 3.5 Flash-Lite",
-       "slug": "baby-toys-best-general"
-      },
-      "ai": 6,
-      "trend": null
-     },
-     {
-      "name": "오볼",
-      "slug": "오볼",
-      "month": 12,
-      "now": 3,
-      "why": {
-       "text": "손가락을 걸어 쥐기 편한 격자 구조의 경량 공 완구로, 최저가 7,500원대입니다.",
-       "price": "7,500원대",
-       "model": "Claude Haiku 5.5",
-       "slug": "budget-friendly-toy-brands-ko"
-      },
-      "ai": 4,
-      "trend": null
-     },
-     {
-      "name": "스마트베어 튤립 사운드북",
-      "slug": "스마트베어-튤립-사운드북",
-      "month": 12,
-      "now": 3,
-      "why": null,
-      "ai": 5,
-      "trend": null
-     },
-     {
-      "name": "다이소",
-      "slug": "다이소",
-      "month": 11,
-      "now": 3,
-      "why": null,
-      "ai": 5,
-      "trend": null
-     },
-     {
-      "name": "레고",
-      "slug": "레고",
-      "month": 11,
-      "now": 2,
-      "why": null,
-      "ai": 5,
-      "trend": null
-     },
-     {
-      "name": "옥스포드",
-      "slug": "옥스포드",
-      "month": 10,
-      "now": 3,
-      "why": {
-       "text": "한국 토종 블록 브랜드로, 레고와 호환이 되면서도 가격은 훨씬 저렴합니다.",
-       "price": null,
-       "model": "Gemini 3.5 Flash-Lite",
-       "slug": "budget-friendly-toy-brands-ko"
-      },
-      "ai": 4,
-      "trend": null
-     },
-     {
-      "name": "하베브릭스 멀티 변신큐브",
-      "slug": "하베브릭스-멀티-변신큐브",
-      "month": 10,
-      "now": 3,
-      "why": null,
-      "ai": 3,
-      "trend": null
-     },
-     {
-      "name": "하베브릭스",
-      "slug": "하베브릭스",
-      "month": 10,
-      "now": 2,
-      "why": {
-       "text": "2만 원대 6 in 1 다기능 변신큐브로, 오래 활용하기 좋다는 평가입니다.",
-       "price": "2만 원대",
-       "model": "Claude Haiku 5.5",
-       "slug": "budget-friendly-toy-brands-ko"
-      },
-      "ai": 5,
-      "trend": null
-     },
-     {
-      "name": "꼬꼬맘",
-      "slug": "꼬꼬맘",
-      "month": 10,
-      "now": 2,
-      "why": null,
-      "ai": 4,
-      "trend": null
-     },
-     {
-      "name": "타이니 러브 모빌",
-      "slug": "타이니-러브-모빌",
-      "month": 10,
-      "now": 2,
-      "why": null,
-      "ai": 3,
-      "trend": null
+   "picks": [
+    {
+     "name": "코니스 에듀테이블",
+     "slug": "코니스-에듀테이블",
+     "why": {
+      "text": "모서리에 다리를 끼워 앉아서 놀 수도 있고, 다리를 빼고 바닥에 눕혀서 아기 때부터 돌 이후까지 길게 쓰는 장난감입니다.",
+      "price": null,
+      "model": "Gemini 3.5 Flash-Lite",
+      "slug": "baby-toys-best-general"
      }
-    ]
-   },
+    },
+    {
+     "name": "오볼",
+     "slug": "오볼",
+     "why": {
+      "text": "손가락을 걸어 쥐기 편한 격자 구조의 경량 공 완구로, 최저가 7,500원대입니다.",
+      "price": "7,500원대",
+      "model": "Claude Haiku 5.5",
+      "slug": "budget-friendly-toy-brands-ko"
+     }
+    },
+    {
+     "name": "스마트베어 튤립 사운드북",
+     "slug": "스마트베어-튤립-사운드북",
+     "why": null
+    },
+    {
+     "name": "다이소",
+     "slug": "다이소",
+     "why": null
+    },
+    {
+     "name": "레고",
+     "slug": "레고",
+     "why": null
+    },
+    {
+     "name": "옥스포드",
+     "slug": "옥스포드",
+     "why": {
+      "text": "한국 토종 블록 브랜드로, 레고와 호환이 되면서도 가격은 훨씬 저렴합니다.",
+      "price": null,
+      "model": "Gemini 3.5 Flash-Lite",
+      "slug": "budget-friendly-toy-brands-ko"
+     }
+    },
+    {
+     "name": "하베브릭스 멀티 변신큐브",
+     "slug": "하베브릭스-멀티-변신큐브",
+     "why": null
+    },
+    {
+     "name": "하베브릭스",
+     "slug": "하베브릭스",
+     "why": {
+      "text": "2만 원대 6 in 1 다기능 변신큐브로, 오래 활용하기 좋다는 평가입니다.",
+      "price": "2만 원대",
+      "model": "Claude Haiku 5.5",
+      "slug": "budget-friendly-toy-brands-ko"
+     }
+    },
+    {
+     "name": "꼬꼬맘",
+     "slug": "꼬꼬맘",
+     "why": null
+    },
+    {
+     "name": "타이니 러브 모빌",
+     "slug": "타이니-러브-모빌",
+     "why": null
+    }
+   ],
    "price": {
     "median": 18650,
     "count": 12,

@@ -6,7 +6,7 @@ export type Fee = { per: number[]; year?: undefined } | { year: number; per?: un
 export type Stock = { models: string[]; qty: number | null; fee: Fee };
 export type Place = {
   id: string; regions: string[]; name: string; items: Record<string, Stock>; src: string;
-  addr?: string; phone?: string; hours?: string; days?: number; who?: string; how?: string; web?: string; note?: string; q?: string | null; asOf: string;
+  addr?: string; phone?: string; hours?: string; days?: number; who?: string; web?: string; note?: string; q?: string | null; asOf: string;
 };
 export type Region = (typeof REGIONS)[number];
 export type Item = (typeof ITEMS)[number];
@@ -25,7 +25,9 @@ export const regionsFor = (item: string) => REGIONS.filter((r) => PLACES.some((p
 export const itemsIn = (region: string) => ITEMS.filter((i) => PLACES.some((p) => p.items[i.key] && p.regions.includes(region)));
 export const mapUrl = (p: Place) => (p.q === null ? null : `https://map.naver.com/p/search/${encodeURIComponent(p.q ?? p.addr ?? p.name)}`);
 export const sourceUrl = (src: string) => `https://www.data.go.kr/data/${src}/fileData.do`;
-export const weekText = (w: string) => { const [y, m, d] = w.split('-').map(Number); return `${y}년 ${m}월 ${d}일 주 측정`; };
+/** 날짜 가운데에서 줄이 바뀌지 않게 띄어쓰기를 붙인다 */
+export const dateText = (d: string) => { const [y, m, day] = d.split('-').map(Number); return `${y}년\u00a0${m}월\u00a0${day}일`; };
+export const weekText = (w: string) => `${dateText(w)}\u00a0주\u00a0측정`;
 
 export const SITE = process.env.NEXT_PUBLIC_SITE_URL
   ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'http://localhost:3000');

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { itemOf, ITEMS } from '../lib/items.mjs';
 import { REGIONS } from '../lib/regions.mjs';
-import { borrowSentence, exactPrices, bandPrices, median, derive, latestWeek, sameNames, reasonFor, picksOf, tipsOf, trendOf } from '../lib/genrank-core.mjs';
+import { borrowSentence, exactPrices, bandPrices, median, derive, latestWeek, sameNames, reasonFor, picksOf, tipsOf } from '../lib/genrank-core.mjs';
 import { feeText, isFree, lowestFee } from '../lib/verdict.mjs';
 
 test('이름이 비슷한 다른 물건을 섞지 않는다', () => {
@@ -71,9 +71,7 @@ test('살 제품은 이번 주에 나온 것만 4주 횟수 순으로', () => {
   const r = { question: { slug: 'q' }, models: [{ model_id: 'm', name: 'M' }], entities: ['가', '나', '다', '당근'].map(e),
     cells_4w: { cells: [['가', 1], ['나', 3], ['다', 2], ['당근', 4]].map(([entity_id, mentions]) => ({ entity_id, model_id: 'm', trials: 4, mentions })) },
     responses: [{ status: 'ok', week_start: 'w', model_id: 'm', response_text: 'x', entities: ['가', '나', '당근'].map(e) }] };
-  const p = picksOf([r], 'w');
-  assert.equal(p.of, 4);
-  assert.deepEqual(p.list.map((x) => [x.name, x.month, x.now, x.ai, x.trend]), [['나', 3, 1, 1, null], ['가', 1, 1, 1, 'new']]);
+  assert.deepEqual(picksOf([r], 'w').map((x) => x.name), ['나', '가']);
 });
 test('추천은 아끼는 돈과 빌릴 곳의 수로 정한다', async () => {
   const { recommend, breakEven } = await import('../lib/recommend.mjs');
@@ -82,11 +80,6 @@ test('추천은 아끼는 돈과 빌릴 곳의 수로 정한다', async () => {
   assert.equal(breakEven(159000, { per: [0, 10000] }), 16);
   assert.equal(breakEven(159000, { per: [0, 0] }), null);
   assert.equal(breakEven(null, { per: [0, 1000] }), null);
-});
-test('오름세는 한 번 넘게 차이 날 때만 말한다', () => {
-  assert.equal(trendOf(6, 16), 'up');
-  assert.equal(trendOf(2, 12), 'down');
-  assert.equal(trendOf(3, 13), null);
 });
 test('고르는 기준은 그 제목 아래 줄에서만 뽑는다', () => {
   const t = '- 보쉬: 이 줄은 제품 설명이라 뽑지 않아야 합니다.\n\n**아파트 구매 팁**\n- **배터리 호환**: 같은 브랜드의 다른 공구와 배터리를 나눠 쓸 수 있는지 확인하세요.\n\n도움이 되셨나요?\n- 예산: 알려 주시면 더 좁혀서 추천해 드리겠습니다.';

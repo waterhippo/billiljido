@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import sources from '@/data/rental/sources.json';
 import { aiItems } from '@/lib/ai';
-import { PLACES, REGIONS, findItem, placesFor, sourceUrl, weekText } from '@/lib/data';
+import { PLACES, REGIONS, dateText, findItem, placesFor, sourceUrl, weekText } from '@/lib/data';
 import { getWeek } from '@/lib/genrank';
 import { breakEven } from '@/lib/recommend.mjs';
 import { won } from '@/lib/verdict.mjs';
@@ -10,7 +10,7 @@ const Lane = ({ href, name, children, to }: { href: string; name: string; childr
   <li className="lane">
     <a className="from ds-key" href={href} target="_blank" rel="noreferrer">{name}
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></svg></a>
-    <div className="pipe"><p>{children}</p></div>
+    <div className="pipe">{children}</div>
     <div className="to">{to}</div>
   </li>
 );
@@ -27,15 +27,21 @@ export async function Guide() {
   return (
     <div className="about">
       <h1>이 정보는 어디서 왔나요?</h1>
-      <p>공개된 자료 세 가지를 정리해서 한 화면에 보여 드려요.</p>
+      <p>공개된 자료 세 가지를 정리해서 한 화면에 보여&nbsp;드려요.</p>
 
       <ol className="flow">
         <Lane href="https://www.data.go.kr" name="공공데이터포털" to={<><span>빌리면</span><b>{PLACES.length}곳</b></>}>
-          공공기관이 올린 파일 {list.length}개에서 물건, 요금, 전화번호를 골라 {REGIONS.length}개 지역으로 정리해요. 2026년 12월 26일에 받았어요.</Lane>
+          <p>공공기관이 올린 파일 {list.length}개를 모았어요.</p>
+          <p>물건, 요금, 전화번호를 지역별로 정리해요.</p>
+          <p>{dateText('2026-12-26')}에 받은 자료예요.</p></Lane>
         <Lane href="https://www.genrank.com/ko-kr" name="GenRank.com" to={<><span>사면</span><b>{price ? won(price) : '제품 보기'}</b></>}>
-          AI 서비스 6곳이 추천 질문에 답한 {w.answers}개에서 가격, 제품, 고르는 방법을 찾아요. {weekText(w.week)}이고 매주 바뀌어요.</Lane>
+          <p>AI 서비스 {w.panel}곳의 답 {w.answers}개를 살펴봐요.</p>
+          <p>가격과 제품, 고르는 방법을 찾아요.</p>
+          <p>{weekText(w.week)}이고, 매주 바뀌어요.</p></Lane>
         <Lane href="https://www.geoboundaries.org" name="geoBoundaries" to={<><span>지도</span><b>{REGIONS.length}개 지역</b></>}>
-          시군구 경계를 간단하게 줄여서 그려요. <a href="https://www.citypopulation.de" target="_blank" rel="noreferrer">citypopulation.de</a> 자료도 함께 썼어요. 두 자료 모두 <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noreferrer">CC BY 3.0</a>이에요.</Lane>
+          <p>시군구 경계를 간단하게 줄여서 그려요.</p>
+          <p><a href="https://www.citypopulation.de" target="_blank" rel="noreferrer">citypopulation.de</a> 자료도 함께 썼어요.</p>
+          <p>두 자료 모두 <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noreferrer">CC BY 3.0</a>이에요.</p></Lane>
       </ol>
 
       {price && fee?.per && turn && <section><h2>몇 번 쓰면 사는 게 더 쌀까요?</h2>
@@ -44,21 +50,21 @@ export async function Guide() {
           <div><i aria-label="나누기">÷</i><dt>{won(fee.per[1])}</dt><dd>한 번 빌리는 요금 ({shop!.name})</dd></div>
           <div className="ans"><i aria-label="은">=</i><dt>{turn}번</dt><dd>이보다 많이 쓰면 사는 게 더 싸요</dd></div>
         </dl>
-        <p className="muted">사는 가격은 AI가 말한 가격을 줄 세웠을 때 가운데 있는 가격이에요. 요금이 여러 가지면 가장 비싼 요금으로 계산하고, 교통비와 보증금은 넣지 않아요.</p></section>}
+        <p className="muted">사는 가격은 AI가 말한 가격을 줄 세웠을 때 가운데 있는 가격이에요. 요금이 여러 가지면 가장 비싼 요금으로 계산하고, 교통비와 보증금은 넣지&nbsp;않아요.</p></section>}
 
       <section><h2>추천은 어떤 순서인가요?</h2>
         <dl className="sum">
           <div><dt>아끼는 돈</dt><dd>사는 가격에서 가장 싼 요금을 뺀 금액</dd></div>
           <div><i aria-label="그리고">+</i><dt>빌릴 곳</dt><dd>고른 지역에서 빌려주는 곳의 수</dd></div>
         </dl>
-        <p className="muted">둘 다 클수록 먼저 보여 드려요. 지역을 고르기 전에는 서울을 기준으로 해요. 무엇을 눌렀는지는 모으지 않아요.</p></section>
+        <p className="muted">둘 다 클수록 먼저 보여&nbsp;드려요. 지역을 고르기 전에는 서울을 기준으로 해요. 무엇을 눌렀는지는 모으지&nbsp;않아요.</p></section>
 
       <section><h2>이용하기 전에 알아 두세요</h2>
         <ul className="facts">
-          <li><b>가기 전에 전화하세요.</b> 지금 물건이 남아 있는지는 알 수 없고, 주민에게만 빌려주는 곳도 있어요.</li>
-          <li><b>가격은 바뀔 수 있어요.</b> AI가 답한 때의 가격이니 사기 전에 확인하세요.</li>
-          <li><b>제품 순서는 품질 순위가 아니에요.</b> 최근 4주 동안 AI 답에 자주 나온 것부터 보여 드려요. 쇼핑 링크로 돈을 받지 않아요.</li>
-          <li><b>‘무료만’은 확실한 곳만 보여 드려요.</b> 요금을 받는 물건이 섞였거나 요금을 알 수 없는 곳은 빠져요.</li>
+          <li><b>가기 전에 전화하세요.</b> 지금 물건이 남아 있는지는 알 수&nbsp;없고, 주민에게만 빌려주는 곳도 있어요.</li>
+          <li><b>가격은 바뀔 수&nbsp;있어요.</b> AI가 답한 때의 가격이니 사기&nbsp;전에 확인하세요.</li>
+          <li><b>제품 순서는 품질 순위가&nbsp;아니에요.</b> 최근 4주 동안 AI 답에 자주 나온 것부터 보여&nbsp;드려요. 쇼핑 링크로 돈을 받지&nbsp;않아요.</li>
+          <li><b>‘무료만’은 확실한 곳만 보여&nbsp;드려요.</b> 요금을 받는 물건이 섞였거나 요금을 알 수&nbsp;없는 곳은 빠져요.</li>
         </ul></section>
 
       <section><h2>더 자세히</h2>
@@ -67,12 +73,12 @@ export async function Guide() {
             <ul className="lines">{list.map((s) => <li key={s.id}><a href={sourceUrl(s.id)} target="_blank" rel="noreferrer">{s.name.replaceAll('_', ' ')}</a> <span className="muted">{s.mod} 수정, {s.lic}</span></li>)}</ul></details>
           <details><summary><b>AI 답에서 정보를 찾는 방법</b></summary>
             <p>‘대여’, ‘렌탈’, ‘빌리다’가 들어간 문장을 찾아요. “빌리브나인”처럼 이름에 들어간 글자는 빼요. 이번에는 답 {w.answers}개 중 {w.mentions}개가 빌리는 방법을 말했어요.</p>
-            <p>가격은 “119,000원”처럼 정확히 적힌 것을 쓰고, 5개가 안 되면 “4만 원대”처럼 적힌 것도 더해요. 그래도 모자라면 보여 드리지 않아요.</p>
-            <p>제품은 이번 주 답에 나온 것만 보여 드려요. 추천 이유와 가격은 그 제품을 설명한 문장에서 가져오고, 없으면 비워 둬요.</p></details>
+            <p>가격은 “119,000원”처럼 정확히 적힌 것을 쓰고, 5개가 안 되면 “4만 원대”처럼 적힌 것도 더해요. 그래도 모자라면 보여&nbsp;드리지&nbsp;않아요.</p>
+            <p>제품은 이번 주 답에 나온 것만 보여&nbsp;드려요. 추천 이유와 가격은 그 제품을 설명한 문장에서 가져오고, 없으면 비워&nbsp;둬요.</p></details>
           <details><summary><b>지도 이름표의 위치</b></summary>
             <p>이름표는 지역 가운데에 놓은 것이라 빌리는 곳의 정확한 위치가 아니에요. 가는 길은 ‘길 찾기’로 네이버 지도에서 확인하세요.</p></details>
           <details><summary><b>AI 로고</b></summary>
-            <p>로고는 각 회사의 상표예요. 어느 AI의 답인지 알려 드리려고만 쓰고, 이 회사들과 제휴하거나 보증받지 않았어요.</p></details>
+            <p>로고는 각 회사의 상표예요. 어느 AI의 답인지 알려&nbsp;드리려고만 쓰고, 이 회사들과 제휴하거나 보증받지&nbsp;않았어요.</p></details>
         </div></section>
     </div>
   );
