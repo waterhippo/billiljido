@@ -31,8 +31,8 @@ function fromPath(base: Sel): Sel {
   return { item, region: region?.key ?? null, sido: region?.sido ?? null, free: new URLSearchParams(location.search).has('free') };
 }
 
-export function Explorer({ ai, week, stale, answers, mentions, item: item0, region: region0 }: { ai: Record<string, AiItem>; week: string; stale: boolean; answers: number; mentions: number; item?: string; region?: string }) {
-  const [sel, setSel] = useState<Sel>({ item: item0 ?? 'drill', region: region0 ?? null, sido: region0 ? findRegion(region0)!.sido : item0 ? null : HOME, free: false });
+export function Explorer({ ai, week, stale, answers, mentions, item: item0, region: region0 }: { ai: Record<string, AiItem>; week: string; stale: boolean; answers: number; mentions: number; item: string; region?: string }) {
+  const [sel, setSel] = useState<Sel>({ item: item0, region: region0 ?? null, sido: region0 ? findRegion(region0)!.sido : null, free: false });
   const [tab, setTab] = useState(BEST);
   // 물방울이 왼쪽으로 가는지. 먼저 움직일 끝을 정한다
   const [back, setBack] = useState(false);

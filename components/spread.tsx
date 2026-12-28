@@ -1,12 +1,11 @@
 'use client';
-import { useEffect, useMemo, useRef, useState, type RefObject } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { SECONDS, SIZE, paint, ready, record, type Story } from '@/lib/story';
 
 type Kind = keyof typeof SIZE;
-export type Sharer = RefObject<(() => void) | null>;
 
-/** 기록을 퍼뜨릴 모양으로: 릴스 영상이나 게시물 그림으로 저장하고 공유한다. 아래 막대의 공유 단추도 여기의 공유를 부른다 */
-export function Spread({ story: fresh, date, sharer }: { story: Story; date: string; sharer: Sharer }) {
+/** 기록을 퍼뜨릴 모양으로: 릴스 영상이나 게시물 그림으로 저장하고 공유한다. */
+export function Spread({ story: fresh, date }: { story: Story; date: string }) {
   // 내용이 같으면 같은 이야기로 본다. 그래야 미리 보기가 처음부터 다시 돌지 않는다
   const text = JSON.stringify(fresh), story = useMemo(() => JSON.parse(text) as Story, [text]);
   const [kind, setKind] = useState<Kind>('reel'), [note, setNote] = useState(''), [busy, setBusy] = useState(false);
@@ -44,7 +43,6 @@ export function Spread({ story: fresh, date, sharer }: { story: Story; date: str
       setNote(share ? '이 브라우저는 바로 공유할 수 없어서 파일로 저장했어요.' : `저장했어요: ${f.name}`);
     } catch (e) { if ((e as Error).name !== 'AbortError') setNote('만들지 못했어요. 다시 눌러 주세요.'); else setNote(''); } finally { setBusy(false); }
   }
-  useEffect(() => { sharer.current = () => run(true); return () => { sharer.current = null; }; });
   async function copy() { try { await navigator.clipboard.writeText(caption); setNote('올릴 글을 복사했어요.'); } catch { setNote('복사하지 못했어요. 아래 글을 길게 눌러 복사해 주세요.'); } }
   return (
     <div className="spread">
@@ -60,7 +58,7 @@ export function Spread({ story: fresh, date, sharer }: { story: Story; date: str
       <p className="muted" role="status">{note}</p>
       <p className="caption">{caption}</p>
       <button type="button" className="Button_btn Button_md Button_outline more" onClick={copy}>올릴 글 복사</button>
-      <p className="muted">릴스 영상은 세로 9:16에 {SECONDS}초, 게시물 그림은 4:5예요. 이 기기에서 바로 만들고 어디에도 보내지&nbsp;않아요.</p>
+      <p className="muted">이 기기에서 바로 만들고 어디에도 보내지&nbsp;않아요.</p>
     </div>
   );
 }

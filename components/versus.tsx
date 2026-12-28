@@ -4,8 +4,8 @@ export function Versus({ buy, buyNote, rent, rentNote, bar }: { buy: string | nu
   const part = bar ? Math.min(100, Math.max(3, Math.round((bar.high / bar.buy) * 100))) : 0;
   return (
     <dl className="versus">
-      <div><dt>사면</dt><dd>{buy ?? '가격을 몰라요'}</dd>{bar && <i className="bar" aria-hidden><i style={{ width: '100%' }} /></i>}<small>{buyNote}</small></div>
-      <div className="on"><dt>빌리면</dt><dd>{rent ?? '전화로 확인'}</dd>{bar && <i className="bar" aria-hidden><i style={{ width: `${part}%` }} /></i>}<small>{rentNote}</small></div>
+      <div><dt>사면</dt><dd>{buy ?? '가격을 몰라요'}</dd>{bar && <i className="gauge" aria-hidden><i style={{ width: '100%' }} /></i>}<small>{buyNote}</small></div>
+      <div className="on"><dt>빌리면</dt><dd>{rent ?? '전화로 확인'}</dd>{bar && <i className="gauge" aria-hidden><i style={{ width: `${part}%` }} /></i>}<small>{rentNote}</small></div>
     </dl>
   );
 }

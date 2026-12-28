@@ -1,7 +1,8 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { findItem, fullName, type Region } from '@/lib/data';
 import { GROUPS } from '@/lib/items.mjs';
+import { FilterButton, useSheet } from './sheet';
 
 type Cell = { key: string; name: string; sub: string };
 export const BEST = '추천';
@@ -17,16 +18,7 @@ export function FilterBar({ toast, onToastEnd, open, onOpen, buying, rent, price
 }) {
   const [kind, setKind] = useState<'item' | 'region'>('item');
   const [tab, setTab] = useState(BEST);
-  const round = useRef<HTMLButtonElement>(null), list = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (!open) return;
-    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') { onOpen(false); round.current?.focus(); } };
-    // 열려 있는 동안 뒤 화면은 움직이지도 눌리지도 않는다. 넓은 화면으로 바뀌면 닫는다
-    const wide = matchMedia('(min-width:900px)'), shut = () => onOpen(false), top = document.querySelector<HTMLElement>('.top');
-    document.addEventListener('keydown', esc); wide.addEventListener('change', shut);
-    if (top) top.inert = true;
-    return () => { document.removeEventListener('keydown', esc); wide.removeEventListener('change', shut); if (top) top.inert = false; };
-  });
+  const list = useRef<HTMLDivElement>(null), round = useSheet(open, () => onOpen(false), true);
   const pickKind = (k: 'item' | 'region') => { setKind(k); setTab(BEST); list.current?.scrollTo(0, 0); };
   const where = region ? fullName(region) : sido ?? '전국';
   const tabs = [BEST, ...(kind === 'item' ? GROUPS.map((g) => g.name) : sidos)];
@@ -68,9 +60,7 @@ export function FilterBar({ toast, onToastEnd, open, onOpen, buying, rent, price
             <button type="button" className={rent.length > 8 ? 'long' : undefined} aria-pressed={!buying} onClick={() => { onOpen(false); onShow(false); }}><small className="ds-segment-name">빌리면</small><b>{rent}</b></button>
             <button type="button" aria-pressed={buying} onClick={() => { onOpen(false); onShow(true); }}><small className="ds-segment-name">사면</small><b>{price}</b></button>
           </div>
-          <button type="button" className="round ds-key" ref={round} aria-label={open ? '필터 닫기' : `필터, 지금은 ${where} ${findItem(item)!.name}`} aria-expanded={open} aria-controls="dock-sheet" onClick={() => onOpen(!open)}>
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>{open ? <path d="M6 6l12 12M18 6 6 18" /> : <><path d="M4 8h8M18 8h2M4 16h2M12 16h8" /><circle cx="15" cy="8" r="2.500" /><circle cx="9" cy="16" r="2.500" /></>}</svg>
-          </button>
+          <FilterButton ref={round} open={open} now={`${where} ${findItem(item)!.name}`} onClick={() => onOpen(!open)} />
         </div>
       </div>
     </>

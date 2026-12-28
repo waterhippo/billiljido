@@ -1,17 +1,20 @@
 'use client';
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { Lead } from '@/lib/genrank';
 import { questionUrl } from '@/lib/links';
 import { GenRankMark } from './chat-room';
+import { holdBars } from './scroll-bars';
+import { FilterButton, useSheet } from './sheet';
 import { Speech } from './speech';
 
 export type Post = {
   id: string; href: string; cats: string[]; title: string; lead: Lead; weekText: string;
-  versus: { buy: string | null; buyNote: string; rent: string | null; rentNote: string; bar: { buy: number; low: number; high: number } | null };
+  versus: { buy: string | null; rent: string | null; bar: { buy: number; low: number; high: number } | null };
 };
 type Sort = 'best' | 'save' | 'cheap' | 'new';
-const SORTS: [Sort, string][] = [['best', '많이 말한 순'], ['save', '많이 아끼는 순'], ['cheap', '빌리는 값 싼 순'], ['new', '최근 측정순']];
+const ALL = 'all';
+const SORTS: [Sort, string, string][] = [['best', '많이 말한 순', 'AI 답이 모인 순서'], ['save', '많이 아끼는 순', '사는 값과 차이가 큰 순서'], ['cheap', '빌리는 값 싼 순', '무료인 곳부터'], ['new', '최근 측정순', '새로 물은 답부터']];
 const strength = (p: Post) => p.lead.said / p.lead.answers;
 const ORDER: Record<Sort, (a: Post, b: Post) => number> = {
   best: (a, b) => strength(b) - strength(a) || b.lead.answers - a.lead.answers,
@@ -48,29 +51,51 @@ function Card({ post: { href, title, lead, weekText, versus }, cat }: { post: Po
 
 /**
  * 뉴스 피드. 가져온 질문을 모두 보여 준다.
- * 처음에는 상황별로 묶어 근거가 센 상황부터 보여 주고, 상황을 고르거나 순서를 바꿔 볼 수 있다.
+ * 처음에는 상황별로 묶어 근거가 센 상황부터 보여 준다. 오른쪽 아래 필터로 상황과 순서를 바꾸고, 지금 조건은 위 막대 아래에 적는다.
+ * 읽어 내려가면 위 막대와 필터가 물러나고, 올리면 다시 나온다(ScrollBars).
  */
 export function Feed({ posts, cats }: { posts: Post[]; cats: { key: string; name: string }[] }) {
-  const [cat, setCat] = useState('all'), [sort, setSort] = useState<Sort>('best');
+  const [cat, setCat] = useState(ALL), [sort, setSort] = useState<Sort>('best');
+  const [open, setOpen] = useState(false), [kind, setKind] = useState<'cat' | 'sort'>('cat');
+  const changed = useRef(false), button = useSheet(open, () => toggle(false));
   // 상세에 다녀와도 보던 조건이 남게 이 탭에만 적어 둔다
-  useEffect(() => { try { const v = JSON.parse(sessionStorage.getItem('feed') ?? 'null'); if (v && (v.cat === 'all' || cats.some((c) => c.key === v.cat)) && v.sort in ORDER) { setCat(v.cat); setSort(v.sort); } } catch { /* 저장이 막힌 브라우저 */ } }, [cats]);
-  function pick(c: string, s: Sort) { setCat(c); setSort(s); try { sessionStorage.setItem('feed', JSON.stringify({ cat: c, sort: s })); } catch { /* 위와 같다 */ } }
-  const name = (key: string) => cats.find((c) => c.key === key)!.name;
-  const shown = posts.filter((p) => cat === 'all' || p.cats.includes(cat)).sort(ORDER[sort]);
-  const grouped = cat === 'all' && sort === 'best';
+  useEffect(() => { try { const v = JSON.parse(sessionStorage.getItem('feed') ?? 'null'); if (v && (v.cat === ALL || cats.some((c) => c.key === v.cat)) && v.sort in ORDER) { setCat(v.cat); setSort(v.sort); } } catch { /* 저장이 막힌 브라우저 */ } }, [cats]);
+  function pick(c: string, s: Sort) { changed.current = true; setCat(c); setSort(s); try { sessionStorage.setItem('feed', JSON.stringify({ cat: c, sort: s })); } catch { /* 위와 같다 */ } }
+  /** 조건을 바꾸고 닫으면 첫 글부터 보여 준다 */
+  function toggle(next: boolean) {
+    setOpen(next); holdBars();
+    if (!next && changed.current) requestAnimationFrame(() => { const lead = document.querySelector<HTMLElement>('.feed-lead')!; scrollTo({ top: Math.min(scrollY, lead.offsetTop + lead.offsetHeight - 40) }); });
+    changed.current = false;
+  }
+  const count = (key: string) => posts.filter((p) => key === ALL || p.cats.includes(key)).length;
+  const name = (key: string) => cats.find((c) => c.key === key)?.name ?? '전체';
+  const shown = posts.filter((p) => cat === ALL || p.cats.includes(cat)).sort(ORDER[sort]), order = SORTS.find(([k]) => k === sort)![1];
+  const cells = kind === 'cat'
+    ? [ALL, ...cats.map((c) => c.key)].map((k) => ({ key: k, name: name(k), sub: `질문 ${count(k)}개`, on: k === cat, pick: () => pick(k, sort) }))
+    : SORTS.map(([k, n, sub]) => ({ key: k, name: n, sub, on: k === sort, pick: () => pick(cat, k) }));
   return (
     <>
-      <div className="feed-tools">
-        <div className="cats" role="group" aria-label="상황">
-          <button type="button" className="ds-key" aria-pressed={cat === 'all'} onClick={() => pick('all', sort)}>전체 {posts.length}</button>
-          {cats.map((c) => <button key={c.key} type="button" className="ds-key" aria-pressed={cat === c.key} onClick={() => pick(c.key, sort)}>{c.name} {posts.filter((p) => p.cats.includes(c.key)).length}</button>)}
-        </div>
-        <span className="Input_selectWrap"><select className="Input_select ds-key" aria-label="순서" value={sort} onChange={(e) => pick(cat, e.target.value as Sort)}>{SORTS.map(([k, n]) => <option key={k} value={k}>{n}</option>)}</select>
-          <svg className="Input_selectChevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="m6 9 6 6 6-6" /></svg></span>
+      <dl className="status">
+        <div><dt>상황</dt><dd key={cat}>{name(cat)} {shown.length}개</dd></div>
+        <div><dt>순서</dt><dd key={sort}>{order}</dd></div>
+      </dl>
+      {cat === ALL && sort === 'best'
+        ? cats.map((c) => { const list = shown.filter((p) => p.cats[0] === c.key); return list.length > 0 && <section key={c.key} className="feed-group" aria-labelledby={`cat-${c.key}`}><h2 id={`cat-${c.key}`}>{c.name}</h2>{list.map((p) => <Card key={p.id} post={p} cat={c.name} />)}</section>; })
+        : <section className="feed-group" aria-label={name(cat)}>{shown.map((p) => <Card key={p.id} post={p} cat={name(cat === ALL ? p.cats[0] : cat)} />)}</section>}
+      {open && <div className="scrim" onClick={() => toggle(false)} aria-hidden />}
+      <div className="dock feed-dock">
+        {open && (
+          <div className="sheet ds-glass" id="dock-sheet" role="group" aria-label="필터">
+            <div className="sheet-kind ds-segment" data-dir={kind === 'cat' ? 'back' : undefined}>
+              <button type="button" aria-pressed={kind === 'cat'} onClick={() => setKind('cat')}>상황</button>
+              <button type="button" aria-pressed={kind === 'sort'} onClick={() => setKind('sort')}>순서</button>
+            </div>
+            <div className="sheet-list"><div>{cells.map((c) => <button key={c.key} type="button" className="ds-key" aria-pressed={c.on} onClick={c.pick}><b>{c.name}</b><small>{c.sub}</small></button>)}</div></div>
+            <div className="sheet-foot"><button type="button" className="Button_btn Button_md Button_primary" onClick={() => toggle(false)}>{shown.length}개 보기</button></div>
+          </div>
+        )}
+        <div className="bar"><FilterButton ref={button} open={open} now={`${name(cat)}, ${order}`} onClick={() => toggle(!open)} /></div>
       </div>
-      {grouped ? cats.map((c) => { const list = shown.filter((p) => p.cats[0] === c.key); return list.length > 0 && (
-        <section key={c.key} className="feed-group" aria-labelledby={`cat-${c.key}`}><h2 id={`cat-${c.key}`}>{c.name}<small>질문 {list.length}개</small></h2>{list.map((p) => <Card key={p.id} post={p} cat={c.name} />)}</section>
-      ); }) : <section className="feed-group" aria-label={cat === 'all' ? '전체' : name(cat)}>{shown.map((p) => <Card key={p.id} post={p} cat={name(cat === 'all' ? p.cats[0] : cat)} />)}</section>}
     </>
   );
 }

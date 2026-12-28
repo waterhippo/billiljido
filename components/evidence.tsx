@@ -1,8 +1,7 @@
-import { findItem, findPlace, placeName } from '@/lib/data';
+import { findItem, findPlace, placeName, weekText } from '@/lib/data';
 import { entityUrl, questionUrl, shopUrl } from '@/lib/links';
 import { LEVEL_TEXT } from '@/lib/match.mjs';
 import type { PlanItem, Product } from '@/lib/plan';
-import { ChatRoom } from './chat-room';
 import { PriceStrip } from './price-strip';
 import { Speech } from './speech';
 
@@ -16,17 +15,12 @@ function Found({ product, region }: { product: Product; region?: string }) {
   );
 }
 
-/** 한 물건의 근거: 실제 질문, 답에 나온 제품, 등록된 이름, 가격, 고르는 기준 */
+/** 한 물건의 근거: 답에 나온 제품과 등록된 이름, 가격, 고르는 기준, 물어본 질문 */
 export function Evidence({ data, week, region, favor, onFavor }: { data: PlanItem; week: string; region?: string; favor?: string; onFavor?: (name: string) => void }) {
   const item = findItem(data.key)!, named = data.products.filter((p) => p.level !== 'tip'), tips = data.products.filter((p) => p.level === 'tip');
   return (
     <div className="evidence">
-      <ChatRoom week={week} href={questionUrl(data.questions[0].slug)}>
-        {data.questions.map((q) => <p className="ask" key={q.slug}><a href={questionUrl(q.slug)} target="_blank" rel="noreferrer">{q.text}</a></p>)}
-        {named[0]?.why && <Speech model={named[0].why.model}><strong>{named[0].name}</strong>{named[0].why.text}</Speech>}
-        <p className="room-count">AI 답 {data.answers}개를 모았어요. 질문을 누르면 전체 답을 볼 수&nbsp;있어요.</p>
-      </ChatRoom>
-      {named.length > 0 ? <><h4>답에 나온 이름을 대여 목록에서 찾았어요</h4>
+      {named.length > 0 ? <><h4>AI가 말한 이름, 대여 목록에도 있어요</h4>
         <div className="folds">{named.slice(0, 6).map((p, i) => (
           <details key={p.name} open={i === 0}>
             <summary><b>{p.name} <small>답 {p.answers}개</small></b><span>{LEVEL_TEXT[p.level]}</span></summary>
@@ -43,10 +37,12 @@ export function Evidence({ data, week, region, favor, onFavor }: { data: PlanIte
       {tips.map((t) => <div key={t.name}><h4>AI가 말한 기준에 맞는 물건도 있어요</h4>
         <Speech model={t.why!.model}><strong>{t.name}</strong>{t.why!.text}</Speech><Found product={t} region={region} /></div>)}
       {data.price && <><h4>사면 얼마쯤 할까요?</h4><PriceStrip price={data.price} /></>}
-      {!data.price && <p className="muted">이번 주 답에는 믿고 셈할 만큼 가격이 적혀 있지&nbsp;않아서, 사는 가격은 비워&nbsp;뒀어요.</p>}
       {data.absent.length > 0 && <details className="folds plain"><summary><b>대여 목록에 없는 추천 제품</b></summary>
         {data.absent.map((a) => <div key={a.slug}><h4>{a.name}</h4><Speech model={a.why!.model}>{a.why!.text} <a href={shopUrl(a.name)} target="_blank" rel="noreferrer">지금 가격 보기</a></Speech></div>)}</details>}
       {data.mentions.map((m) => <div key={m.model}><h4>빌리는 방법을 말한 답도 있어요</h4><Speech model={m.model}>{m.quote} <a href={questionUrl(m.slug)} target="_blank" rel="noreferrer">전체 답 보기</a></Speech></div>)}
+      <h4>AI에게 이렇게 물었어요</h4>
+      <ul className="asked">{data.questions.map((q) => <li key={q.slug}><a href={questionUrl(q.slug)} target="_blank" rel="noreferrer">{q.text}</a></li>)}</ul>
+      <p className="source">출처: GenRank.com {weekText(week)}, 답 {data.answers}개</p>
     </div>
   );
 }

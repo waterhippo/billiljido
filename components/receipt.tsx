@@ -6,16 +6,16 @@ import { drawReceipt, type Paper } from '@/lib/receipt-image';
 import { feesText, rangeText, receiptOf } from '@/lib/receipt.mjs';
 import { feeText, won } from '@/lib/verdict.mjs';
 
-export type Line = { key: string; name: string; want: string; choice: string; place: Place | null; price: number | null };
+export type Line = { key: string; name: string; choice: string; place: Place | null; price: number | null };
 const plain = (s: string) => s.replaceAll('\u00a0', ' ');
 
 /** 화면의 영수증과 저장하는 그림이 같은 내용을 쓴다 */
 export function paperOf(items: Line[], situation: string, date: string, week: string, lead: Lead): Paper {
-  const r = receiptOf({ items }), names = (l: Line[]) => l.map((i): [string, string] => [i.name, '']);
+  const r = receiptOf({ items });
   const price = (i: Line): [string, string] => [i.name, i.price ? `AI가 말한 가격 ${won(i.price)}쯤` : '사는 가격은 아직 몰라요'];
   const groups: Paper['groups'] = [
     ...r.places.map((p: Place) => ({ name: `빌릴래요, ${placeName(p)}`, rows: r.borrow.filter((i: Line) => i.place!.id === p.id).map((i: Line): [string, string] => [i.name, feeText(p.items[i.key].fee)]) })),
-    { name: '살래요', rows: r.buy.map(price) }, { name: '아직 고민 중', rows: names(r.think) }, { name: '이미 있어요', rows: names(r.have) }, { name: '이번엔 필요 없어요', rows: names(r.skip) },
+    { name: '살래요', rows: r.buy.map(price) }, { name: '필요 없어요', rows: r.skip.map((i: Line): [string, string] => [i.name, '']) },
   ].filter((g) => g.rows.length);
   const sums: Paper['sums'] = [], fees = feesText(r.fees);
   if (fees) sums.push([r.fees.known.length < r.borrow.length ? '아는 요금만 더하면' : '한 번씩 빌리면', fees]);

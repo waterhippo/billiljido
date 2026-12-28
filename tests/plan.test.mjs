@@ -80,11 +80,11 @@ test('두 곳은 더 많이 해결할 때만, 물건 하나는 한 곳에만', (
   assert.deepEqual(combosFor([], ['x']), { singles: [], pairs: [] });
   assert.equal(combosFor([a, c], ['x'], (p) => (p.id === 'c' ? 4 : 0)).singles[0].id, 'c', '먼저 찾기로 한 제품이 있는 곳');
 });
-test('영수증은 정한 것만 세고, 산다고 짐작하지 않는다', () => {
-  const p = at('광산공유센터'), it = (key, want, choice, place = p) => ({ key, name: key, want, choice, place, price: week.items[key].price?.median ?? null });
-  const r = receiptOf({ items: [it('camping-chair', 'have', 'borrow'), it('fire-pit', 'need', 'borrow'), it('tent', 'need', 'think'), it('camping-heater', 'need', 'borrow', null)] });
-  assert.deepEqual([r.borrow.length, r.buy.length, r.think.length, r.have.length], [1, 0, 2, 1]);
+test('영수증은 고른 대로 세고, 빌릴 곳이 없으면 사는 것으로 적는다', () => {
+  const p = at('광산공유센터'), it = (key, choice, place = p) => ({ key, name: key, choice, place, price: week.items[key].price?.median ?? null });
+  const r = receiptOf({ items: [it('camping-chair', 'skip'), it('fire-pit', 'borrow'), it('tent', 'buy'), it('camping-heater', 'borrow', null)] });
+  assert.deepEqual([r.borrow.length, r.buy.length, r.skip.length], [1, 2, 1]);
   assert.equal(r.headline, '준비물 3개 중 1개는 사지 않아요');
   assert.deepEqual(r.compared, ['fire-pit']);
-  assert.equal(receiptOf({ items: [it('tent', 'skip', 'think')] }).headline, '새로 살 물건이 없어요');
+  assert.equal(receiptOf({ items: [it('tent', 'skip')] }).headline, '새로 살 물건이 없어요');
 });
