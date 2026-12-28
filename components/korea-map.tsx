@@ -21,9 +21,9 @@ function zoom(list: Region[]) {
   return { z, tx: BOX.x + BOX.w / 2 - ((x0 + x1) / 2) * z, ty: BOX.y + BOX.h / 2 - ((y0 + y1) / 2) * z };
 }
 
-export function KoreaMap({ regions, count, sum, sido, region, onSido, onRegion, onReset }: {
+export function KoreaMap({ regions, count, sum, sido, region, onSido, onRegion, onReset, unit = '곳' }: {
   regions: Region[]; count: (r: Region) => number; sum: (sido: string) => number; sido: string | null; region: string | null;
-  onSido: (s: string) => void; onRegion: (key: string) => void; onReset: () => void;
+  onSido: (s: string) => void; onRegion: (key: string) => void; onReset: () => void; unit?: string;
 }) {
   const inside = sido ? regions.filter((r) => r.sido === sido) : [];
   const { z, tx, ty } = zoom(inside);
@@ -44,11 +44,11 @@ export function KoreaMap({ regions, count, sum, sido, region, onSido, onRegion, 
           </g>
         </svg>
         {!sido && active.map((s) => (
-          <button key={s} type="button" className="pin ds-key" style={place(LABEL[s])} onClick={() => onSido(s)} aria-label={`${s} ${sum(s)}곳`}><b>{s}</b> {sum(s)}</button>
+          <button key={s} type="button" className="pin ds-key" style={place(LABEL[s])} onClick={() => onSido(s)} aria-label={`${s} ${sum(s)}${unit}`}><b>{s}</b> {sum(s)}</button>
         ))}
         {/* 지역이 많으면 서로 가리지 않게 이름만 적는다 */}
         {inside.map((r) => (
-          <button key={r.key} type="button" className={`pin ds-key${inside.length > 9 ? ' tight' : ''}`} style={place(at(r.key))} aria-pressed={r.key === region} onClick={() => onRegion(r.key)} aria-label={`${r.sido} ${r.name} ${count(r)}곳`}><b>{short(r.name)}</b>{inside.length <= 9 && ` ${count(r)}`}</button>
+          <button key={r.key} type="button" className={`pin ds-key${inside.length > 9 ? ' tight' : ''}`} style={place(at(r.key))} aria-pressed={r.key === region} onClick={() => onRegion(r.key)} aria-label={`${r.sido} ${r.name} ${count(r)}${unit}`}><b>{short(r.name)}</b>{inside.length <= 9 && ` ${count(r)}`}</button>
         ))}
       </div>
       {sido && <button type="button" className="map-back ds-key" onClick={onReset}>전국 보기</button>}

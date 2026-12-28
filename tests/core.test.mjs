@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { itemOf, ITEMS } from '../lib/items.mjs';
 import { REGIONS } from '../lib/regions.mjs';
-import { borrowSentence, exactPrices, bandPrices, median, derive, latestWeek, sameNames, reasonFor, picksOf, tipsOf } from '../lib/genrank-core.mjs';
+import { borrowSentence, exactPrices, bandPrices, median, derive, latestWeek, reasonFor, picksOf, tipsOf } from '../lib/genrank-core.mjs';
 import { feeText, isFree, lowestFee } from '../lib/verdict.mjs';
 
 test('이름이 비슷한 다른 물건을 섞지 않는다', () => {
@@ -51,7 +51,7 @@ test('빈 답과 실패한 답은 세지 않고, 비어 있으면 멈춘다', ()
   const d = derive(bulk, '2026-12-27');
   assert.equal(d.answers, 1);
   assert.equal(d.mentions, 1);
-  assert.deepEqual(d.items.tent.named, [{ name: 'A', slug: 'a', answers: 1 }]);
+  assert.deepEqual(d.items.tent.named, [{ name: 'A', slug: 'a', answers: 1, why: null }]);
   assert.equal(d.items['camping-chair'].answers, 0, '지난 측정은 세지 않는다');
   assert.throws(() => derive({ results: [] }, 'w'));
 });
@@ -102,10 +102,6 @@ test('대여소 자료가 온전하다', () => {
   }
   for (const r of REGIONS) assert.ok(places.some((p) => p.regions.includes(r.key)), r.key);
   for (const i of ITEMS) assert.ok(places.some((p) => p.items[i.key]), i.key);
-});
-test('AI 답의 제품과 대여 목록의 같은 이름을 찾는다', () => {
-  const n = [{ name: '디월트 DCD7781P2', slug: 'x', answers: 3 }, { name: '보쉬 GO 3', slug: 'y', answers: 2 }];
-  assert.deepEqual(sameNames(n, ['핸드드릴(충전)(디월트 DCD7781P2)', '충전드릴 보쉬']).map((x) => x.slug), ['x']);
 });
 
 test('모든 지역에 지도 윤곽이 있다', async () => {

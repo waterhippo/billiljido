@@ -4,10 +4,10 @@ import { usePathname, useRouter } from 'next/navigation';
 import type { MouseEvent } from 'react';
 import { closeGuide } from './guide-sheet';
 
-/** 머리글의 안내 버튼. 누르면 안내가 펼쳐지고, 한 번 더 누르면 보던 화면으로 돌아간다. 이름은 가리키거나 초점이 갔을 때 보인다 */
+/** 머리글의 안내 버튼. 누르면 출처와 기준이 펼쳐지고, 한 번 더 누르면 보던 화면으로 돌아간다. 이름은 가리키거나 초점이 갔을 때 보인다 */
 export function GuideLink() {
   const here = usePathname() === '/about', router = useRouter();
-  const name = here ? '보던 화면으로 돌아가기' : '정보 출처와 기준';
+  const name = here ? '보던 화면으로 돌아가기' : '출처와 기준';
   function leave(e: MouseEvent) {
     if (!here || e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();

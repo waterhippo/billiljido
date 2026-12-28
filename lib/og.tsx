@@ -16,7 +16,7 @@ export async function og(title: string, line: string, on: string[] = REGIONS.map
       <div style={{ width: 720, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
         <img src={await svgUri('logo')} alt="" width={222} height={60} />
         <div style={{ display: 'flex', flexDirection: 'column', fontSize: 74, lineHeight: 1.25, letterSpacing: -2, wordBreak: 'keep-all' }}>{title.split('\n').map((t) => <div key={t}>{t}</div>)}</div>
-        <div style={{ display: 'flex', fontSize: 28, color: '#5b5b6b' }}>{line}</div>
+        <div style={{ display: 'flex', flexDirection: 'column', fontSize: 28, lineHeight: 1.4, color: '#5b5b6b' }}>{line.split('\n').map((t) => <div key={t}>{t}</div>)}</div>
       </div>
       <svg width="320" height="502" viewBox="105 -2 140 220">
         {Object.entries(REST).map(([s, d]) => <path key={s} d={d} fill={tint(s)} />)}

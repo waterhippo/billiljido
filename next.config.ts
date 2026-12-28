@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import type { NextConfig } from 'next';
 
 // 개발 서버만 eval을 쓴다. 인라인 스크립트는 Next.js와 밝기 설정(lib/theme.ts)이 쓴다
@@ -5,6 +6,8 @@ const script = `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === 'dev
 const config: NextConfig = {
   turbopack: { root: __dirname },
   poweredByHeader: false,
+  // GenRank.com 공식 로고 파일을 넣으면 대화방 프로필에 쓴다. 없으면 이름 첫 글자를 쓴다
+  env: { NEXT_PUBLIC_GENRANK_LOGO: existsSync('public/brand/genrank.svg') ? '/brand/genrank.svg' : '' },
   outputFileTracingIncludes: { '/**': ['./assets/*.otf', './public/brand/*.svg'] },
   headers: async () => [{
     source: '/(.*)',

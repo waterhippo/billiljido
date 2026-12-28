@@ -5,6 +5,7 @@ import { PLACES, REGIONS, dateText, findItem, placesFor, sourceUrl, weekText } f
 import { getWeek } from '@/lib/genrank';
 import { HOME_URL } from '@/lib/links';
 import { breakEven } from '@/lib/recommend.mjs';
+import { LEVEL_TEXT } from '@/lib/match.mjs';
 import { won } from '@/lib/verdict.mjs';
 
 const Lane = ({ href, name, children, to }: { href: string; name: string; children: ReactNode; to: ReactNode }) => (
@@ -53,7 +54,31 @@ export async function Guide() {
         </dl>
         <p className="muted">사는 가격은 AI가 말한 가격을 줄 세웠을 때 가운데 있는 가격이에요. 요금이 여러 가지면 가장 비싼 요금으로 계산하고, 교통비와 보증금은 넣지&nbsp;않아요.</p></section>}
 
-      <section><h2>추천은 어떤 순서인가요?</h2>
+      <section><h2>AI가 말한 제품을 어떻게 찾았나요?</h2>
+        <p>AI 답에 나온 이름과 대여 목록에 적힌 이름을 맞대어 봐요. 얼마나 가까운지는 이렇게 나눠서 적어&nbsp;둬요.</p>
+        <table className="levels"><thead><tr><th scope="col">화면에 적는 말</th><th scope="col">뜻</th><th scope="col">예</th></tr></thead><tbody>
+          <tr><th scope="row">{LEVEL_TEXT.name}</th><td>띄어쓰기와 종류 이름을 빼면 같아요</td><td>할리갈리, 보드게임(할리갈리)</td></tr>
+          <tr><th scope="row">{LEVEL_TEXT.version}</th><td>같은 제품의 다른 판이에요</td><td>할리갈리, 할리갈리[디럭스]</td></tr>
+          <tr><th scope="row">{LEVEL_TEXT.brand}</th><td>브랜드만 확인했어요</td><td>코베아, 텐트(코베아 아이거)</td></tr>
+          <tr><th scope="row">{LEVEL_TEXT.tip}</th><td>AI가 말한 고르는 기준을 이름에서 확인했어요</td><td>설치가 쉬운 것, 원터치 팝업</td></tr>
+        </tbody></table>
+        <p className="muted">넷 다 아니면 쓰임새가 같은 물건으로만 보여 드리고, 특징을 짐작해서 적지&nbsp;않아요.</p></section>
+
+      <section><h2>첫 질문과 순서는 어떻게 정했나요?</h2>
+        <ul className="facts">
+          <li><b>첫 문장 아래 질문은 GenRank.com에 실제로 있는 질문이에요.</b> 답 몇 개 중 몇 개가 그 말을 했는지 세어 적고, 질문마다 측정한 주를 따로 적어요. 대화방 위 GenRank.com을 누르면 원문으로 가요.</li>
+          <li><b>물건 글의 숫자는 가장 많이 나온 제품이에요.</b> 그 물건 질문의 답 가운데 그 제품을 말한 답의 수예요. ‘사면’은 AI 답에 적힌 가격의 가운데값이고, 빌릴 수 있는 물건끼리만 견줘요.</li>
+          <li><b>인증은 영수증, 릴스 영상, 게시물 그림 세 가지예요.</b> 모두 내 기기에서 만들어요. 릴스 영상과 게시물 그림은 서버로 보내지 않고, 위치나 이름은 들어가지&nbsp;않아요.</li>
+        </ul></section>
+      <section><h2>준비물은 어떻게 골랐나요?</h2>
+        <ul className="facts">
+          <li><b>묶음은 빌릴지도가 골랐어요.</b> AI에게는 물건마다 따로 물었어요. AI가 준비물 전체를 추천한 것은 아니에요.</li>
+          <li><b>한 곳에서 많이 빌릴 수 있는 순서예요.</b> 같으면 이름이 가까운 곳, 요금을 아는 곳, 요금이 낮은 곳을 먼저 보여&nbsp;드려요. 두 곳은 더 많이 빌릴 수 있을 때만 권해요.</li>
+          <li><b>모르는 요금은 무료로 치지 않아요.</b> 예상 지출 차이는 빌리기로 정한 물건 중 사는 가격과 한 번 요금을 모두 아는 것만 견줘요.</li>
+          <li><b>정한 것은 이 브라우저에만 저장해요.</b> 위치는 ‘내 주변’을 누를 때만 쓰고 어디에도 보내지&nbsp;않아요.</li>
+        </ul></section>
+
+      <section><h2>지도의 추천은 어떤 순서인가요?</h2>
         <dl className="sum">
           <div><dt>아끼는 돈</dt><dd>사는 가격에서 가장 싼 요금을 뺀 금액</dd></div>
           <div><i aria-label="그리고">+</i><dt>빌릴 곳</dt><dd>고른 지역에서 빌려주는 곳의 수</dd></div>

@@ -21,6 +21,9 @@ export function placesFor(item: string, region?: string) {
   const score = (p: Place) => (p.items[item].fee ? 4 : 0) + (p.phone ? 2 : 0) + Math.min(p.items[item].qty ?? 1, 50) / 50 - (p.note ? 3 : 0);
   return PLACES.filter((p) => p.items[item] && (!region || p.regions.includes(region))).sort((a, b) => score(b) - score(a));
 }
+export const findPlace = (id: string) => PLACES.find((p) => p.id === id);
+/** 지역까지 붙인 이름 */
+export const placeName = (p: Place) => `${fullName(findRegion(p.regions[0])!)} ${p.name}`;
 export const regionsFor = (item: string) => REGIONS.filter((r) => PLACES.some((p) => p.items[item] && p.regions.includes(r.key)));
 export const itemsIn = (region: string) => ITEMS.filter((i) => PLACES.some((p) => p.items[i.key] && p.regions.includes(region)));
 export const mapUrl = (p: Place) => (p.q === null ? null : `https://map.naver.com/p/search/${encodeURIComponent(p.q ?? p.addr ?? p.name)}`);

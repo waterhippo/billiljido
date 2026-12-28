@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import type { AiItem } from '@/lib/ai';
 import { ITEMS, PLACES, REGIONS, findItem, findRegion, fullName, itemsIn, km, placesFor, regionsFor, weekText, type Place, type Region } from '@/lib/data';
 import { GROUPS } from '@/lib/items.mjs';
+import { josa } from '@/lib/ko.mjs';
 import { HOME_URL, questionUrl } from '@/lib/links';
 import { breakEven, recommend } from '@/lib/recommend.mjs';
 import { isFree, lowestFee, won } from '@/lib/verdict.mjs';
@@ -99,7 +100,7 @@ export function Explorer({ ai, week, stale, answers, mentions, item: item0, regi
     if (list(k, region.key, free).length) return move(base);
     const near = nearest(k, region, free);
     if (!near) return move({ ...base, sido: null, region: null });
-    move({ ...base, sido: near.sido, region: near.key }, `${region.name}에는 ${noun(k)} 없어요`, `가장 가까운 ${fullName(near)}${ends(near.name) ? '을' : '를'} 보여 드려요`);
+    move({ ...base, sido: near.sido, region: near.key }, `${region.name}에는 ${noun(k)} 없어요`, `가장 가까운 ${josa(fullName(near), '을', '를')} 보여 드려요`);
   }
   /** 무료인 곳이 없으면 켜지 않고, 없다는 것과 대신 볼 곳을 알린다 */
   function pickFree() {
@@ -140,10 +141,10 @@ export function Explorer({ ai, week, stale, answers, mentions, item: item0, regi
     <div className="ex">
       <div className="find" inert={open}>
         <div className="ex-title">
-          <h1>살래 말래? 동네에서 빌릴지도</h1>
-          <p>가끔 쓰는 물건, 사기 전에 빌릴 수 있는지 찾아보세요.</p>
-          {/* 추천 답과 공공 대여 목록을 맞대어야 보이는 사실. 두 수 모두 자료에서 센다 */}
-          <p className="fact">AI에게 살 물건을 물었더니, 답 {answers}개 중 <b>{mentions ? `${mentions}개${mentions < answers / 10 ? '만' : '가'} 빌려\u00a0보라고` : '빌려\u00a0보라는 답은 없었어요'}</b>{mentions > 0 && ' 했어요'}. 빌릴 곳은 {PLACES.length}곳이나 있는데요.
+          <h1>빌릴 물건을 이미 정했나요?</h1>
+          <p>물건과 지역을 고르면 빌려주는 공공기관을 지도에서 바로 보여&nbsp;드려요.</p>
+          {/* 빌리는 방법을 말한 답을 센 것. 권했다는 뜻은 아니라서 "말했다"고만 적는다 */}
+          <p className="fact">물건 {ITEMS.length}가지를 추천해 달라고 물은 답 {answers}개 중 <b>빌리는 방법을 말한 답은 {mentions}개</b>였어요. 빌릴 곳은 {PLACES.length}곳 있어요.
             <small>출처: <a href={HOME_URL} target="_blank" rel="noreferrer">GenRank.com</a> {weekText(week)}, 공공데이터포털</small></p>
         </div>
         {/* 휴대폰: 지금 고른 조건. 바꾸는 일은 아래 필터에서만 한다. 스크롤해도 위에 남는다 */}
@@ -208,7 +209,7 @@ export function Explorer({ ai, week, stale, answers, mentions, item: item0, regi
               ))}</ul>
             )}
             {!all && total > FIRST && <button type="button" className="Button_btn Button_md Button_outline more" onClick={() => setAll(true)}>{total - FIRST}곳 더 보기</button>}
-            {info.mentions.length > 0 && <section><h3>AI도 빌려 보라고 했어요</h3>
+            {info.mentions.length > 0 && <section><h3>빌리는 방법을 말한 AI 답</h3>
               {info.mentions.map((m) => <Speech key={m.model} model={m.model}>{m.quote} <a href={questionUrl(m.slug)} target="_blank" rel="noreferrer">전체 답 보기</a></Speech>)}</section>}
             {region && itemsIn(region.key).length > 1 && <section className="others"><h3>{region.name}에서 빌릴 수 있는 다른 물건</h3>
               <div>{itemsIn(region.key).filter((i) => i.key !== item.key).map((i) => <a key={i.key} className="ds-key" href={`/${i.key}/${region.key}`} onClick={soft(() => go({ ...sel, item: i.key, free: false }))}>{i.name}</a>)}</div></section>}
@@ -219,7 +220,5 @@ export function Explorer({ ai, week, stale, answers, mentions, item: item0, regi
     </div>
   );
 }
-/** 받침이 있는지 */
-const ends = (s: string) => (s.charCodeAt(s.length - 1) - 0xac00) % 28 > 0;
 const noun = (k: string) => `${findItem(k)!.name}${findItem(k)!.josa === '을' ? '이' : '가'}`;
 const Chevron = () => <svg className="Input_selectChevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="m6 9 6 6 6-6" /></svg>;
