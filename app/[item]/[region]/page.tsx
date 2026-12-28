@@ -25,5 +25,5 @@ export default async function RegionPage({ params }: P) {
   const p = await params, item = findItem(p.item), region = findRegion(p.region);
   if (!item || !region) notFound();
   const w = await getWeek();
-  return <Explorer key={`${item.key}-${region.key}`} ai={aiItems(w)} week={w.week} stale={w.stale} item={item.key} region={region.key} />;
+  return <Explorer key={`${item.key}-${region.key}`} ai={aiItems(w)} week={w.week} stale={w.stale} answers={w.answers} mentions={w.mentions} item={item.key} region={region.key} />;
 }

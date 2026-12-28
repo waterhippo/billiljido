@@ -6,5 +6,5 @@ export const revalidate = 21600;
 export const metadata: Metadata = { alternates: { canonical: '/' } };
 export default async function Home() {
   const w = await getWeek();
-  return <Explorer ai={aiItems(w)} week={w.week} stale={w.stale} />;
+  return <Explorer ai={aiItems(w)} week={w.week} stale={w.stale} answers={w.answers} mentions={w.mentions} />;
 }

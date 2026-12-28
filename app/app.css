@@ -35,6 +35,7 @@ ul{list-style:none;margin:0;padding:0}
 .ex-title h1{font-size:var(--ds-font-size-2xl);line-height:var(--ds-font-line-height-tight);letter-spacing:var(--ds-font-letter-spacing-tight)}
 .find{display:grid;gap:var(--ds-space-4);grid-template-columns:minmax(0,1fr);min-width:0}
 .ex-title p{font-size:var(--ds-font-size-sm);color:var(--ds-fg-muted);margin-top:var(--ds-space-1)}
+.ex-title .fact{margin-top:var(--ds-space-3);color:var(--ds-fg-default)}.fact b{font-weight:var(--ds-font-weight-semibold)}.fact small{display:block;font-size:var(--ds-font-size-xs);color:var(--ds-fg-muted)}
 .filters{display:grid;gap:var(--ds-space-2);min-width:0}
 .tabs button{height:38px;padding:0;font-size:15px;white-space:nowrap}
 
@@ -69,7 +70,7 @@ ul{list-style:none;margin:0;padding:0}
 .panel-body section+section,.folds+section,.index+section,.more+section{margin-top:var(--ds-space-8)}.panel-body h3{margin:0 0 var(--ds-space-2);font-size:var(--ds-font-size-lg)}
 .panel-body p{font-size:var(--ds-font-size-sm)}.panel-body p a,.source a,.more-link{color:var(--ds-fg-link);text-decoration:underline;text-underline-offset:3px}
 .advice{margin-bottom:var(--ds-space-3)}
-.source{font-size:var(--ds-font-size-xs);color:var(--ds-fg-muted);padding-top:var(--ds-space-3)}.source a{color:inherit}
+.source{font-size:var(--ds-font-size-xs);color:var(--ds-fg-muted);padding-top:var(--ds-space-3)}.source a{color:inherit}.source b{display:block;font-weight:var(--ds-font-weight-semibold);color:var(--ds-fg-default)}
 .index .row,.folds summary{margin-inline:-10px;padding-inline:10px;border-radius:var(--ds-radius-md);transition:background-color var(--ds-motion-duration-fast) var(--ds-motion-easing-standard),scale var(--ds-motion-duration-normal) var(--ds-motion-easing-spring);-webkit-tap-highlight-color:transparent}.index .row:active,.folds summary:active{scale:.985;background:var(--ds-state-hover)}
 @media (hover:hover){.index .row:hover,.folds summary:hover{background:var(--ds-state-hover)}.folds summary:hover b{color:var(--ds-fg-brand)}}
 .more{width:100%;margin-top:var(--ds-space-4)}
@@ -101,6 +102,10 @@ ul{list-style:none;margin:0;padding:0}
 .strip-axis{display:flex;justify-content:space-between;font-size:12px;color:var(--ds-fg-muted);margin-top:4px}
 .strip .muted{margin-top:var(--ds-space-2)}
 
+/* 떠 있는 막대와 물방울은 광택과 그라데이션 없이 한 가지 색으로. 물방울이 흘러가는 움직임은 디자인시스템 그대로다 */
+.ds-glass{background:color-mix(in srgb,light-dark(var(--ds-color-neutral-100),var(--ds-color-neutral-800)) 95%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 0 0 1px light-dark(var(--ds-color-neutral-300),var(--ds-color-neutral-700)),0 6px 16px -4px rgb(20 20 25/.16)}
+.ds-segment{box-shadow:none}.ds-segment::before{background:light-dark(var(--ds-color-neutral-0),var(--ds-color-neutral-700));box-shadow:0 1px 2px rgb(20 20 25/.1),0 3px 8px -2px rgb(20 20 25/.14)}
+
 /* 휴대폰 아래 막대: 빌리면/사면과 동그란 필터 단추. 필터를 누르면 위로 조건이 펼쳐진다 */
 .status{position:sticky;top:var(--top);z-index:13;display:flex;align-items:center;gap:var(--ds-space-5);height:var(--status);margin:0 calc(var(--ds-space-5)*-1);padding:0 var(--ds-space-5) 6px}
 .status div{min-width:0}.status div:last-child{margin-left:auto;text-align:right;flex:none}.status dt{font-size:12px;line-height:1.4;color:var(--ds-fg-muted);white-space:nowrap}
@@ -112,12 +117,12 @@ ul{list-style:none;margin:0;padding:0}
 .bar{position:relative;display:flex;gap:var(--ds-space-2)}
 /* 막대 뒤로 지나가는 글이 바닥에서 옅어진다 */
 .bar::before{content:"";position:absolute;z-index:-1;inset:-20px calc(var(--ds-space-4)*-1) calc(var(--dock)*-1);background:linear-gradient(to top,var(--ds-bg-canvas) 25%,transparent);pointer-events:none}.sheet+.bar::before{display:none}
-.duo{--_pad:5px;flex:1;min-width:0;border-radius:32px}.duo.ds-glass{background:color-mix(in srgb,var(--ds-segment-track) 62%,transparent)}.duo::before,.duo button{border-radius:26px}
+.duo{--_pad:5px;flex:1;min-width:0;border-radius:32px}.duo.ds-glass{background:color-mix(in srgb,var(--ds-segment-track) 95%,transparent);box-shadow:0 0 0 1px light-dark(var(--ds-color-neutral-300),var(--ds-color-neutral-700)),0 6px 16px -4px rgb(20 20 25/.16)}.duo::before,.duo button{border-radius:26px}
 .duo button{min-width:0;height:52px;display:grid;align-content:center;padding-inline:var(--ds-space-5);text-align:left;line-height:1.3}
 .duo small{font-size:12px}.duo b{font-size:16px;font-weight:var(--ds-font-weight-bold);letter-spacing:var(--ds-font-letter-spacing-tight);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .duo .long{padding-inline:14px}.duo .long b{font-size:14px;letter-spacing:-.03em}
 .round{flex:none;width:64px;height:64px;display:grid;place-items:center;padding:0;border-radius:50%}
-.sheet{touch-action:none;margin-bottom:var(--ds-space-2);border-radius:24px;overflow:hidden;background:color-mix(in srgb,var(--ds-bg-surface) 88%,transparent);animation:rise var(--ds-motion-duration-normal) var(--ds-motion-easing-entrance)}
+.sheet{touch-action:none;margin-bottom:var(--ds-space-2);border-radius:24px;overflow:hidden;background:var(--ds-bg-surface);animation:rise var(--ds-motion-duration-normal) var(--ds-motion-easing-entrance)}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}}
 .sheet-kind{margin:var(--ds-space-3) var(--ds-space-3) 0}.sheet-kind button{height:40px;font-size:15px}
 .sheet-sum{display:flex;align-items:baseline;margin:0;padding:var(--ds-space-3) var(--ds-space-4) 0;border-top:1px solid var(--ds-border-default);font-size:15px;white-space:nowrap}.sheet-sum small{flex:none;margin-right:var(--ds-space-3);font-size:13px;color:var(--ds-fg-muted)}

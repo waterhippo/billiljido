@@ -1,9 +1,9 @@
 'use client';
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import type { AiItem } from '@/lib/ai';
-import { ITEMS, REGIONS, findItem, findRegion, fullName, itemsIn, km, placesFor, regionsFor, type Place, type Region } from '@/lib/data';
+import { ITEMS, PLACES, REGIONS, findItem, findRegion, fullName, itemsIn, km, placesFor, regionsFor, weekText, type Place, type Region } from '@/lib/data';
 import { GROUPS } from '@/lib/items.mjs';
-import { questionUrl } from '@/lib/links';
+import { HOME_URL, questionUrl } from '@/lib/links';
 import { breakEven, recommend } from '@/lib/recommend.mjs';
 import { isFree, lowestFee, won } from '@/lib/verdict.mjs';
 import { BuyList } from './buy-list';
@@ -30,7 +30,7 @@ function fromPath(base: Sel): Sel {
   return { item, region: region?.key ?? null, sido: region?.sido ?? null, free: new URLSearchParams(location.search).has('free') };
 }
 
-export function Explorer({ ai, week, stale, item: item0, region: region0 }: { ai: Record<string, AiItem>; week: string; stale: boolean; item?: string; region?: string }) {
+export function Explorer({ ai, week, stale, answers, mentions, item: item0, region: region0 }: { ai: Record<string, AiItem>; week: string; stale: boolean; answers: number; mentions: number; item?: string; region?: string }) {
   const [sel, setSel] = useState<Sel>({ item: item0 ?? 'drill', region: region0 ?? null, sido: region0 ? findRegion(region0)!.sido : item0 ? null : HOME, free: false });
   const [tab, setTab] = useState(BEST);
   // 물방울이 왼쪽으로 가는지. 먼저 움직일 끝을 정한다
@@ -142,6 +142,9 @@ export function Explorer({ ai, week, stale, item: item0, region: region0 }: { ai
         <div className="ex-title">
           <h1>살래 말래? 동네에서 빌릴지도</h1>
           <p>가끔 쓰는 물건, 사기 전에 빌릴 수 있는지 찾아보세요.</p>
+          {/* 추천 답과 공공 대여 목록을 맞대어야 보이는 사실. 두 수 모두 자료에서 센다 */}
+          <p className="fact">AI에게 살 물건을 물었더니, 답 {answers}개 중 <b>{mentions ? `${mentions}개${mentions < answers / 10 ? '만' : '가'} 빌려\u00a0보라고` : '빌려\u00a0보라는 답은 없었어요'}</b>{mentions > 0 && ' 했어요'}. 빌릴 곳은 {PLACES.length}곳이나 있는데요.
+            <small>출처: <a href={HOME_URL} target="_blank" rel="noreferrer">GenRank.com</a> {weekText(week)}, 공공데이터포털</small></p>
         </div>
         {/* 휴대폰: 지금 고른 조건. 바꾸는 일은 아래 필터에서만 한다. 스크롤해도 위에 남는다 */}
         <dl className="status">

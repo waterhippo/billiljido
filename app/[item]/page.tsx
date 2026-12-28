@@ -25,5 +25,5 @@ export default async function ItemPage({ params }: P) {
   const item = findItem((await params).item);
   if (!item) notFound();
   const w = await getWeek();
-  return <Explorer key={item.key} ai={aiItems(w)} week={w.week} stale={w.stale} item={item.key} />;
+  return <Explorer key={item.key} ai={aiItems(w)} week={w.week} stale={w.stale} answers={w.answers} mentions={w.mentions} item={item.key} />;
 }

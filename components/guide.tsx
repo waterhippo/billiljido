@@ -3,6 +3,7 @@ import sources from '@/data/rental/sources.json';
 import { aiItems } from '@/lib/ai';
 import { PLACES, REGIONS, dateText, findItem, placesFor, sourceUrl, weekText } from '@/lib/data';
 import { getWeek } from '@/lib/genrank';
+import { HOME_URL } from '@/lib/links';
 import { breakEven } from '@/lib/recommend.mjs';
 import { won } from '@/lib/verdict.mjs';
 
@@ -34,7 +35,7 @@ export async function Guide() {
           <p>공공기관이 올린 파일 {list.length}개를 모았어요.</p>
           <p>물건, 요금, 전화번호를 지역별로 정리해요.</p>
           <p>{dateText('2026-12-26')}에 받은 자료예요.</p></Lane>
-        <Lane href="https://www.genrank.com/ko-kr" name="GenRank.com" to={<><span>사면</span><b>{price ? won(price) : '제품 보기'}</b></>}>
+        <Lane href={HOME_URL} name="GenRank.com" to={<><span>사면</span><b>{price ? won(price) : '제품 보기'}</b></>}>
           <p>AI 서비스 {w.panel}곳의 답 {w.answers}개를 살펴봐요.</p>
           <p>가격과 제품, 고르는 방법을 찾아요.</p>
           <p>{weekText(w.week)}이고, 매주 바뀌어요.</p></Lane>
