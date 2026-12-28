@@ -19,6 +19,7 @@ import { Source } from './source';
 import { Speech } from './speech';
 import { Spread } from './spread';
 import { Versus } from './versus';
+import { VisitDay } from './visit-day';
 
 const WANTS: [Want, string][] = [['need', '필요해요'], ['have', '있어요'], ['skip', '필요 없어요']];
 const CHOICES: [Choice, string][] = [['borrow', '빌릴래요'], ['buy', '살래요'], ['think', '고민 중']];
@@ -38,9 +39,9 @@ function Pick<T extends string>({ label, options, value, onPick }: { label: stri
  * 글 하나의 상세와 만들기. 둘은 같은 저장 내용을 본다.
  * 상세: AI 답 → 사면·빌리면 → 준비물 → 지도와 빌릴 곳 → 정하기 → 만들기로. 만들기: 영수증 → 릴스 영상·게시물 그림
  */
-export function Planner({ topic, items, start, week, stale, lead: main, leads = [], view = 'detail' }: { view?: 'detail' | 'make'; leads?: Lead[]; topic: Topic; items: PlanItem[]; start: string; week: string; stale: boolean; lead: Lead }) {
+export function Planner({ topic, items, start, week, stale, lead: main, leads = [], pick, view = 'detail' }: { view?: 'detail' | 'make'; leads?: Lead[]; pick?: string; topic: Topic; items: PlanItem[]; start: string; week: string; stale: boolean; lead: Lead }) {
   const first: Saved = { want: Object.fromEntries(items.map((i) => [i.key, topic.later.some((l) => l === i.key) ? 'skip' : 'need'])), choice: {}, favor: {}, region: start, combo: null, date: week };
-  const [plan, setPlan] = useState(first), [lead, setLead] = useState(main);
+  const [plan, setPlan] = useState(first), [lead, setLead] = useState(() => leads.find((l) => l.slug === pick) ?? main);
   const [touched, setTouched] = useState(false); // 지역을 직접 골랐는지
   const [wide, setWide] = useState(false); // 지도를 전국으로 넓혔는지
   const [note, setNote] = useState(''), [all, setAll] = useState(false), [toast, setToast] = useState<{ id: number; text: string } | null>(null);
@@ -105,6 +106,11 @@ export function Planner({ topic, items, start, week, stale, lead: main, leads = 
       <Link className="crumb" href={topic.path + tail}>{topic.hook}</Link>
       <div className="ex-title"><h1>사지 않은 영수증 만들기</h1><p>{story.headline}. 정한 내용 그대로 영수증, 릴스 영상, 게시물 그림이 만들어져요.{!decided && need.length > 0 && <> 아직 정하지 않았다면 <Link href={`${topic.path}#decide`}>빌릴지 살지 먼저 정해 보세요.</Link></>}</p></div>
       <Receipt paper={paper} date={plan.date} />
+      {combo && <section aria-labelledby="visit">
+        <h2 id="visit">빌리러 갈 날을 달력에 넣어요</h2>
+        <p className="muted">{combo.places.map((x) => x.name).join(', ')}의 주소와 전화번호, 빌릴 물건이 함께 들어가요.</p>
+        <VisitDay title={`${topic.name} 빌리러 가기`} url={story.url} visits={combo.places.map((x: Place) => ({ name: x.name, addr: x.addr, phone: x.phone, hours: x.hours, items: combo.solved.filter((k) => combo.assign[k] === x.id).map(name) }))} />
+      </section>}
       <section aria-labelledby="spread">
         <h2 id="spread">릴스와 게시물로 올려요</h2>
         <p className="muted">영수증과 같은 내용이에요. 올리면 친구도 사기 전에 한 번 찾아볼 거예요.</p>

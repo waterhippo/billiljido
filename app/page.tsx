@@ -29,15 +29,16 @@ export default async function Home() {
     ...ITEMS.flatMap((i) => {
       const t = itemTopic(i.key, w), cats = situations.filter((s) => s.items.some((k) => k === i.key)).map((s) => s.key);
       // 상황 글에 이미 쓴 질문은 두 번 싣지 않는다
-      return t && cats.length ? t.leads.filter((l) => !used.has(l.slug)).map((l) => postOf(t.topic, l, w, `/item/${i.key}${l === t.lead ? '' : `#${l.slug}`}`, cats)) : [];
+      return t && cats.length ? t.leads.filter((l) => !used.has(l.slug)).map((l) => postOf(t.topic, l, w, l === t.lead ? `/item/${i.key}` : `/q/${l.slug}`, cats)) : [];
     }),
   ].filter((p): p is Post => !!p);
   const where = found && fullName(findRegion(found.place.regions[0])!);
   return (
     <div className="feed">
       <div className="feed-lead">
-        <h1>AI가 추천한 물건, 꼭 사야&nbsp;할까요?</h1>
-        <p><a href="https://www.genrank.com" target="_blank" rel="noreferrer"><GenRankMark />GenRank.com</a>이 AI에게 물은 질문 {posts.length}개예요. 글을 누르면 살 때와 동네 공공기관에서 빌릴 때를 지도와 함께 견줘&nbsp;드려요.</p>
+        <h1>AI가 추천한 물건, 장바구니에 담기&nbsp;전에</h1>
+        <p><a href="https://www.genrank.com" target="_blank" rel="noreferrer"><GenRankMark />GenRank.com</a>이 AI에게 물은 질문 {posts.length}개예요. 캠핑, 집들이, 여행을 앞두고 살까 말까 할 때, 동네 공공기관에서 빌리면 얼마인지 지도와 함께 견줘&nbsp;드려요.</p>
+        <p className="fresh">{weekText(w.week)}. 새 주의 답이 나오면 글이 바뀌어요.</p>
         {w.stale && <p className="source"><b>새 자료를 받지 못해 지난번에 저장한 자료를 보여&nbsp;드려요.</b></p>}
       </div>
       <Feed posts={posts} cats={situations.map((s) => ({ key: s.key, name: s.name }))} />
