@@ -59,6 +59,13 @@ test('빈 답과 실패한 답은 세지 않고, 비어 있으면 멈춘다', ()
   assert.equal(d.items['camping-chair'].answers, 0, '지난 측정은 세지 않는다');
   assert.throws(() => derive({ results: [] }, 'w'));
 });
+test('사는 값은 두 답 이상에 적힌 가격만 쓴다', () => {
+  const a = (text) => ({ status: 'ok', week_start: 'w', response_text: text, model_id: 'm', entities: [] });
+  const table = '| A | 69,900원 |\n| B | 108,000원 |\n| C | 129,000원 |\n| D | 159,000원 |\n| E | 98,000원 |';
+  const of = (responses) => derive({ results: [{ week_start: 'w', question: { slug: 'home-tools-best-cordless-drill', text: 'q' }, models: [], responses }] }, 'w').items.drill.price;
+  assert.equal(of([a(table), a('가격 이야기가 없는 답입니다.')]), null, '답 하나의 표');
+  assert.deepEqual([of([a(table), a('F는 89,000원입니다.')]).from, of([a(table), a('F는 89,000원입니다.')]).count], [2, 6]);
+});
 test('추천 이유는 그 제품만 설명한 줄에서 뽑는다', () => {
   const t = '1. **A사 X1**: 가볍고 조용해서 처음 쓰는 사람에게 맞습니다. 가격은 49,000원입니다.\n- **B사 Y2**: A사 X1보다 힘이 세다는 평가가 많습니다.\n| C사 Z3 | 비쌈 |';
   assert.deepEqual(reasonFor(t, 'A사 X1', ['B사 Y2']), { text: '가볍고 조용해서 처음 쓰는 사람에게 맞습니다.', price: '49,000원' });
