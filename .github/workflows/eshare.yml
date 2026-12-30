@@ -1,0 +1,46 @@
+# 공유누리 물품 목록을 매일 받아 대여처 자료를 다시 만들고, 바뀌었으면 커밋한다.
+# 키는 저장소 Settings > Secrets and variables > Actions의 ESHARE_API_KEY에 둔다.
+name: 공유누리 자료 받기
+
+on:
+  schedule:
+    - cron: '0 23 * * *' # 매일 08:00 KST (23:00 UTC)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: eshare
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      # 목록 약 165번, 상세 약 200번을 부른다. 다 받지 못했거나 물건이 너무 적으면 스크립트가 멈춘다
+      - name: 공유누리에서 받기
+        run: npm run eshare
+        env:
+          ESHARE_API_KEY: ${{ secrets.ESHARE_API_KEY }}
+      - name: 대여처 자료 다시 만들기
+        run: npm run places
+      # 자료가 온전하지 않으면 커밋하지 않는다
+      - name: 규칙과 자료 검사
+        run: npm test
+      - name: 바뀌었으면 커밋
+        run: |
+          git add data/rental/eshare.json data/app/places.json
+          if git diff --cached --quiet; then
+            echo "바뀐 것이 없어요."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "공유누리 자료 $(TZ=Asia/Seoul date +%F)"
+          git push
