@@ -1,6 +1,6 @@
 import { cut } from './ai-text';
 import { combosFor } from './combo.mjs';
-import { ITEMS, PLACES, REGIONS, findItem, findPlace, type Place } from './data';
+import { ITEMS, PLACES, REGIONS, findItem, findPlace, findRegion, type Place } from './data';
 import type { ItemWeek, Lead, Tip, Week, Why } from './genrank';
 import { josa } from './ko.mjs';
 import { compare } from './receipt.mjs';
@@ -76,14 +76,34 @@ export function closeness(items: PlanItem[], favor: Record<string, string> = {})
 export type Combo = { id: string; places: Place[]; assign: Record<string, string>; solved: string[]; missing: string[]; order: number[]; fees: { low: number; high: number; known: string[]; unknown: string[]; year: { key: string; place: string; fee: number }[] } };
 export const findCombos = (places: Place[], keys: string[], score: (p: Place, k: string) => number) => combosFor(places, keys, score) as { singles: Combo[]; pairs: Combo[] };
 
-/** 지역을 고르기 전에 보여 줄 예: 가장 많이 해결하는 곳. 같으면 AI가 말한 제품이 여럿(셋 이상) 있는 곳, 요금을 아는 곳 순 */
+/** 위치를 모를 때 먼저 보여 주는 시도 */
+export const HOME = '서울';
+/** 그 물건들을 빌려주는 시도. 서울이 먼저, 그다음은 빌릴 수 있는 시군구가 많은 순, 같으면 빌려주는 곳이 많은 순 */
+export function sidosWith(keys: string[]) {
+  const count = new Map<string, { regions: Set<string>; places: number }>();
+  for (const p of PLACES) {
+    if (!keys.some((k) => p.items[k])) continue;
+    for (const sido of new Set(p.regions.map((r) => findRegion(r)!.sido))) {
+      const c = count.get(sido) ?? { regions: new Set<string>(), places: 0 };
+      for (const r of p.regions) if (findRegion(r)!.sido === sido) c.regions.add(r);
+      c.places += 1; count.set(sido, c);
+    }
+  }
+  return [...count].sort(([a, x], [b, y]) => Number(b === HOME) - Number(a === HOME) || y.regions.size - x.regions.size || y.places - x.places).map(([sido]) => sido);
+}
+
+/**
+ * 지역을 고르기 전에 보여 줄 예. 서울에서 찾고, 서울에 없으면 빌릴 수 있는 지역이 가장 많은 시도에서 찾는다.
+ * 그 안에서는 가장 많이 해결하는 곳. 같으면 AI가 말한 제품이 여럿(셋 이상) 있는 곳, 요금을 아는 곳 순
+ */
 export function startOf(s: Pick<Topic, 'items' | 'later'>, items: PlanItem[]) {
   const keys = s.items.filter((k) => !s.later.some((l) => l === k)), { score, same } = closeness(items);
+  const [sido] = sidosWith(keys), inSido = (r: string) => findRegion(r)!.sido === sido;
   const count = (c: Combo) => c.solved.reduce((n, k) => n + same(c.places[0].id, k), 0), many = (c: Combo) => (count(c) > 2 ? count(c) : 0);
-  const [combo] = findCombos(PLACES.filter((p) => keys.some((k) => p.items[k])), keys, score).singles
+  const [combo] = findCombos(PLACES.filter((p) => p.regions.some(inSido) && keys.some((k) => p.items[k])), keys, score).singles
     .sort((a, b) => b.solved.length - a.solved.length || many(b) - many(a) || b.fees.known.length - a.fees.known.length || count(b) - count(a));
   if (!combo) return null;
-  return { region: combo.places[0].regions[0], place: combo.places[0], solved: combo.solved.length, total: keys.length, keys: combo.solved, fees: combo.fees };
+  return { region: combo.places[0].regions.find(inSido)!, place: combo.places[0], solved: combo.solved.length, total: keys.length, keys: combo.solved, fees: combo.fees };
 }
 
 /** 한 곳에서 빌릴 물건들의 값 */

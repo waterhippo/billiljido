@@ -9,7 +9,7 @@ import { costOf, topPlace } from '@/lib/plan';
 import { cheapOf } from '@/lib/receipt.mjs';
 import { saidText } from '@/lib/said';
 import { won } from '@/lib/verdict.mjs';
-import { locate, setRegion, useRegion } from '@/lib/where';
+import { locate, locateIfAllowed, setRegion, useRegion } from '@/lib/where';
 import { ItemIcon } from './item-icon';
 import { holdBars } from './scroll-bars';
 import { RegionOptions, Select } from './select';
@@ -84,6 +84,12 @@ export function Feed({ posts, kits, cats, found, children }: { posts: Post[]; ki
     else last.current = path;
     document.querySelector('.pane')?.scrollTo(0, 0);
   }, [home, path]);
+
+  // 위치를 이미 허락해 둔 브라우저에서는 처음부터 내 주변으로 연다
+  useEffect(() => {
+    locateIfAllowed([...REGIONS], Object.values(kits).flatMap((k) => k.keys), (k) => { setRegion(k); follow(ALL, k); });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   /** 누르는 순간의 자리. 상세가 열리면 화면이 맨 위로 가서 그때는 알 수 없다 */
   const leave = () => { spot.current = scrollY; };

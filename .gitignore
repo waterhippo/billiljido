@@ -12,3 +12,6 @@ next-env.d.ts
 01-hackathon-brief.md
 02-analysis-report.html
 docs/
+
+.vercel
+.env*
