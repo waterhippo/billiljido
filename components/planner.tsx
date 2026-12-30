@@ -122,15 +122,17 @@ export function Planner({ topic, items: whole, by, start, week, stale, lead: mai
         <ul className="needs">{items.map((i) => {
           const now = plan.choice[i.key], given = combo?.assign[i.key] ? findPlace(combo.assign[i.key])! : null, spot = now === 'borrow' ? given : given ?? placesFor(i.key, region.key)[0] ?? null;
           const stock = spot?.items[i.key], shown = spot ? shownName(near, spot, i.key) : undefined;
+          // 추천한 곳에는 없지만 같은 지역의 다른 곳에는 있는 물건을 "못 찾았다"고 적지 않는다
+          const other = spot ? null : here.find((x) => x.items[i.key]) ?? null;
           return (
             <li key={i.key} className="need" data-choice={now}>
               <Thumb item={i.key} stock={stock} shown={shown} />
               <div className="need-text">
                 <h3>{name(i.key)}</h3>
-                {now !== 'skip' && <p>{stock ? <>빌리면 <b>{feeText(stock.fee)}</b></> : '이 지역에서는 못 찾았어요'}{i.price && <span>사면 약 {won(i.price.median)}</span>}</p>}
+                {now !== 'skip' && <p>{stock ? <>빌리면 <b>{feeText(stock.fee)}</b></> : other ? <>추천한 곳에는 없어요. <b>{other.name}</b>에 있어요</> : '이 지역에서는 못 찾았어요'}{i.price && <span>사면 약 {won(i.price.median)}</span>}</p>}
                 {now === 'borrow' && spot && <p className="muted">{stockText(near, spot, i.key)}</p>}
               </div>
-              <Pick label={`${name(i.key)} 어떻게 할지`} options={spot ? CHOICES : LOST} value={now} onPick={(v) => save({ choice: { ...plan.choice, [i.key]: v } })} />
+              <Pick label={`${name(i.key)} 어떻게 할지`} options={spot || other ? CHOICES : LOST} value={now} onPick={(v) => save({ choice: { ...plan.choice, [i.key]: v } })} />
               {now !== 'skip' && i.parts && <Parts data={i.parts} answers={i.answers} first={spot} places={here} region={fullName(region)} shown={lead.quotes.map((q) => q.text)} week={week} />}
               {now !== 'skip' && <details className="folds plain"><summary><b>AI가 말한 {name(i.key)} 보기</b></summary>
                 <Evidence data={i} week={week} region={region.key} favor={plan.favor[i.key]} spot={combo?.assign[i.key]} onFavor={(x) => { const { [i.key]: old, ...rest } = plan.favor; save({ favor: old === x ? rest : { ...rest, [i.key]: x }, combo: null }); }} /></details>}
