@@ -2,7 +2,8 @@
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
-import { REGIONS, findPlace, findRegion, fullName, weekText } from '@/lib/data';
+import { REGIONS, dateText, findPlace, findRegion, fullName, weekText } from '@/lib/data';
+import type { Fact } from '@/lib/facts';
 import type { Kit, Post } from '@/lib/feed';
 import { questionUrl } from '@/lib/links';
 import { costOf, topPlace } from '@/lib/plan';
@@ -50,20 +51,20 @@ const ORDER: Record<Sort, ((a: Row, b: Row) => number) | null> = {
 };
 
 /** 한 줄: 질문 → AI가 뭐라고 했나 → 어디서 얼마에 빌리나. 출처는 따로 눌린다 */
-function Question({ row: { post, result }, icon, on, sort, example, many }: { row: Row; icon: string; on: boolean; sort: Sort; example: boolean; many: boolean }) {
+function Question({ row: { post, result }, icon, on, sort, example, many, changed }: { row: Row; icon: string; on: boolean; sort: Sort; example: boolean; many: boolean; changed: boolean }) {
   const { lead } = post, cost = result?.cost, save = sort === 'save' && cost?.range && cost.range[0] > 0 ? cost : null;
   return (
     <li className="q" data-on={on || undefined}>
       <Link href={post.href} aria-current={on ? 'true' : undefined} onClick={() => { if (result) setFocus(result.region.key); }}>
         <span className="q-icon"><ItemIcon item={icon} /></span>
-        <b>{lead.text}</b>
+        <b>{lead.text}{changed && <small className="q-new">지난번과 달라졌어요</small>}</b>
         <span>{saidText(lead)}</span>
         <span className="q-rent">{!result || !cost ? '고른 지역에는 아직 없어요' : <>
           {save ? <>{save.keys.length > 1 && `${save.keys.length}개 `}빌리면 적어도 <strong>{won(save.range![0])}</strong> 덜 들어요</>
             : cost.all ? <>{cost.total > 1 && `${cost.partial ? `${cost.total}개 중 ${cost.fees.known.length}` : cost.total}개 `}빌리면 <strong>{cost.all}</strong></> : <>{cost.total > 1 && `${cost.total}개 `}빌릴 수 있어요</>}
           <em>{example ? `${fullName(result.region)} 예` : many ? `${result.region.name} ${result.place.name}` : result.place.name}</em></>}</span>
       </Link>
-      <a className="q-src" href={questionUrl(lead.slug)} target="_blank" rel="noreferrer">출처: GenRank.com {weekText(lead.week)}</a>
+      <a className="q-src" href={questionUrl(lead.slug)} target="_blank" rel="noreferrer" aria-label={`출처: GenRank.com ${weekText(lead.week)}. 이 질문의 답을 GenRank.com에서 보기`}>출처: GenRank.com {weekText(lead.week)} · <u>답 원문 보기</u></a>
     </li>
   );
 }
@@ -72,10 +73,22 @@ function Question({ row: { post, result }, icon, on, sort, example, many }: { ro
  * 질문 목록. 상황과 지역, 순서만 고른다. 지역은 상세와 함께 쓴다.
  * PC에서는 왼쪽에 늘 남아 있고, 휴대폰에서는 상세에 다녀와도 보던 자리로 돌아온다.
  */
-export function Feed({ posts, kits, cats, found, children }: { posts: Post[]; kits: Record<string, Kit>; cats: { key: string; name: string }[]; found: { href: string; text: string } | null; children: ReactNode }) {
+export function Feed({ posts, kits, cats, facts, week, next, children }: { posts: Post[]; kits: Record<string, Kit>; cats: { key: string; name: string }[]; facts: Fact[]; week: string; next: string; children: ReactNode }) {
   const path = usePathname(), router = useRouter(), regions = useRegions();
   const [cat, setCat] = useState(ALL), [sort, setSort] = useState<Sort>('best'), [note, setNote] = useState(''), [rest, setRest] = useState(false);
   const [drag] = useState(dragScroll), [dir, setDir] = useState(0);
+  // 지난번에 본 주와 그때의 숫자. 새 주가 나오면 달라진 질문을 알려 준다. 이 브라우저에만 적는다
+  const [since, setSince] = useState<{ week: string; slugs: string[] } | null>(null);
+  useEffect(() => {
+    try {
+      const now = Object.fromEntries(posts.map((p) => [p.lead.slug, `${p.lead.week}|${p.lead.said}/${p.lead.answers}`]));
+      let seen = JSON.parse(localStorage.getItem('seen') ?? 'null') as { week: string; rows: Record<string, string>; prev: { week: string; rows: Record<string, string> } | null } | null;
+      if (!seen?.rows || seen.week !== week) { seen = { week, rows: now, prev: seen?.rows && seen.week < week ? { week: seen.week, rows: seen.rows } : null }; localStorage.setItem('seen', JSON.stringify(seen)); }
+      const prev = seen.prev;
+      if (prev) setSince({ week: prev.week, slugs: Object.keys(now).filter((s) => prev.rows[s] !== now[s]) });
+    } catch { /* 저장이 막힌 브라우저 */ }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   // 지역 고르기 시트. 시도 탭은 고른 지역의 시도에서 시작한다
   const [sheet, setSheet] = useState<'' | 'region' | 'cat' | 'sort'>(''), [sido, setSido] = useState(''), [dragSido] = useState(dragScroll);
   const opener = useSheet(!!sheet, () => setSheet(''));
@@ -154,13 +167,16 @@ export function Feed({ posts, kits, cats, found, children }: { posts: Post[]; ki
   const stroke = { width: 22, height: 22, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true } as const;
   const pin = <><path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21Z" /><circle cx="12" cy="9.500" r="2.500" /></>;
   const Title = home ? 'h1' : 'p';
-  const list = (x: Row[]) => x.map((r) => <Question key={r.post.href} row={r} icon={kits[r.post.topic].keys[0]} on={isNow(r.post)} sort={sort} example={!regions.length} many={regions.length > 1} />);
+  const list = (x: Row[]) => x.map((r) => <Question key={r.post.href} row={r} icon={kits[r.post.topic].keys[0]} on={isNow(r.post)} sort={sort} example={!regions.length} many={regions.length > 1} changed={!!since?.slugs.includes(r.post.lead.slug)} />);
   return (
     <div className="feed" ref={box}>
       <div className="feed-lead ex-title">
         <Title className="feed-title">AI가 추천한 물건, 동네에서 빌릴지도</Title>
         <p>첫 캠핑이나 집들이를 앞두고 AI가 추천한 물건을 사려던 참이라면, 먼저 동네에서 빌릴 곳과 값을&nbsp;보세요.</p>
-        {found && <p className="feed-found" onClickCapture={leave}><Link href={found.href}>{found.text}</Link></p>}
+        {facts.length > 0 && <section className="finds" aria-label="이번 주에 찾은 것" onClickCapture={leave}>
+          <h2>이번 주에 찾은 것</h2>
+          <ul>{facts.map((f) => <li key={f.key}><Link href={f.href}>{f.text}</Link> <a href={f.src} target="_blank" rel="noreferrer">GenRank.com 답</a></li>)}</ul>
+        </section>}
       </div>
       {/* 지역과 상황 고르기. PC에서는 목록 위에 그대로 놓이고, 휴대폰에서는 아래에 떠 있는 막대가 된다(app.css의 .feed-bar) */}
       {sheet && <div className="scrim" onClick={() => setSheet('')} aria-hidden />}
@@ -209,6 +225,7 @@ export function Feed({ posts, kits, cats, found, children }: { posts: Post[]; ki
         {all.map((c) => <button key={c.key} type="button" aria-pressed={c.key === cat} onClick={() => { setDir(0); pickCat(c.key); }}>{c.name}</button>)}
       </div>
       </div>
+      <p className="feed-next" role="status">{since ? <><b>{dateText(since.week)} 주에 본 뒤 새 측정이 나왔어요.</b> {since.slugs.length ? `숫자가 달라진 질문 ${since.slugs.length}개에 표시했어요.` : '숫자는 그대로예요.'} </> : null}매주 다시 재서 숫자가 바뀌어요. 다음 측정은 {dateText(next)} 주예요.</p>
       <div className="qs-head"><p>질문 <b>{shown.length}</b>개</p>
         <Menu label="순서" value={sort} options={SORTS} onPick={setSort} /></div>
       <ul className="qs" key={cat} data-dir={dir || undefined} onClickCapture={leave} {...turn}>{list(shown)}</ul>
