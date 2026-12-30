@@ -23,5 +23,5 @@ export function ChatRoom({ week, href, children }: { week: string; href: string;
 /** 빌릴지도가 공공 대여 목록에서 찾아 잇는 말 */
 export const Ours = ({ children }: { children: ReactNode }) => (
   <div className="speech ours"><span className="face"><img src="/brand/symbol.svg" alt="" width={22} height={22} /></span><b>빌릴지도</b>
-    <p>{children}<small>출처: <a href="https://www.data.go.kr" target="_blank" rel="noreferrer">공공데이터포털</a> 보유 목록</small></p></div>
+    <p>{children}<small>출처: <a href="https://www.data.go.kr" target="_blank" rel="noreferrer">공공데이터포털</a>, <a href="https://www.eshare.go.kr" target="_blank" rel="noreferrer">공유누리</a></small></p></div>
 );

@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { Planner } from '@/components/planner';
 import { ITEMS, findItem, placesFor } from '@/lib/data';
 import { getWeek } from '@/lib/genrank';
-import { itemTopic, planItem, startOf } from '@/lib/plan';
+import { itemTopic, matchOf, planItem, startOf } from '@/lib/plan';
 
 export const revalidate = 21600;
 export const dynamicParams = false;
@@ -26,5 +26,5 @@ export default async function ItemPost({ params }: P) {
   if (!item) notFound();
   const w = await getWeek(), t = itemTopic(item.key, w), items = [planItem(item.key, w)], at = t && startOf(t.topic, items);
   if (!t || !at) notFound();
-  return <Planner key={item.key} topic={t.topic} items={items} start={at.region} week={w.week} stale={w.stale} lead={t.lead} leads={t.leads} />;
+  return <Planner key={item.key} topic={t.topic} items={items} start={at.region} week={w.week} stale={w.stale} lead={t.lead} leads={t.leads} match={matchOf(w, [item.key])} />;
 }

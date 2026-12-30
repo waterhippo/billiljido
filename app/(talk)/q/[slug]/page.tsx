@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { Planner } from '@/components/planner';
 import { ITEMS, placesFor } from '@/lib/data';
 import { getWeek, type Week } from '@/lib/genrank';
-import { itemTopic, planItem, startOf } from '@/lib/plan';
+import { itemTopic, matchOf, planItem, startOf } from '@/lib/plan';
 import genrank from '@/data/app/genrank.json';
 
 export const revalidate = 21600;
@@ -27,5 +27,5 @@ export default async function Question({ params }: P) {
   if (!x) notFound();
   const items = [planItem(x.item.key, w)], at = startOf(x.t.topic, items);
   if (!at) notFound();
-  return <Planner key={slug} pick={slug} topic={x.t.topic} items={items} start={at.region} week={w.week} stale={w.stale} lead={x.t.lead} leads={x.t.leads} />;
+  return <Planner key={slug} pick={slug} topic={x.t.topic} items={items} start={at.region} week={w.week} stale={w.stale} lead={x.t.lead} leads={x.t.leads} match={matchOf(w, [x.item.key])} />;
 }

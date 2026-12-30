@@ -145,7 +145,7 @@ export function Explorer({ ai, week, stale, answers, mentions, item: item0, regi
           <p>물건과 지역을 고르면 빌려주는 공공기관을 지도에서 바로 보여&nbsp;드려요.</p>
           {/* 빌리는 방법을 말한 답을 센 것. 권했다는 뜻은 아니라서 "말했다"고만 적는다 */}
           <p className="fact">물건 {ITEMS.length}가지를 추천해 달라고 물은 답 {answers}개 중 <b>빌리는 방법을 말한 답은 {mentions}개</b>였어요. 빌릴 곳은 {PLACES.length}곳 있어요.
-            <small>출처: <a href={HOME_URL} target="_blank" rel="noreferrer">GenRank.com</a> {weekText(week)}, 공공데이터포털</small></p>
+            <small>출처: <a href={HOME_URL} target="_blank" rel="noreferrer">GenRank.com</a> {weekText(week)}, 공공데이터포털, 공유누리</small></p>
         </div>
         {/* 휴대폰: 지금 고른 조건. 바꾸는 일은 아래 필터에서만 한다. 스크롤해도 위에 남는다 */}
         <dl className="status">

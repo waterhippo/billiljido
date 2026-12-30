@@ -1,101 +1,151 @@
 'use client';
 import Link from 'next/link';
-import { useEffect, useRef, useState } from 'react';
-import type { Lead } from '@/lib/genrank';
+import { usePathname, useRouter } from 'next/navigation';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { REGIONS, findPlace, findRegion, fullName, weekText } from '@/lib/data';
+import type { Kit, Post } from '@/lib/feed';
 import { questionUrl } from '@/lib/links';
-import { GenRankMark } from './chat-room';
+import { costOf, topPlace } from '@/lib/plan';
+import { cheapOf } from '@/lib/receipt.mjs';
+import { saidText } from '@/lib/said';
+import { won } from '@/lib/verdict.mjs';
+import { locate, setRegion, useRegion } from '@/lib/where';
+import { ItemIcon } from './item-icon';
 import { holdBars } from './scroll-bars';
-import { FilterButton, useSheet } from './sheet';
-import { Speech } from './speech';
+import { RegionOptions, Select } from './select';
+import { dragScroll, swipe } from './swipe';
 
-export type Post = {
-  id: string; href: string; cats: string[]; title: string; lead: Lead; weekText: string;
-  versus: { buy: string | null; rent: string | null; bar: { buy: number; low: number; high: number } | null };
-};
 type Sort = 'best' | 'save' | 'cheap' | 'new';
-const ALL = 'all';
-const SORTS: [Sort, string, string][] = [['best', '많이 말한 순', 'AI 답이 모인 순서'], ['save', '많이 아끼는 순', '사는 값과 차이가 큰 순서'], ['cheap', '빌리는 값 싼 순', '무료인 곳부터'], ['new', '최근 측정순', '새로 물은 답부터']];
-const strength = (p: Post) => p.lead.said / p.lead.answers;
-const ORDER: Record<Sort, (a: Post, b: Post) => number> = {
-  best: (a, b) => strength(b) - strength(a) || b.lead.answers - a.lead.answers,
-  // 모르는 값은 뒤로 보낸다
-  save: (a, b) => (b.versus.bar ? b.versus.bar.buy - b.versus.bar.high : -Infinity) - (a.versus.bar ? a.versus.bar.buy - a.versus.bar.high : -Infinity),
-  cheap: (a, b) => (a.versus.bar?.high ?? Infinity) - (b.versus.bar?.high ?? Infinity),
-  new: (a, b) => b.lead.week.localeCompare(a.lead.week) || strength(b) - strength(a),
+const ALL = 'all', NEAR = 'near';
+const SORTS: [Sort, string][] = [['best', '추천순'], ['save', '많이 아끼는 순'], ['cheap', '빌리는 값 싼 순'], ['new', '최근 측정순']];
+
+/** 고른 지역(없으면 예로 든 지역)에서 준비물을 가장 많이 빌릴 수 있는 한 곳과 그 값 */
+function resultOf(kit: Kit, region: string | null) {
+  const key = region ?? kit.start, place = kit.tops[key] ? findPlace(kit.tops[key])! : topPlace(key, kit.keys);
+  if (!place) return null;
+  const keys = kit.keys.filter((k) => place.items[k]);
+  return { place, region: findRegion(key)!, cost: costOf(keys, kit.prices, () => place) };
+}
+type Row = { post: Post; result: ReturnType<typeof resultOf> };
+const saving = (r: Row) => r.result?.cost.range?.[0] ?? -Infinity;
+const ORDER: Record<Sort, ((a: Row, b: Row) => number) | null> = {
+  best: null,
+  save: (a, b) => (saving(a) === saving(b) ? 0 : saving(b) - saving(a)),
+  cheap: (a, b) => { const [x, y] = [a, b].map((r) => (r.result ? cheapOf(r.result.cost) : Infinity)); return x === y ? 0 : x - y; },
+  new: (a, b) => b.post.lead.week.localeCompare(a.post.lead.week),
 };
 
-/**
- * 글 하나. 개요만 보여 준다: 궁금한 순서대로 AI가 뭐라고 했나(썸네일) → 몇 개가 그렇게 말했나 → 사면·빌리면 한 줄.
- * 글 어디를 눌러도 상세로 가고, GenRank.com 배지만 그 질문의 원문으로 간다.
- */
-function Card({ post: { href, title, lead, weekText, versus }, cat }: { post: Post; cat: string }) {
+/** 한 줄: 질문 → AI가 뭐라고 했나 → 어디서 얼마에 빌리나. 출처는 따로 눌린다 */
+function Question({ row: { post, result }, icon, on, sort, example }: { row: Row; icon: string; on: boolean; sort: Sort; example: boolean }) {
+  const { lead } = post, cost = result?.cost, save = sort === 'save' && cost?.range && cost.range[0] > 0 ? cost : null;
   return (
-    <article className="post">
-      <Link className="cover" href={href} aria-label={`${lead.text} ${title} 자세히 보기`} />
-      <div className="thumb">
-        <p className="badges"><a className="badge src" href={questionUrl(lead.slug)} target="_blank" rel="noreferrer" aria-label="GenRank.com에서 이 질문 보기"><GenRankMark />GenRank.com</a><span className="badge">{cat}</span></p>
-        <div className="thumb-chat">
-          <p className="ask">{lead.text}</p>
-          {lead.quotes.slice(0, 1).map((q) => <Speech key={q.model} model={q.model}>{q.text}</Speech>)}
-        </div>
-        <h3>{title}</h3>
-      </div>
-      <div className="post-info">
-        <p className="meter"><span className="dots" aria-hidden>{Array.from({ length: lead.answers }, (_, i) => <i key={i} data-on={i < lead.said || undefined} />)}</span><span><b>AI 답 {lead.answers}개 중 {lead.said}개</b>가 {lead.say}</span></p>
-        <p className="gist"><span>사면 <b>{versus.buy ?? '가격 모름'}</b></span><i aria-hidden /><span className="on">빌리면 <b>{versus.rent ?? '전화로 확인'}</b></span></p>
-        <p className="post-foot">출처: GenRank.com {weekText}</p>
-      </div>
-    </article>
+    <li className="q" data-on={on || undefined}>
+      <Link href={post.href} aria-current={on ? 'true' : undefined}>
+        <span className="q-icon"><ItemIcon item={icon} /></span>
+        <b>{lead.text}</b>
+        <span>{saidText(lead)}</span>
+        <span className="q-rent">{!result || !cost ? '고른 지역에는 아직 없어요' : <>
+          {save ? <>{save.keys.length > 1 && `${save.keys.length}개 `}빌리면 적어도 <strong>{won(save.range![0])}</strong> 덜 들어요</>
+            : cost.all ? <>{cost.total > 1 && `${cost.partial ? `${cost.total}개 중 ${cost.fees.known.length}` : cost.total}개 `}빌리면 <strong>{cost.all}</strong></> : <>{cost.total > 1 && `${cost.total}개 `}빌릴 수 있어요</>}
+          <em>{example ? `${fullName(result.region)} 예` : result.place.name}</em></>}</span>
+      </Link>
+      <a className="q-src" href={questionUrl(lead.slug)} target="_blank" rel="noreferrer">출처: GenRank.com {weekText(lead.week)}</a>
+    </li>
   );
 }
 
 /**
- * 뉴스 피드. 가져온 질문을 모두 보여 준다.
- * 처음에는 상황별로 묶어 근거가 센 상황부터 보여 준다. 오른쪽 아래 필터로 상황과 순서를 바꾸고, 지금 조건은 위 막대 아래에 적는다.
- * 읽어 내려가면 위 막대와 필터가 물러나고, 올리면 다시 나온다(ScrollBars).
+ * 질문 목록. 상황과 지역, 순서만 고른다. 지역은 상세와 함께 쓴다.
+ * PC에서는 왼쪽에 늘 남아 있고, 휴대폰에서는 상세에 다녀와도 보던 자리로 돌아온다.
  */
-export function Feed({ posts, cats }: { posts: Post[]; cats: { key: string; name: string }[] }) {
-  const [cat, setCat] = useState(ALL), [sort, setSort] = useState<Sort>('best');
-  const [open, setOpen] = useState(false), [kind, setKind] = useState<'cat' | 'sort'>('cat');
-  const changed = useRef(false), button = useSheet(open, () => toggle(false));
-  // 상세에 다녀와도 보던 조건이 남게 이 탭에만 적어 둔다
-  useEffect(() => { try { const v = JSON.parse(sessionStorage.getItem('feed') ?? 'null'); if (v && (v.cat === ALL || cats.some((c) => c.key === v.cat)) && v.sort in ORDER) { setCat(v.cat); setSort(v.sort); } } catch { /* 저장이 막힌 브라우저 */ } }, [cats]);
-  function pick(c: string, s: Sort) { changed.current = true; setCat(c); setSort(s); try { sessionStorage.setItem('feed', JSON.stringify({ cat: c, sort: s })); } catch { /* 위와 같다 */ } }
-  /** 조건을 바꾸고 닫으면 첫 글부터 보여 준다 */
-  function toggle(next: boolean) {
-    setOpen(next); holdBars();
-    if (!next && changed.current) requestAnimationFrame(() => { const lead = document.querySelector<HTMLElement>('.feed-lead')!; scrollTo({ top: Math.min(scrollY, lead.offsetTop + lead.offsetHeight - 40) }); });
-    changed.current = false;
+export function Feed({ posts, kits, cats, found, children }: { posts: Post[]; kits: Record<string, Kit>; cats: { key: string; name: string }[]; found: { href: string; text: string } | null; children: ReactNode }) {
+  const path = usePathname(), router = useRouter(), region = useRegion();
+  const [cat, setCat] = useState(ALL), [sort, setSort] = useState<Sort>('best'), [note, setNote] = useState(''), [rest, setRest] = useState(false);
+  const [drag] = useState(dragScroll), [dir, setDir] = useState(0);
+  const box = useRef<HTMLDivElement>(null), tabs = useRef<HTMLDivElement>(null), spot = useRef(0), last = useRef('');
+  const home = path === '/', now = home ? posts[0].href : path.replace(/\/make$/, '');
+  const isNow = (p: Post) => p.href === now || p.also === now || `/q/${p.lead.slug}` === now;
+  const inCat = (p: Post, c: string) => c === ALL || p.cats.includes(c);
+
+  // 보던 조건을 이 탭에만 적어 둔다. 바로 연 질문이 조건에 없으면 전체를 보여 준다
+  useEffect(() => {
+    try {
+      const v = JSON.parse(sessionStorage.getItem('feed') ?? 'null'), p = posts.find(isNow);
+      if (!v || !(v.sort in ORDER)) return;
+      setSort(v.sort);
+      if (cats.some((c) => c.key === v.cat) && (home || !p || inCat(p, v.cat))) setCat(v.cat);
+    } catch { /* 저장이 막힌 브라우저 */ }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  useEffect(() => { try { sessionStorage.setItem('feed', JSON.stringify({ cat, sort })); } catch { /* 위와 같다 */ } }, [cat, sort]);
+  // 휴대폰: 목록을 떠난 자리와 눌렀던 질문으로 돌아온다. PC: 질문이 바뀌면 상세만 맨 위로 간다
+  useLayoutEffect(() => {
+    if (home) { if (last.current && !wide()) { holdBars(); scrollTo(0, spot.current); box.current?.querySelector<HTMLElement>(`[href="${last.current}"]`)?.focus({ preventScroll: true }); } }
+    else last.current = path;
+    document.querySelector('.pane')?.scrollTo(0, 0);
+  }, [home, path]);
+
+  /** 누르는 순간의 자리. 상세가 열리면 화면이 맨 위로 가서 그때는 알 수 없다 */
+  const leave = () => { spot.current = scrollY; };
+  const rowsOf = (c: string, r: string | null) => posts.filter((p) => inCat(p, c)).map((post): Row => ({ post, result: resultOf(kits[post.topic], r) }));
+  const rows = rowsOf(cat, region), order = ORDER[sort], sorted = order ? [...rows].sort(order) : rows;
+  const shown = sorted.filter((r) => r.result), none = sorted.filter((r) => !r.result);
+  /** 고른 조건에 지금 질문이 없으면 PC의 상세를 남은 첫 질문으로 바꾼다 */
+  function follow(c: string, r: string | null) {
+    const list = rowsOf(c, r).filter((x) => x.result);
+    if (wide() && list.length && !list.some((x) => isNow(x.post))) router.replace(list[0].post.href, { scroll: false });
   }
-  const count = (key: string) => posts.filter((p) => key === ALL || p.cats.includes(key)).length;
-  const name = (key: string) => cats.find((c) => c.key === key)?.name ?? '전체';
-  const shown = posts.filter((p) => cat === ALL || p.cats.includes(cat)).sort(ORDER[sort]), order = SORTS.find(([k]) => k === sort)![1];
-  const cells = kind === 'cat'
-    ? [ALL, ...cats.map((c) => c.key)].map((k) => ({ key: k, name: name(k), sub: `질문 ${count(k)}개`, on: k === cat, pick: () => pick(k, sort) }))
-    : SORTS.map(([k, n, sub]) => ({ key: k, name: n, sub, on: k === sort, pick: () => pick(cat, k) }));
+  // PC에서 다른 길(뒤로 가기, 로고)로 온 질문이 지금 조건에 없을 때 목록과 상세를 맞춘다
+  useEffect(() => {
+    const p = posts.find(isNow);
+    if (!p || !wide()) return;
+    if (home) follow(cat, region); else if (!inCat(p, cat)) setCat(ALL);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [path, home && region]);
+  function pickCat(c: string) {
+    setCat(c); setRest(false); follow(c, region); holdBars();
+    const top = box.current!.querySelector<HTMLElement>('.feed-lead')!.offsetHeight;
+    if (wide()) box.current!.scrollTo(0, 0); else if (scrollY > top) scrollTo(0, top);
+  }
+  /** 목록을 옆으로 밀면 이웃 상황으로 */
+  const all = [{ key: ALL, name: '전체' }, ...cats];
+  const turn = swipe((step) => { const next = all[all.findIndex((c) => c.key === cat) + step]; if (next) { setDir(step); pickCat(next.key); } });
+  // 고른 상황이 가려져 있으면 탭 줄만 옆으로 옮긴다
+  useEffect(() => { const t = tabs.current, b = t?.querySelector<HTMLElement>('[aria-pressed=true]'); if (t && b) t.scrollTo({ left: b.offsetLeft - (t.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' }); }, [cat]);
+  function pickRegion(v: string) {
+    setNote(''); setRest(false);
+    if (v === NEAR) return void locate([...REGIONS], cat === ALL ? Object.values(kits).flatMap((k) => k.keys) : rows.flatMap((x) => kits[x.post.topic].keys), setNote, (k) => { setRegion(k); follow(cat, k); });
+    setRegion(v || null); follow(cat, v || null);
+  }
+  const Title = home ? 'h1' : 'p';
+  const list = (x: Row[]) => x.map((r) => <Question key={r.post.href} row={r} icon={kits[r.post.topic].keys[0]} on={isNow(r.post)} sort={sort} example={!region} />);
   return (
-    <>
-      <dl className="status">
-        <div><dt>상황</dt><dd key={cat}>{name(cat)} {shown.length}개</dd></div>
-        <div><dt>순서</dt><dd key={sort}>{order}</dd></div>
-      </dl>
-      {cat === ALL && sort === 'best'
-        ? cats.map((c) => { const list = shown.filter((p) => p.cats[0] === c.key); return list.length > 0 && <section key={c.key} className="feed-group" aria-labelledby={`cat-${c.key}`}><h2 id={`cat-${c.key}`}>{c.name}</h2>{list.map((p) => <Card key={p.id} post={p} cat={c.name} />)}</section>; })
-        : <section className="feed-group" aria-label={name(cat)}>{shown.map((p) => <Card key={p.id} post={p} cat={name(cat === ALL ? p.cats[0] : cat)} />)}</section>}
-      {open && <div className="scrim" onClick={() => toggle(false)} aria-hidden />}
-      <div className="dock feed-dock">
-        {open && (
-          <div className="sheet ds-glass" id="dock-sheet" role="group" aria-label="필터">
-            <div className="sheet-kind ds-segment" data-dir={kind === 'cat' ? 'back' : undefined}>
-              <button type="button" aria-pressed={kind === 'cat'} onClick={() => setKind('cat')}>상황</button>
-              <button type="button" aria-pressed={kind === 'sort'} onClick={() => setKind('sort')}>순서</button>
-            </div>
-            <div className="sheet-list"><div>{cells.map((c) => <button key={c.key} type="button" className="ds-key" aria-pressed={c.on} onClick={c.pick}><b>{c.name}</b><small>{c.sub}</small></button>)}</div></div>
-            <div className="sheet-foot"><button type="button" className="Button_btn Button_md Button_primary" onClick={() => toggle(false)}>{shown.length}개 보기</button></div>
-          </div>
-        )}
-        <div className="bar"><FilterButton ref={button} open={open} now={`${name(cat)}, ${order}`} onClick={() => toggle(!open)} /></div>
+    <div className="feed" ref={box}>
+      <div className="feed-lead ex-title">
+        <Title className="feed-title">AI가 추천한 물건, 동네에서 빌릴지도</Title>
+        <p>AI가 답한 질문을 고르면 빌릴 곳과 값을 보여&nbsp;드려요.</p>
+        {found && <p className="feed-found" onClickCapture={leave}><Link href={found.href}>{found.text}</Link></p>}
       </div>
-    </>
+      {/* 지역은 목록과 상세 전체에 걸리니 맨 위에, 순서는 목록에만 걸리니 목록 바로 위에 둔다 */}
+      <div className="where">
+        <Select label="지역" value={region ?? ''} onPick={pickRegion}><option value="">어디에 사세요?</option><RegionOptions /></Select>
+        <button type="button" className="toggle ds-key" onClick={() => pickRegion(NEAR)}>내 주변</button>
+      </div>
+      <p className="muted feed-note" role="status">{note}</p>
+      <div className="status ds-tabs" ref={tabs} role="group" aria-label="상황" {...drag}>
+        {all.map((c) => <button key={c.key} type="button" aria-pressed={c.key === cat} onClick={() => { setDir(0); pickCat(c.key); }}>{c.name}</button>)}
+      </div>
+      <div className="qs-head"><p>질문 <b>{shown.length}</b>개</p>
+        <label><select aria-label="순서" value={sort} onChange={(e) => setSort(e.target.value as Sort)}>{SORTS.map(([k, n]) => <option key={k} value={k}>{n}</option>)}</select></label></div>
+      <ul className="qs" key={cat} data-dir={dir || undefined} onClickCapture={leave} {...turn}>{list(shown)}</ul>
+      {none.length > 0 && <div className="feed-none">
+        <p>{shown.length ? `${fullName(findRegion(region!)!)}에서 빌릴 곳을 못 찾은 질문이 ${none.length}개 있어요.` : `${fullName(findRegion(region!)!)}에는 이 상황의 물건을 빌려주는 곳이 아직 없어요.`}</p>
+        {!rest && <button type="button" className="toggle ds-key" onClick={() => setRest(true)}>다른 지역에서 보기</button>}
+      </div>}
+      {rest && <ul className="qs" onClickCapture={leave}>{list(none)}</ul>}
+      {children}
+    </div>
   );
 }
+/** 목록과 상세를 나란히 보여 주는 너비인지 */
+const wide = () => matchMedia('(min-width:1024px)').matches;

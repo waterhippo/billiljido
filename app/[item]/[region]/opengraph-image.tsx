@@ -6,5 +6,5 @@ export const dynamicParams = false;
 export const generateStaticParams = () => ITEMS.flatMap((i) => regionsFor(i.key).map((r) => ({ item: i.key, region: r.key })));
 export default async function Image({ params }: { params: Promise<{ item: string; region: string }> }) {
   const p = await params, i = findItem(p.item)!, r = findRegion(p.region)!;
-  return og(`${fullName(r)}에서 ${i.name} 빌리는 곳 ${placesFor(i.key, r.key).length}곳`, '출처: GenRank.com, 공공데이터포털', [r.key]);
+  return og(`${fullName(r)}에서 ${i.name} 빌리는 곳 ${placesFor(i.key, r.key).length}곳`, '출처: GenRank.com, 공공데이터포털, 공유누리', [r.key]);
 }

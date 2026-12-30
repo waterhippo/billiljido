@@ -6,6 +6,8 @@ const script = `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === 'dev
 const config: NextConfig = {
   turbopack: { root: __dirname },
   poweredByHeader: false,
+  // 공유누리 물건 사진은 작게 줄여 상세에서만 보여 준다. 다른 주소의 사진은 받지 않는다
+  images: { remotePatterns: [{ protocol: 'https', hostname: 'www.eshare.go.kr', pathname: '/UserPortal/Upv/*/fileDetail.do', search: '?file_sn=1' }], imageSizes: [96, 192], deviceSizes: [384], minimumCacheTTL: 2592000 },
   // GenRank.com 공식 로고 파일을 넣으면 대화방 프로필에 쓴다. 없으면 이름 첫 글자를 쓴다
   env: { NEXT_PUBLIC_GENRANK_LOGO: existsSync('public/brand/genrank.svg') ? '/brand/genrank.svg' : '' },
   outputFileTracingIncludes: { '/**': ['./assets/*.otf', './public/brand/*.svg'] },

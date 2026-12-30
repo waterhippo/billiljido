@@ -8,6 +8,7 @@
     "start": "next start",
     "map": "node scripts/build-map.mjs",
     "tokens": "node scripts/build-tokens.mjs",
+    "eshare": "node scripts/sync-eshare.mjs",
     "places": "node scripts/build-places.mjs",
     "sync": "node scripts/sync-genrank.mjs",
     "test": "node --test tests/*.test.mjs",

@@ -1,7 +1,9 @@
-// 공공데이터 CSV → data/app/places.json. 물건을 찾지 못한 행과 대여소를 알 수 없는 파일은 넣지 않는다.
+// 공공데이터 CSV와 공유누리 자료(data/rental/eshare.json) → data/app/places.json. 물건을 찾지 못한 행과 대여소를 알 수 없는 파일은 넣지 않는다.
 import fs from 'node:fs';
 import { ITEMS, itemOf } from '../lib/items.mjs';
 import { REGIONS } from '../lib/regions.mjs';
+import { roadOf } from '../lib/eshare.mjs';
+import { partOf } from '../lib/parts.mjs';
 const DIR = 'data/rental/raw';
 const files = fs.readdirSync(DIR);
 function rows(id) {
@@ -22,13 +24,15 @@ function rows(id) {
 }
 const places = [];
 const FREE = { per: [0, 0] };
-/** stock: [{name, qty, fee}] */
+/** stock: [{name, qty, fee}]. 낱개 공구(part)는 공구 세트의 parts에 적는다: 공구마다 공유누리 자원 번호, 파일에서 온 것은 빈 글자 */
 function add(p, stock) {
   const items = {};
   for (const s of stock) {
-    const k = s.key ?? itemOf(s.name);
+    const part = s.part ?? (s.key || itemOf(s.name) ? null : partOf(s.name));
+    const k = s.key ?? itemOf(s.name) ?? (part && 'tool-set');
     if (!k) continue;
     const it = (items[k] ??= { models: [], qty: 0, counted: true, fee: null });
+    if (part) { (it.parts ??= {})[part] ||= s.no ?? ''; const f = s.fee ?? p.fee ?? null; if (f?.per) it.pfee = it.pfee ? { per: [Math.min(it.pfee.per[0], f.per[0]), Math.max(it.pfee.per[1], f.per[1])] } : f; continue; }
     if (s.name && !it.models.includes(s.name)) it.models.push(s.name);
     if (s.qty == null) it.counted = false; else it.qty += s.qty;
     const fee = s.fee ?? p.fee ?? null;
@@ -105,7 +109,54 @@ for (const x of rows('15147156')) {
   if (!region) throw new Error('지역 없음: ' + x[2]);
   add({ regions: [region.key], name: x[1], addr: x[2], phone: x[4], src: '15147156' }, [{ key: 'toy', name: null }]);
 }
-for (const p of places) for (const it of Object.values(p.items)) it.models = it.models.filter(Boolean).sort().slice(0, 24);
+// 공유누리: 같은 지역에서 주소나 전화가 같으면 한 곳으로 묶고, 파일에 이미 있는 곳이면 예약 주소와 없던 물건만 더한다
+{
+  const regionOf = (r) => REGIONS.find((g) => g.sido === r.sido && g.name === r.area)?.key;
+  const flat = (s) => s.replace(/[\s·.]|제(?=\d)|주민센터|행정복지센터|공유센터|물품|광주/g, '');
+  const OFFICE = /동\s?(?:주민|행정복지)센터$|장난감도서관$/; // 한 지역에 이름이 하나뿐인 곳
+  const groups = [], unknown = new Set();
+  for (const r of JSON.parse(fs.readFileSync('data/rental/eshare.json', 'utf8')).rows) {
+    const region = regionOf(r), road = roadOf(r.addr);
+    if (!region) { unknown.add(`${r.sido} ${r.area}`); continue; } // 지도에 없는 새 지역은 건너뛰고 아래에 알린다
+    const hits = groups.filter((g) => g.region === region && (g.roads.has(road) || (r.phone && g.phones.has(r.phone)) || (OFFICE.test(r.place) && g.names.has(flat(r.place)))));
+    const g = hits[0] ?? { region, roads: new Set(), phones: new Set(), names: new Set(), rows: [] };
+    if (!hits.length) groups.push(g);
+    for (const h of hits.slice(1)) { h.roads.forEach((x) => g.roads.add(x)); h.phones.forEach((x) => g.phones.add(x)); h.names.forEach((x) => g.names.add(x)); g.rows.push(...h.rows); groups.splice(groups.indexOf(h), 1); }
+    g.roads.add(road); g.names.add(flat(r.place)); if (r.phone) g.phones.add(r.phone); g.rows.push(r);
+  }
+  const most = (list) => { const c = Map.groupBy(list.filter(Boolean), (x) => x); return [...c].sort((a, b) => b[1].length - a[1].length)[0]?.[0]; };
+  const files = [...places];
+  let merged = 0;
+  for (const g of groups) {
+    const name = most(g.rows.map((r) => r.place));
+    const same = files.find((p) => p.regions.includes(g.region) && ((p.phone && g.phones.has(p.phone)) || (p.addr && g.roads.has(roadOf(p.addr))) || (flat(name) ? flat(p.name) === flat(name) : p.name === name)));
+    const n = places.length;
+    add({ id: `e${g.rows[0].no.toLowerCase()}`, regions: [g.region], name, addr: most(g.rows.map((r) => r.addr)), phone: most(g.rows.map((r) => r.phone)), hours: most(g.rows.map((r) => r.hours)), days: most(g.rows.map((r) => r.days)),
+      src: 'eshare', asOf: g.rows.map((r) => r.upd).sort()[0] }, g.rows.map((r) => ({ key: r.item, name: r.model, fee: r.fee, part: r.part, no: r.no })));
+    const made = places[n];
+    const [lat, lon] = most(g.rows.map((r) => `${r.lat},${r.lon}`)).split(',').map(Number);
+    if (lat > 33 && lat < 39 && lon > 124 && lon < 132) Object.assign(made, { lat, lon });
+    // 예약 번호와 조건은 그 물건의 자원에서만 가져온다. 다른 물건의 조건을 섞지 않는다
+    for (const [k, it] of Object.entries(made.items)) {
+      const own = g.rows.filter((r) => r.item === k).sort((a, b) => Number(!!a.part) - Number(!!b.part)), days = most(own.map((r) => r.days)), sums = [...new Set(own.map((r) => r.deposit).filter(Boolean))];
+      Object.assign(it, { web: own[0].no, shots: own, ...(days && { days }), ...(own.some((r) => r.id) && { id: 1 }), ...(own.some((r) => r.live) && { live: 1 }), ...(sums.length === 1 && { deposit: sums[0] }) });
+    }
+    if (!same) continue;
+    merged++; places.length = n;
+    for (const [k, it] of Object.entries(made.items)) { if (same.items[k]) { const { models, qty, fee, parts, ...own } = it; Object.assign(same.items[k], own, parts && { parts: { ...same.items[k].parts, ...parts } }); same.items[k].fee ??= fee; } else same.items[k] = it; }
+    for (const k of ['addr', 'phone', 'hours', 'days', 'lat', 'lon']) same[k] ??= made[k];
+  }
+  if (unknown.size) console.warn('건너뛴 지역. lib/regions.mjs와 지도에 더하세요:', [...unknown].join(', '));
+  console.log('공유누리', groups.length + '곳, 파일과 같은 곳', merged);
+}
+for (const p of places) for (const it of Object.values(p.items)) { it.models = it.models.filter(Boolean).sort().slice(0, 24);
+  // 세트 없이 낱개 공구만 있는 곳은 낱개 요금을 쓰고 개수는 세지 않는다
+  if (it.parts && !it.models.length) { it.fee = it.pfee ?? null; it.qty = null; } delete it.pfee;
+  // 사진은 이름이 같은 자원 것만 붙인다. 띄어쓰기, 말의 순서, 몇 인용인지만 다르면 같은 이름으로 본다. 이름이 없는 장난감은 건물 사진이 섞여 있어 쓰지 않는다
+  const same = (x) => [...x.normalize('NFKC').toLowerCase().replace(/[\d~-]+인용/g, '').replace(/[\s,()[\]]/g, '')].sort().join(''), { shots = [] } = it; delete it.shots;
+  const pics = it.models.flatMap((m, i) => { const r = shots.find((x) => x.photo && x.model && same(x.model) === same(m)); return r ? [[i, [r.photo, r.no]]] : []; }).slice(0, 8);
+  if (pics.length) it.photos = Object.fromEntries(pics);
+}
 // 행에 기준일이 없으면 파일 수정일을 쓴다
 const sources = JSON.parse(fs.readFileSync('data/rental/sources.json', 'utf8'));
 for (const p of places) if (!/^20\d\d-\d\d-\d\d$/.test(p.asOf ?? '')) p.asOf = sources.find((s) => s.id === p.src).mod;

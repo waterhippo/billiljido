@@ -2238,7 +2238,60 @@
      "answers": 1,
      "why": null
     }
-   ]
+   ],
+   "parts": {
+    "parts": [
+     {
+      "key": "screwdriver",
+      "answers": 12
+     },
+     {
+      "key": "tape",
+      "answers": 12
+     },
+     {
+      "key": "pliers",
+      "answers": 12
+     },
+     {
+      "key": "hammer",
+      "answers": 11
+     },
+     {
+      "key": "wrench",
+      "answers": 8
+     },
+     {
+      "key": "power-driver",
+      "answers": 7
+     },
+     {
+      "key": "hex",
+      "answers": 6
+     },
+     {
+      "key": "cutter",
+      "answers": 4
+     },
+     {
+      "key": "nipper",
+      "answers": 3
+     },
+     {
+      "key": "saw",
+      "answers": 2
+     },
+     {
+      "key": "level",
+      "answers": 1
+     }
+    ],
+    "quote": {
+     "text": "스마토 TS41B 공구세트: 콤비네이션 플라이어, 커터칼, 정밀드라이버, L렌치, 몽키, 줄자 등으로 구성되어 있고 2만원대라는 소개가 있습니다.",
+     "model": "Claude Haiku 5.5",
+     "slug": "home-tools-transactional-hand-tools"
+    }
+   }
   },
   "projector": {
    "questions": [

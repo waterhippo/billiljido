@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { bestFinding, brandOf, matchesOf, sameProduct } from '../lib/match.mjs';
 import { combosFor, difference, sumFees } from '../lib/combo.mjs';
-import { feesText, rangeText, receiptOf } from '../lib/receipt.mjs';
+import { cheapOf, compare, feesText, rangeText, receiptOf } from '../lib/receipt.mjs';
 import { SITUATIONS } from '../lib/situations.mjs';
 import { LEADS } from '../lib/leads.mjs';
 import { leadsOf } from '../lib/genrank-core.mjs';
@@ -43,7 +43,7 @@ test('이름 맞추기: 같은 이름, 다른 버전, 두 글자 이름', () => 
   assert.equal(brandOf('텐트(4인용)'), null);
 });
 test('사례 A: 화정4 공유센터에서 게임 5종, 요금은 모른다', () => {
-  const f = bestFinding([{ key: 'board-game', products: products('board-game') }]);
+  const f = bestFinding([{ key: 'board-game', products: products('board-game').map((p) => ({ ...p, hits: p.hits.filter((h) => h.place === at('화정4 공유센터').id) })) }]);
   assert.equal(f.place, at('화정4 공유센터').id);
   assert.deepEqual(f.rows.map((r) => [r.name, r.answers]).sort(), [['꼬치의 달인', 1], ['달무티', 2], ['루미큐브', 2], ['젠가', 1], ['할리갈리', 8]]);
   const fees = sumFees([{ key: 'board-game', place: 'x', fee: at('화정4 공유센터').items['board-game'].fee }]);
@@ -80,11 +80,25 @@ test('두 곳은 더 많이 해결할 때만, 물건 하나는 한 곳에만', (
   assert.deepEqual(combosFor([], ['x']), { singles: [], pairs: [] });
   assert.equal(combosFor([a, c], ['x'], (p) => (p.id === 'c' ? 4 : 0)).singles[0].id, 'c', '먼저 찾기로 한 제품이 있는 곳');
 });
-test('영수증은 고른 대로 세고, 빌릴 곳이 없으면 사는 것으로 적는다', () => {
+test('영수증은 고른 대로 세고, 빌릴 곳이 없으면 산다고 하지 않고 못 찾았다고 적는다', () => {
   const p = at('광산공유센터'), it = (key, choice, place = p) => ({ key, name: key, choice, place, price: week.items[key].price?.median ?? null });
   const r = receiptOf({ items: [it('camping-chair', 'skip'), it('fire-pit', 'borrow'), it('tent', 'buy'), it('camping-heater', 'borrow', null)] });
-  assert.deepEqual([r.borrow.length, r.buy.length, r.skip.length], [1, 2, 1]);
-  assert.equal(r.headline, '준비물 3개 중 1개는 사지 않아요');
+  assert.deepEqual([r.borrow.length, r.buy.length, r.lost.length, r.skip.length], [1, 1, 1, 1]);
+  assert.equal(r.headline, '준비물 3개 중 1개는 빌릴 계획이에요');
   assert.deepEqual(r.compared, ['fire-pit']);
+  assert.equal(receiptOf({ items: [it('tent', 'borrow', null)] }).headline, '빌릴 곳을 아직 못 찾았어요');
   assert.equal(receiptOf({ items: [it('tent', 'skip')] }).headline, '새로 살 물건이 없어요');
+});
+test('첫 캠핑: 4개 대여료와 2개 비교를 섞지 않는다', () => {
+  const p = at('광산공유센터'), c = compare(['tent', 'camping-chair', 'fire-pit', 'camping-heater'].map((key) => ({ key, price: week.items[key].price?.median ?? null, fee: p.items[key].fee })));
+  assert.deepEqual([c.total, c.all, c.partial], [4, '3,000원~17,000원', false]);
+  assert.deepEqual([c.keys, c.buy, c.rent, c.range], [['camping-chair', 'fire-pit'], 134850, [1000, 5000], [129850, 133850]]);
+});
+test('사는 값을 몰라도 빌리는 값은 남고, 모르는 요금은 싼 것으로 치지 않는다', () => {
+  const free = { per: [0, 0] };
+  assert.deepEqual([compare([{ key: 'a', price: null, fee: free }]).all, compare([{ key: 'a', price: null, fee: free }]).range], ['무료', null]);
+  const part = compare([{ key: 'a', price: 1000, fee: free }, { key: 'b', price: 1000, fee: null }]);
+  assert.equal(part.partial, true);
+  assert.ok(cheapOf(compare([{ key: 'a', price: null, fee: { per: [500, 500] } }])) < cheapOf(part));
+  assert.ok(cheapOf(part) < cheapOf(compare([{ key: 'a', price: 1, fee: null }])));
 });

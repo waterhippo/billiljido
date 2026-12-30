@@ -106,11 +106,65 @@ test('대여소 자료가 온전하다', () => {
 
 test('모든 지역에 지도 윤곽이 있다', async () => {
   const { AREAS, REST } = await import('../lib/korea.mjs');
-  for (const s of ['서울', '인천', '대구', '광주', '대전']) assert.ok(REST[s], `${s}가 바깥 도에 묶이지 않는다`);
+  for (const s of ['서울', '인천', '대구', '광주', '대전']) assert.ok(REST[s] || REGIONS.some((r) => r.sido === s), `${s}가 바깥 도에 묶이지 않는다`);
   assert.deepEqual(Object.keys(AREAS).sort(), REGIONS.map((r) => r.key).sort());
   for (const [k, a] of Object.entries(AREAS)) assert.ok(a.c[0] > a.box[0] && a.c[0] < a.box[2] && a.c[1] > a.box[1] && a.c[1] < a.box[3], k);
 });
 test('모든 물건은 한 종류에만 들어간다', async () => {
   const { ITEMS, GROUPS } = await import('../lib/items.mjs');
   assert.deepEqual(GROUPS.flatMap((g) => g.items).sort(), ITEMS.map((i) => i.key).sort());
+});
+
+test('공유누리 글에서 확실한 것만 옮긴다', async () => {
+  const { areaOf, cleanName, feeOf, keyOf, phoneOf, hoursOf, daysOf } = await import('../lib/eshare.mjs');
+  assert.equal(cleanName('원터치텐트(서창동) C58-3'), '원터치텐트');
+  assert.equal(cleanName('중흥1동행정복지센터(패밀리 텐트)'), '패밀리 텐트');
+  assert.equal(keyOf({ rsrcNm: '줄톱(합정동 두꺼비공구함)' }), null);
+  assert.equal(keyOf({ rsrcNm: '유모차 소독기' }), null);
+  assert.equal(keyOf({ rsrcNm: '전동드릴(합정동 두꺼비공구함)' }), 'drill');
+  assert.deepEqual(areaOf('전남광주통합특별시 서구 화운로 94'), { sido: '광주', name: '서구' });
+  assert.deepEqual(areaOf('전남광주통합특별시 광양시 중마로 1'), { sido: '전남', name: '광양시' });
+  assert.deepEqual(feeOf({ freeYn: 'N', atpn: '대 여 료 : 2,000 원, 연체료 1,000원' }), { per: [2000, 2000] });
+  assert.equal(feeOf({ freeYn: 'N', atpn: '1일 대여료 : 500원' }), null);
+  assert.equal(feeOf({ freeYn: 'Y', atpn: '대여료: 2,000원' }), null);
+  assert.equal(phoneOf('담당 010-1234-5678', '서울'), null);
+  assert.equal(phoneOf('※ 문의 : 671-6336', '광주'), '062-671-6336');
+  assert.equal(phoneOf('문의 전화 : 062) 954-6222', '광주'), '062-954-6222');
+  assert.equal(hoursOf('운영기간 : 평일 9:00~18:00'), '평일 09:00~18:00');
+  assert.equal(daysOf('대여기간 : 3 일 (1회 연장)'), 3);
+});
+test('가기 전에 챙길 것은 글에 분명히 적힌 것만 옮긴다', async () => {
+  const { bringOf } = await import('../lib/eshare.mjs');
+  assert.deepEqual(bringOf('대여방법 : 신분증 지참 후 방문 ○ 보증금 : 5,000원 납부'), { id: 1, deposit: 5000 });
+  assert.deepEqual(bringOf('남구에 주민등록이 되어 있는 사람. 보증금 1만원'), { live: 1, deposit: 10000 });
+  assert.deepEqual(bringOf('이용대상 : 동작구민 또는 직장인'), { live: 1 });
+  assert.deepEqual(bringOf('대여 보증금 : 무료'), {});
+  assert.deepEqual(bringOf('드릴은 보증금 10,000원, 텐트는 보증금 5,000원'), {}, '금액이 여럿이면 비운다');
+  assert.deepEqual(bringOf('신분증은 필요 없습니다. 시민 누구나 문의'), {});
+});
+test('물건마다 자기 자원의 예약 번호와 대여 기간을 쓴다', () => {
+  const by = new Map(JSON.parse(fs.readFileSync(new URL('../data/rental/eshare.json', import.meta.url))).rows.map((r) => [r.no, r]));
+  let n = 0;
+  for (const p of JSON.parse(fs.readFileSync(new URL('../data/app/places.json', import.meta.url)))) {
+    if (p.lat != null) assert.ok(p.lat > 33 && p.lat < 39 && p.lon > 124 && p.lon < 132, p.name);
+    for (const [k, s] of Object.entries(p.items)) if (s.web) { n++; assert.equal(by.get(s.web)?.item, k, p.name + ' ' + k); }
+  }
+  assert.ok(n > 300);
+});
+
+test('공구 세트 풀어 보기: 낱개 공구 이름과 답에서 센 공구', async () => {
+  const { partOf, partsSaid } = await import('../lib/parts.mjs');
+  assert.equal(partOf('빠루망치'), 'hammer');
+  assert.equal(partOf('고무망치'), null);
+  assert.equal(partOf('롱노우즈플라이어'), 'pliers');
+  assert.equal(partOf('전동드라이버'), 'power-driver');
+  assert.equal(partOf('정밀드라이버세트'), 'screwdriver');
+  assert.equal(partOf('전기톱'), null);
+  assert.equal(partOf('공구세트'), null);
+  const said = partsSaid([{ text: '기본 구성품인 망치, 드라이버, 줄자가 들어 있는지 확인하세요.\n전동 드라이버는 따로 보세요.', model: 'a', slug: 'q' }, { text: '데스크톱 옆에 둘 줄자', model: 'b', slug: 'q' }]);
+  assert.deepEqual(said.parts.map((p) => [p.key, p.answers]), [['tape', 2], ['screwdriver', 1], ['hammer', 1], ['power-driver', 1]]);
+  assert.equal(said.quote.text, '기본 구성품인 망치, 드라이버, 줄자가 들어 있는지 확인하세요.');
+  // 낱개 공구는 공유누리 자료에 있는 번호만 가리킨다
+  const nos = new Set(JSON.parse(fs.readFileSync(new URL('../data/rental/eshare.json', import.meta.url))).rows.filter((r) => r.part).map((r) => r.no));
+  for (const p of JSON.parse(fs.readFileSync(new URL('../data/app/places.json', import.meta.url)))) for (const no of Object.values(p.items['tool-set']?.parts ?? {})) assert.ok(no === '' || nos.has(no), no);
 });

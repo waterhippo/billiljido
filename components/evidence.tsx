@@ -22,7 +22,7 @@ export function Evidence({ data, week, region, favor, onFavor }: { data: PlanIte
     <div className="evidence">
       {named.length > 0 ? <><h4>AI가 말한 이름, 대여 목록에도 있어요</h4>
         <div className="folds">{named.slice(0, 6).map((p, i) => (
-          <details key={p.name} open={i === 0}>
+          <details key={`${p.name} ${i}`} open={i === 0}>
             <summary><b>{p.name} <small>답 {p.answers}개</small></b><span>{LEVEL_TEXT[p.level]}</span></summary>
             {p.why && <Speech model={p.why.model}>{p.why.text}</Speech>}
             <Found product={p} region={region} />
@@ -38,7 +38,7 @@ export function Evidence({ data, week, region, favor, onFavor }: { data: PlanIte
         <Speech model={t.why!.model}><strong>{t.name}</strong>{t.why!.text}</Speech><Found product={t} region={region} /></div>)}
       {data.price && <><h4>사면 얼마쯤 할까요?</h4><PriceStrip price={data.price} /></>}
       {data.absent.length > 0 && <details className="folds plain"><summary><b>대여 목록에 없는 추천 제품</b></summary>
-        {data.absent.map((a) => <div key={a.slug}><h4>{a.name}</h4><Speech model={a.why!.model}>{a.why!.text} <a href={shopUrl(a.name)} target="_blank" rel="noreferrer">지금 가격 보기</a></Speech></div>)}</details>}
+        {data.absent.map((a) => <div key={a.name}><h4>{a.name}</h4><Speech model={a.why!.model}>{a.why!.text} <a href={shopUrl(a.name)} target="_blank" rel="noreferrer">지금 가격 보기</a></Speech></div>)}</details>}
       {data.mentions.map((m) => <div key={m.model}><h4>빌리는 방법을 말한 답도 있어요</h4><Speech model={m.model}>{m.quote} <a href={questionUrl(m.slug)} target="_blank" rel="noreferrer">전체 답 보기</a></Speech></div>)}
       <h4>AI에게 이렇게 물었어요</h4>
       <ul className="asked">{data.questions.map((q) => <li key={q.slug}><a href={questionUrl(q.slug)} target="_blank" rel="noreferrer">{q.text}</a></li>)}</ul>

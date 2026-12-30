@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
+import eshare from '@/data/rental/eshare.json';
 import sources from '@/data/rental/sources.json';
 import { aiItems } from '@/lib/ai';
-import { PLACES, REGIONS, dateText, findItem, placesFor, sourceUrl, weekText } from '@/lib/data';
+import { ESHARE_URL, PLACES, REGIONS, dateText, findItem, placesFor, sourceUrl, weekText } from '@/lib/data';
 import { getWeek } from '@/lib/genrank';
 import { HOME_URL } from '@/lib/links';
 import { breakEven } from '@/lib/recommend.mjs';
@@ -21,7 +22,7 @@ const Lane = ({ href, name, children, to }: { href: string; name: string; childr
 export async function Guide() {
   const w = await getWeek();
   const used = new Set(PLACES.map((p) => p.src));
-  const list = sources.filter((s) => used.has(s.id));
+  const list = sources.filter((s) => used.has(s.id)), files = PLACES.filter((p) => p.src !== 'eshare').length;
   // 실제 값으로 보여 주는 계산 예시: 요금을 받는 첫 번째 전동드릴 대여처
   const item = findItem('drill')!, price = aiItems(w)[item.key].price?.median ?? null;
   const shop = placesFor(item.key).find((p) => (p.items[item.key].fee?.per?.[1] ?? 0) > 0), fee = shop?.items[item.key].fee ?? null;
@@ -29,13 +30,17 @@ export async function Guide() {
   return (
     <div className="about">
       <h1>이 정보는 어디서 왔나요?</h1>
-      <p>공개된 자료 세 가지를 정리해서 한 화면에 보여&nbsp;드려요.</p>
+      <p>공개된 자료 네 가지를 정리해서 한 화면에 보여&nbsp;드려요.</p>
 
       <ol className="flow">
-        <Lane href="https://www.data.go.kr" name="공공데이터포털" to={<><span>빌리면</span><b>{PLACES.length}곳</b></>}>
+        <Lane href="https://www.data.go.kr" name="공공데이터포털" to={<><span>빌리면</span><b>{files}곳</b></>}>
           <p>공공기관이 올린 파일 {list.length}개를 모았어요.</p>
           <p>물건, 요금, 전화번호를 지역별로 정리해요.</p>
           <p>{dateText('2026-12-26')}에 받은 자료예요.</p></Lane>
+        <Lane href={ESHARE_URL} name="공유누리" to={<><span>빌리면</span><b>{PLACES.length - files}곳 더</b></>}>
+          <p>올라온 물건 {eshare.total.toLocaleString('ko-KR')}개에서 우리가 다루는 물건 {eshare.rows.length.toLocaleString('ko-KR')}개를 골랐어요.</p>
+          <p>물건 사진과 원문은 공유누리로 이어 드려요.</p>
+          <p>{dateText(eshare.day)}에 받은 자료예요.</p></Lane>
         <Lane href={HOME_URL} name="GenRank.com" to={<><span>사면</span><b>{price ? won(price) : '제품 보기'}</b></>}>
           <p>AI 서비스 {w.panel}곳의 답 {w.answers}개를 살펴봐요.</p>
           <p>가격과 제품, 고르는 방법을 찾아요.</p>
@@ -87,7 +92,7 @@ export async function Guide() {
 
       <section><h2>이용하기 전에 알아 두세요</h2>
         <ul className="facts">
-          <li><b>가기 전에 전화하세요.</b> 지금 물건이 남아 있는지는 알 수&nbsp;없고, 주민에게만 빌려주는 곳도 있어요.</li>
+          <li><b>가기 전에 전화하세요.</b> 지금 물건이 남아 있는지는 여기서 알 수&nbsp;없어요. 주민에게만 빌려주는 곳도 있어요.</li>
           <li><b>가격은 바뀔 수&nbsp;있어요.</b> AI가 답한 때의 가격이니 사기&nbsp;전에 확인하세요.</li>
           <li><b>제품 순서는 품질 순위가&nbsp;아니에요.</b> 최근 4주 동안 AI 답에 자주 나온 것부터 보여&nbsp;드려요. 쇼핑 링크로 돈을 받지&nbsp;않아요.</li>
           <li><b>‘무료만’은 확실한 곳만 보여&nbsp;드려요.</b> 요금을 받는 물건이 섞였거나 요금을 알 수&nbsp;없는 곳은 빠져요.</li>

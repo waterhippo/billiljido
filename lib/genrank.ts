@@ -12,15 +12,17 @@ export type Tip = { title: string; text: string; model: string; slug: string };
 export type ItemWeek = {
   questions: { slug: string; text: string }[]; answers: number;
   mentions: { slug: string; model: string; quote: string }[]; price: { median: number; count: number; low: number; high: number; list: number[] } | null; tips: Tip[]; named: Named[]; brands: Named[]; picks: Pick[];
+  /** 공구 세트만: 답이 세트에 든 공구로 말한 이름과 그 답의 수, 공구를 가장 많이 늘어놓은 문장 */
+  parts?: { parts: { key: string; answers: number }[]; quote: { text: string; model: string; slug: string } | null };
 };
-/** 상황의 말을 여는 질문. week는 이 질문을 잰 주 */
-export type Lead = { slug: string; text: string; week: string; answers: number; said: number; say: string; quotes: { model: string; text: string }[] };
+/** 상황의 말을 여는 질문. week는 이 질문을 잰 주, scope는 여러 질문의 답을 함께 셌을 때 그 범위 */
+export type Lead = { slug: string; text: string; week: string; answers: number; said: number; say: string; scope?: string; quotes: { model: string; text: string }[] };
 export type Week = { week: string; panel: number; answers: number; mentions: number; items: Record<string, ItemWeek>; leads: Record<string, Lead> };
 
 // 주 확인은 6시간에 한 번, 한 주치 수치는 주마다 한 번만 요청한다.
 const currentWeek = unstable_cache(() => latestWeek(process.env.GENRANK_API_KEY!), ['genrank-latest-week'], { revalidate: 21600 });
 const weekData = (week: string) =>
-  unstable_cache(() => fetchWeek(process.env.GENRANK_API_KEY!, week) as Promise<Week>, ['genrank-week-v9', week], { revalidate: false })();
+  unstable_cache(() => fetchWeek(process.env.GENRANK_API_KEY!, week) as Promise<Week>, ['genrank-week-v10', week], { revalidate: false })();
 
 type Result = Week & { stale: boolean };
 const saved = snapshot as Week;
