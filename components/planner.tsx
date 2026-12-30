@@ -131,7 +131,7 @@ export function Planner({ topic, items, start, week, stale, lead: main, leads = 
               <Pick label={`${name(i.key)} 어떻게 할지`} options={spot ? CHOICES : LOST} value={now} onPick={(v) => save({ choice: { ...plan.choice, [i.key]: v } })} />
               {now !== 'skip' && i.parts && <Parts data={i.parts} answers={i.answers} first={spot} places={here} region={fullName(region)} shown={lead.quotes.map((q) => q.text)} week={week} />}
               {now !== 'skip' && <details className="folds plain"><summary><b>AI가 말한 {name(i.key)} 보기</b></summary>
-                <Evidence data={i} week={week} region={region.key} favor={plan.favor[i.key]} onFavor={(x) => { const { [i.key]: old, ...rest } = plan.favor; save({ favor: old === x ? rest : { ...rest, [i.key]: x }, combo: null }); }} /></details>}
+                <Evidence data={i} week={week} region={region.key} favor={plan.favor[i.key]} spot={combo?.assign[i.key]} onFavor={(x) => { const { [i.key]: old, ...rest } = plan.favor; save({ favor: old === x ? rest : { ...rest, [i.key]: x }, combo: null }); }} /></details>}
             </li>
           );
         })}</ul>

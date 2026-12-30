@@ -16,10 +16,21 @@ function Found({ product, region }: { product: Product; region?: string }) {
 }
 
 /** 한 물건의 근거: 답에 나온 제품과 등록된 이름, 가격, 고르는 기준, 물어본 질문 */
-export function Evidence({ data, week, region, favor, onFavor }: { data: PlanItem; week: string; region?: string; favor?: string; onFavor?: (name: string) => void }) {
+/** 눌러 둔 제품이 추천에 어떻게 반영됐는지 한 줄로 알린다. spot은 지금 이 물건을 빌리라고 추천한 곳 */
+function Favored({ product, spot }: { product: Product; spot?: string }) {
+  const place = spot ? findPlace(spot) : null;
+  if (!place) return <p className="muted favored" role="status">눌러 뒀지만 지금 추천한 곳에는 이 물건이 없어요. 아래에서 다른 곳을 골라&nbsp;보세요.</p>;
+  return <p className="muted favored" role="status">{product.hits.some((h) => h.place === spot)
+    ? <>이 제품이 있는 곳을 먼저 골랐어요. 지금 추천: <b>{place.name}</b></>
+    : <>눌러 뒀지만 추천은 바뀌지 않았어요. 지금 추천: <b>{place.name}</b> (이 제품은 없어요)</>}</p>;
+}
+
+export function Evidence({ data, week, region, favor, spot, onFavor }: { data: PlanItem; week: string; region?: string; favor?: string; spot?: string; onFavor?: (name: string) => void }) {
   const item = findItem(data.key)!, named = data.products.filter((p) => p.level !== 'tip'), tips = data.products.filter((p) => p.level === 'tip');
   // 브랜드만 같은 것은 세지 않는다. 이름이 같거나 다른 버전인 것만 찾았다고 적는다
   const same = named.filter((p) => p.level === 'name' || p.level === 'version'), here = region ? same.filter((p) => p.hits.some((h) => findPlace(h.place)!.regions.includes(region))).length : 0;
+  /** 고른 지역에 이 제품을 가진 곳이 있어야 "먼저"가 뜻이 있다 */
+  const lent = (p: Product) => !region || p.hits.some((h) => findPlace(h.place)!.regions.includes(region));
   return (
     <div className="evidence">
       {named.length > 0 ? <><h4>AI가 말한 이름, 대여 목록에도 있어요</h4>
@@ -30,8 +41,10 @@ export function Evidence({ data, week, region, favor, onFavor }: { data: PlanIte
             {p.why && <Speech model={p.why.model}>{p.why.text}</Speech>}
             <Found product={p} region={region} />
             {p.level === 'brand' && <p className="muted">같은 브랜드이지만, AI가 말한 바로 그 제품인지는 알 수&nbsp;없어요.</p>}
+            {onFavor && !lent(p) && <p className="muted">{fullName(findRegion(region!)!)}에는 이 제품을 빌려주는 곳이 없어요.</p>}
+            {onFavor && lent(p) && favor === p.name && <Favored product={p} spot={spot} />}
             <div className="ds-actions">
-              {onFavor && <button type="button" className="toggle ds-key" aria-pressed={favor === p.name} onClick={() => onFavor(p.name)}>이 제품 있는 곳 먼저</button>}
+              {onFavor && lent(p) && <button type="button" className="toggle ds-key" aria-pressed={favor === p.name} onClick={() => onFavor(p.name)}>{favor === p.name ? '먼저 보기 풀기' : '이 제품 있는 곳 먼저'}</button>}
               {p.slug && <a className="Button_btn Button_md Button_outline" href={entityUrl(p.slug)} target="_blank" rel="noreferrer">GenRank.com 보기</a>}
             </div>
           </details>

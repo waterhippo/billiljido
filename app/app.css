@@ -270,6 +270,7 @@ html:has(.guide-sheet){overflow:hidden}html:has(.guide-sheet) .top{position:stic
 .feed .status{gap:0;height:var(--status);margin-top:var(--ds-space-2);padding:0 calc(var(--gap) - var(--ds-space-3)) 6px;box-shadow:none;scroll-padding-inline:24px}
 .feed .where{margin-top:var(--ds-space-3)}.feed .toggle{flex:none}
 /* 지역 고르기 단추와 시트, 순서 메뉴. 기기의 고르기 창 대신 쓴다 */
+.evidence .favored{margin-top:var(--ds-space-3);padding:10px 12px;border-radius:12px;background:var(--tint);color:var(--ds-fg-default)}.evidence .favored b{color:var(--ds-fg-brand)}
 .region-btn{flex:1;min-width:0;display:flex;align-items:center;gap:6px;height:44px;padding-inline:14px;border-radius:var(--ds-radius-md);font:inherit;font-size:15px;text-align:left}.region-btn span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.region-btn svg{flex:none;color:var(--ds-fg-muted)}.region-btn svg:first-child{color:var(--ds-fg-brand)}
 .region-chev{transition:rotate var(--ds-motion-duration-normal) var(--ds-motion-easing-standard)}
 .pick-sheet .sheet-list{height:auto;max-height:56dvh}.pick-sheet .sheet-list p{margin-bottom:var(--ds-space-3)}.pick-sheet .sheet-list button{min-height:48px}

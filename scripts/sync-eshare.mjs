@@ -1,18 +1,22 @@
 // 공유누리(eshare.go.kr) 물품 API → data/rental/eshare.json. 키는 .env.local의 ESHARE_API_KEY에서만 읽고 적지 않는다.
+// ESHARE_RELAY_URL과 ESHARE_RELAY_KEY가 있으면 공유누리를 직접 부르지 않고 서울에서 도는 중계 경로(app/api/eshare)를 거친다. GitHub Actions가 이렇게 받는다.
 // 쓰는 법: npm run eshare && npm run places. 전체 목록 약 165번 + 상세 약 200번을 부른다(하루 한도 1,000번, 5,000번).
 import fs from 'node:fs';
 import { areaOf, bringOf, cleanName, daysOf, feeOf, hoursOf, keyOf, phoneOf, placeNameOf, toolOf } from '../lib/eshare.mjs';
 import { partOf } from '../lib/parts.mjs';
 import { itemOf } from '../lib/items.mjs';
 if (!process.env.ESHARE_API_KEY && fs.existsSync('.env.local')) process.loadEnvFile('.env.local');
+const relay = process.env.ESHARE_RELAY_URL?.trim(), relayKey = process.env.ESHARE_RELAY_KEY?.trim();
 const key = process.env.ESHARE_API_KEY?.trim();
-if (!key) throw new Error('ESHARE_API_KEY가 없어요');
+if (relay ? !relayKey : !key) throw new Error(relay ? 'ESHARE_RELAY_KEY가 없어요' : 'ESHARE_API_KEY가 없어요');
 const OLDEST = '2024'; // 이보다 오래 손대지 않은 글은 넣지 않는다
 
 async function call(path, body) {
   for (let i = 0; ; i++) {
     try {
-      const r = await fetch(`https://www.eshare.go.kr/eshare-openapi/rsrc/${path}/${encodeURIComponent(key)}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(40000) });
+      const r = relay
+        ? await fetch(relay, { method: 'POST', headers: { 'content-type': 'application/json', 'x-relay-key': relayKey }, body: JSON.stringify({ path, body }), signal: AbortSignal.timeout(60000) })
+        : await fetch(`https://www.eshare.go.kr/eshare-openapi/rsrc/${path}/${encodeURIComponent(key)}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(40000) });
       const j = await r.json();
       if (j.resultCode !== 'OK') throw new Error(`${r.status} ${j.resultCode}`);
       return j;
