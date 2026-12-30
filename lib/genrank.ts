@@ -6,12 +6,12 @@ import { fetchWeek, latestWeek, missingItems } from './genrank-core.mjs';
 /** 답에 나온 이름, 그 답의 개수, 설명한 줄 */
 export type Named = { name: string; slug: string | null; answers: number; why: Why | null };
 export type Why = { text: string; price: string | null; model: string; slug: string };
-/** 이번 주 답에 나온 제품. 최근 4주 동안 많이 나온 순서로 온다 */
-export type Pick = { name: string; slug: string; why: Why | null };
+/** 이번 주 답에 나온 제품. 최근 4주 동안 많이 나온 순서로 온다. month: 최근 4주 답에 나온 횟수, now: 이번 주에 그 이름이 나온 답의 수 */
+export type Pick = { name: string; slug: string; why: Why | null; month?: number; now?: number };
 export type Tip = { title: string; text: string; model: string; slug: string };
 export type ItemWeek = {
   questions: { slug: string; text: string }[]; answers: number;
-  mentions: { slug: string; model: string; quote: string }[]; price: { median: number; count: number; low: number; high: number; list: number[] } | null; tips: Tip[]; named: Named[]; brands: Named[]; picks: Pick[];
+  mentions: { slug: string; model: string; quote: string }[]; price: { median: number; count: number; /** 그 가격들이 적힌 답의 수 */ from?: number; low: number; high: number; list: number[] } | null; tips: Tip[]; named: Named[]; brands: Named[]; picks: Pick[];
   /** 공구 세트만: 답이 세트에 든 공구로 말한 이름과 그 답의 수, 공구를 가장 많이 늘어놓은 문장 */
   parts?: { parts: { key: string; answers: number }[]; quote: { text: string; model: string; slug: string } | null };
 };

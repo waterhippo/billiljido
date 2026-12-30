@@ -24,6 +24,10 @@ test('브랜드 이름은 빌리라는 말로 세지 않는다', () => {
 test('가격은 원 단위로 적힌 것만 센다', () => {
   assert.deepEqual(exactPrices('119,000원, 10만 원대, 배송비 3,000원, 1,050,000원'), [119000, 1050000]);
   assert.deepEqual(bandPrices('4만 원대, 23만원대, 20~30만 원대, 5만 원 이하 (예: 5만 원대, 10만 원대)'), [40000, 230000]);
+  assert.deepEqual(exactPrices('코스트코 판매가가 37만 9,900원이고, 다른 곳은 1만 6,900원'), [379900, 16900], '만 단위와 나눠 적은 값');
+  assert.deepEqual(exactPrices('1,000원~5,000원대의 저렴한 가격\n- 12,900원'), [12900], '범위의 끝은 세지 않고 목록 표시는 범위가 아니다');
+  assert.deepEqual(exactPrices('정가 119,630원, 할인가 62,470원\n최저가는 119,000원입니다(최저가 119,000원)'), [62470, 119000], '정가와 같은 줄의 같은 값');
+  assert.deepEqual(bandPrices('예산을 알려주시면 10만 원대 / 20만 원대로 좁혀드릴게요. 이 제품은 7만 원대입니다.'), [70000], '예산을 말하는 문장');
   assert.equal(median([3, 1, 2]), 2);
   assert.equal(median([1, 2]), 2);
   assert.equal(median([]), null);
@@ -72,6 +76,7 @@ test('살 제품은 이번 주에 나온 것만 4주 횟수 순으로', () => {
     cells_4w: { cells: [['가', 1], ['나', 3], ['다', 2], ['당근', 4]].map(([entity_id, mentions]) => ({ entity_id, model_id: 'm', trials: 4, mentions })) },
     responses: [{ status: 'ok', week_start: 'w', model_id: 'm', response_text: 'x', entities: ['가', '나', '당근'].map(e) }] };
   assert.deepEqual(picksOf([r], 'w').map((x) => x.name), ['나', '가']);
+  assert.deepEqual(picksOf([r], 'w').map((x) => [x.month, x.now]), [[3, 1], [1, 1]], '4주 동안 나온 횟수와 이번 주 답의 수');
 });
 test('추천은 아끼는 돈과 빌릴 곳의 수로 정한다', async () => {
   const { recommend, breakEven } = await import('../lib/recommend.mjs');

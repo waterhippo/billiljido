@@ -15,6 +15,8 @@ export type PlanItem = {
   /** 답에는 나왔지만 대여 목록에는 없는 이름 */
   absent: { name: string; slug: string; answers: number; why: Why | null }[];
   price: ItemWeek['price'];
+  /** 최근 4주 AI 답에 나온 횟수. GenRank 주소 이름(slug)마다 */
+  month: Record<string, number>;
   /** 공구 세트만: 답이 세트에 든 공구로 말한 이름 */
   parts?: ItemWeek['parts'];
 };
@@ -48,7 +50,7 @@ export const productsOf = (key: string, d: ItemWeek) => matchesOf(key, d, PLACES
 export function planItem(key: string, w: Week): PlanItem {
   const d = w.items[key], products = productsOf(key, d), hit = new Set(products.map((p) => p.name));
   return {
-    key, answers: d.answers, named: d.named.length, questions: d.questions, products, tips: d.tips, price: d.price, ...(d.parts?.parts.length && { parts: d.parts }),
+    key, answers: d.answers, named: d.named.length, questions: d.questions, products, month: Object.fromEntries(d.picks.flatMap((p) => (p.month != null ? [[p.slug, p.month]] : []))), tips: d.tips, price: d.price, ...(d.parts?.parts.length && { parts: d.parts }),
     mentions: d.mentions.map((m) => ({ ...m, quote: cut(m.quote) })),
     absent: d.named.filter((n) => n.why && !hit.has(n.name)).slice(0, 3).map((n) => ({ ...n, slug: n.slug! })),
   };

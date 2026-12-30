@@ -104,7 +104,7 @@ export async function Guide() {
             <ul className="lines">{list.map((s) => <li key={s.id}><a href={sourceUrl(s.id)} target="_blank" rel="noreferrer">{s.name.replaceAll('_', ' ')}</a> <span className="muted">{s.mod} 수정, {s.lic}</span></li>)}</ul></details>
           <details><summary><b>AI 답에서 정보를 찾는 방법</b></summary>
             <p>‘대여’, ‘렌탈’, ‘빌리다’가 들어간 문장을 찾아요. “빌리브나인”처럼 이름에 들어간 글자는 빼요. 이번에는 답 {w.answers}개 중 {w.mentions}개가 빌리는 방법을 말했어요.</p>
-            <p>가격은 “119,000원”처럼 정확히 적힌 것을 쓰고, 5개가 안 되면 “4만 원대”처럼 적힌 것도 더해요. 그래도 모자라면 보여&nbsp;드리지&nbsp;않아요.</p>
+            <p>가격은 “119,000원”처럼 정확히 적힌 것을 쓰고, 5개가 안 되면 “4만 원대”처럼 적힌 것도 더해요. 그래도 모자라면 보여&nbsp;드리지&nbsp;않아요. “37만 9,900원”은 379,900원으로 읽고, “1,000원~5,000원”의 뒤쪽 값과 정가, 예산을 되묻는 문장은 세지&nbsp;않아요. 가격이 답 몇 개에서 나왔는지도 함께 적어요.</p>
             <p>제품은 이번 주 답에 나온 것만 보여&nbsp;드려요. 추천 이유와 가격은 그 제품을 설명한 문장에서 가져오고, 없으면 비워&nbsp;둬요.</p></details>
           <details><summary><b>지도 이름표의 위치</b></summary>
             <p>이름표는 지역 가운데에 놓은 것이라 빌리는 곳의 정확한 위치가 아니에요. 가는 길은 ‘길 찾기’로 네이버 지도에서 확인하세요.</p></details>

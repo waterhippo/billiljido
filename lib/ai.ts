@@ -4,7 +4,7 @@ import { cut } from './ai-text';
 import { productsOf } from './plan';
 
 export type AiItem = {
-  price: { median: number; count: number; low: number; high: number; list: number[] } | null; tips: Tip[];
+  price: { median: number; count: number; from?: number; low: number; high: number; list: number[] } | null; tips: Tip[];
   mentions: { slug: string; model: string; quote: string }[];
   questions: { slug: string; text: string }[];
   picks: Pick[];

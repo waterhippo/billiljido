@@ -26,7 +26,7 @@ export function Evidence({ data, week, region, favor, onFavor }: { data: PlanIte
         {same.length > 0 && <p className="muted">AI 답 {data.answers}개에 나온 이름 {data.named}개 중 <b>{same.length}개</b>를 대여 목록에서 찾았어요.{here > 0 && ` ${fullName(findRegion(region!)!)}에는 ${here}개가 있어요.`}</p>}
         <div className="folds">{named.slice(0, 6).map((p, i) => (
           <details key={`${p.name} ${i}`} open={i === 0}>
-            <summary><b>{p.name} <small>답 {p.answers}개</small></b><span>{LEVEL_TEXT[p.level]}</span></summary>
+            <summary><b>{p.name} <small>답 {p.answers}개{p.slug && data.month[p.slug] != null && `, 최근 4주 ${data.month[p.slug]}번`}</small></b><span>{LEVEL_TEXT[p.level]}</span></summary>
             {p.why && <Speech model={p.why.model}>{p.why.text}</Speech>}
             <Found product={p} region={region} />
             {p.level === 'brand' && <p className="muted">같은 브랜드이지만, AI가 말한 바로 그 제품인지는 알 수&nbsp;없어요.</p>}

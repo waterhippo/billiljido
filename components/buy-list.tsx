@@ -25,6 +25,7 @@ export function BuyList({ item, data, all, onMore }: { item: Item; data: AiItem;
             <details key={p.slug} name="pick" hidden={i >= limit}>
               <summary><b>{p.name}</b><span>{p.why?.price ?? (rent && '빌릴 수\u00a0있어요')}</span></summary>
               {p.why && <Speech model={p.why.model}>{p.why.text}</Speech>}
+              {p.month != null && <p className="muted">최근 4주 AI 답에 {p.month}번 나왔고, 이번 주에는 답 {p.now}개에 나왔어요.</p>}
               {rent && <p>사기&nbsp;전에 빌려서 써 보세요. {rent.where}에서 빌릴 수&nbsp;있어요.</p>}
               <div className="ds-actions"><a className="Button_btn Button_md Button_primary" href={shopUrl(p.name)} target="_blank" rel="noreferrer">지금 가격 보기</a>
                 <a className="Button_btn Button_md Button_outline" href={entityUrl(p.slug)} target="_blank" rel="noreferrer">GenRank.com 보기</a></div>

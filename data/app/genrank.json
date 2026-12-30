@@ -22,7 +22,9 @@
       "price": null,
       "model": "Claude Haiku 5.5",
       "slug": "sports-camping-best-general"
-     }
+     },
+     "month": 20,
+     "now": 3
     },
     {
      "name": "스노우피크",
@@ -32,7 +34,9 @@
       "price": null,
       "model": "Gemini 3.5 Flash-Lite",
       "slug": "sports-camping-best-general"
-     }
+     },
+     "month": 19,
+     "now": 3
     },
     {
      "name": "네이처하이크",
@@ -42,7 +46,9 @@
       "price": null,
       "model": "Gemini 3.5 Flash-Lite",
       "slug": "sports-camping-best-general"
-     }
+     },
+     "month": 16,
+     "now": 3
     },
     {
      "name": "노스피크",
@@ -52,12 +58,16 @@
       "price": null,
       "model": "GPT-6 Luna",
       "slug": "sports-camping-best-general"
-     }
+     },
+     "month": 11,
+     "now": 4
     },
     {
      "name": "Hilleberg",
      "slug": "hilleberg-2",
-     "why": null
+     "why": null,
+     "month": 10,
+     "now": 4
     },
     {
      "name": "미니멀웍스",
@@ -67,17 +77,23 @@
       "price": null,
       "model": "Claude Haiku 5.5",
       "slug": "sports-camping-best-general"
-     }
+     },
+     "month": 9,
+     "now": 2
     },
     {
      "name": "스노우라인",
      "slug": "스노우라인",
-     "why": null
+     "why": null,
+     "month": 9,
+     "now": 1
     },
     {
      "name": "콜맨",
      "slug": "콜맨",
-     "why": null
+     "why": null,
+     "month": 6,
+     "now": 2
     },
     {
      "name": "헬스포츠",
@@ -87,12 +103,16 @@
       "price": null,
       "model": "Google AI Overviews",
       "slug": "sports-camping-best-general"
-     }
+     },
+     "month": 6,
+     "now": 1
     },
     {
      "name": "쿠디",
      "slug": "쿠디",
-     "why": null
+     "why": null,
+     "month": 6,
+     "now": 1
     }
    ],
    "price": null,
@@ -343,57 +363,78 @@
       "price": "12만 원대",
       "model": "Claude Haiku 5.5",
       "slug": "sports-camping-best-general-2"
-     }
+     },
+     "month": 12,
+     "now": 3
     },
     {
      "name": "로티캠프 MC-111",
      "slug": "로티캠프-mc-111",
-     "why": null
+     "why": null,
+     "month": 5,
+     "now": 1
     },
     {
      "name": "선셋체어",
      "slug": "선셋체어",
-     "why": null
+     "why": null,
+     "month": 5,
+     "now": 1
     },
     {
      "name": "네이처하이크 경량/접이식 체어",
      "slug": "네이처하이크-경량-접이식-체어",
-     "why": null
+     "why": null,
+     "month": 4,
+     "now": 1
     },
     {
      "name": "브리즈피크 그라운드체어",
      "slug": "브리즈피크-그라운드체어",
-     "why": null
+     "why": null,
+     "month": 4,
+     "now": 1
     },
     {
      "name": "원스위크라이프 백패킹 컴팩트 체어",
      "slug": "원스위크라이프-백패킹-컴팩트-체어",
-     "why": null
+     "why": null,
+     "month": 4,
+     "now": 1
     },
     {
      "name": "폴라리스 실렌티움",
      "slug": "폴라리스-실렌티움",
-     "why": null
+     "why": null,
+     "month": 4,
+     "now": 1
     },
     {
      "name": "헬리녹스 체어 제로 LT",
      "slug": "헬리녹스-체어-제로-lt",
-     "why": null
+     "why": null,
+     "month": 3,
+     "now": 1
     },
     {
      "name": "헬리녹스 체어원 (re)",
      "slug": "헬리녹스-체어원-re",
-     "why": null
+     "why": null,
+     "month": 3,
+     "now": 1
     },
     {
      "name": "헬리녹스 선셋체어 re",
      "slug": "헬리녹스-선셋체어-re",
-     "why": null
+     "why": null,
+     "month": 2,
+     "now": 2
     }
    ],
    "price": {
     "median": 38000,
     "count": 7,
+    "from": 2,
     "low": 29900,
     "high": 50000,
     "list": [
@@ -687,7 +728,9 @@
       "price": null,
       "model": "Claude Haiku 5.5",
       "slug": "sports-camping-best-general-3"
-     }
+     },
+     "month": 13,
+     "now": 3
     },
     {
      "name": "파세코 CAMP-27",
@@ -697,47 +740,65 @@
       "price": "35만 9천 원",
       "model": "GPT-6 Luna",
       "slug": "sports-camping-best-general-3"
-     }
+     },
+     "month": 10,
+     "now": 3
     },
     {
      "name": "토요토미 옴니230",
      "slug": "토요토미-옴니230",
-     "why": null
+     "why": null,
+     "month": 7,
+     "now": 2
     },
     {
      "name": "코베아 큐빅 히터",
      "slug": "코베아-큐빅-히터",
-     "why": null
+     "why": null,
+     "month": 6,
+     "now": 2
     },
     {
      "name": "신일 팬히터 SFH-1200",
      "slug": "신일-팬히터-sfh-1200",
-     "why": null
+     "why": null,
+     "month": 6,
+     "now": 1
     },
     {
      "name": "신일 SFH-1200IR",
      "slug": "신일-sfh-1200ir",
-     "why": null
+     "why": null,
+     "month": 5,
+     "now": 2
     },
     {
      "name": "KS-67H",
      "slug": "ks-67h",
-     "why": null
+     "why": null,
+     "month": 4,
+     "now": 2
     },
     {
      "name": "신일 부탄 가스난로 경량 미니 히터",
      "slug": "신일-부탄-가스난로-경량-미니-히터",
-     "why": null
+     "why": null,
+     "month": 4,
+     "now": 1
     },
     {
      "name": "알파카 TS-88S",
      "slug": "알파카-ts-88s",
-     "why": null
+     "why": null,
+     "month": 4,
+     "now": 1
     },
     {
      "name": "신일 SFH-C304DMA",
      "slug": "신일-sfh-c304dma",
-     "why": null
+     "why": null,
+     "month": 3,
+     "now": 1
     }
    ],
    "price": null,
@@ -959,17 +1020,23 @@
       "price": "2만 원대",
       "model": "Claude Haiku 5.5",
       "slug": "home-grills-best-charcoal-grill-2"
-     }
+     },
+     "month": 9,
+     "now": 2
     },
     {
      "name": "카고컨테이너 화로대",
      "slug": "카고컨테이너-화로대",
-     "why": null
+     "why": null,
+     "month": 6,
+     "now": 3
     },
     {
      "name": "카밀라이트 육각 화로대",
      "slug": "카밀라이트-육각-화로대",
-     "why": null
+     "why": null,
+     "month": 5,
+     "now": 1
     },
     {
      "name": "노마드레스트 접이식 화목난로형",
@@ -979,42 +1046,57 @@
       "price": "3만 원대",
       "model": "Claude Haiku 5.5",
       "slug": "home-grills-best-charcoal-grill-2"
-     }
+     },
+     "month": 4,
+     "now": 1
     },
     {
      "name": "밥캠핑 엑스그릴 접이식",
      "slug": "밥캠핑-엑스그릴-접이식",
-     "why": null
+     "why": null,
+     "month": 4,
+     "now": 1
     },
     {
      "name": "벤딕트 파이로엑스",
      "slug": "벤딕트-파이로엑스",
-     "why": null
+     "why": null,
+     "month": 4,
+     "now": 1
     },
     {
      "name": "온키친 블랙 대형",
      "slug": "온키친-블랙-대형",
-     "why": null
+     "why": null,
+     "month": 4,
+     "now": 1
     },
     {
      "name": "온키친 블랙 소형",
      "slug": "온키친-블랙-소형",
-     "why": null
+     "why": null,
+     "month": 4,
+     "now": 1
     },
     {
      "name": "유니프레임 파이어그릴",
      "slug": "유니프레임-파이어그릴",
-     "why": null
+     "why": null,
+     "month": 3,
+     "now": 1
     },
     {
      "name": "캠핑투게더 카시오페아 L",
      "slug": "캠핑투게더-카시오페아-l",
-     "why": null
+     "why": null,
+     "month": 3,
+     "now": 1
     }
    ],
    "price": {
     "median": 96850,
     "count": 14,
+    "from": 2,
     "low": 31900,
     "high": 129000,
     "list": [
@@ -1344,7 +1426,9 @@
       "price": null,
       "model": "Claude Haiku 5.5",
       "slug": "home-tools-best-cordless-drill"
-     }
+     },
+     "month": 7,
+     "now": 1
     },
     {
      "name": "나리온 무선 드라이버 가정용 12V 전동드릴 기본세트",
@@ -1354,7 +1438,9 @@
       "price": null,
       "model": "Naver AI Tab",
       "slug": "home-tools-best-cordless-drill"
-     }
+     },
+     "month": 4,
+     "now": 1
     },
     {
      "name": "블랙앤데커 BDCDD12K",
@@ -1364,7 +1450,9 @@
       "price": "4만원대",
       "model": "Claude Haiku 5.5",
       "slug": "home-tools-best-cordless-drill"
-     }
+     },
+     "month": 3,
+     "now": 1
     },
     {
      "name": "효자 전동드릴 21V 무선 충전 해머 드라이버 가정용",
@@ -1374,17 +1462,23 @@
       "price": null,
       "model": "Naver AI Tab",
       "slug": "home-tools-best-cordless-drill"
-     }
+     },
+     "month": 3,
+     "now": 1
     },
     {
      "name": "나리온 21V 해머 드라이버",
      "slug": "나리온-21v-해머-드라이버",
-     "why": null
+     "why": null,
+     "month": 3,
+     "now": 1
     },
     {
      "name": "스탠리 SBD716D1K",
      "slug": "스탠리-sbd716d1k",
-     "why": null
+     "why": null,
+     "month": 3,
+     "now": 1
     },
     {
      "name": "듀플렉스 DP-120CD",
@@ -1394,7 +1488,9 @@
       "price": null,
       "model": "Claude Haiku 5.5",
       "slug": "home-tools-best-cordless-drill"
-     }
+     },
+     "month": 2,
+     "now": 1
     },
     {
      "name": "스위스밀리터리 SM-1200M",
@@ -1404,22 +1500,29 @@
       "price": null,
       "model": "Claude Haiku 5.5",
       "slug": "home-tools-best-cordless-drill"
-     }
+     },
+     "month": 2,
+     "now": 1
     },
     {
      "name": "디월트 20V 해머 드릴 DCD709N",
      "slug": "디월트-20v-해머-드릴-dcd709n",
-     "why": null
+     "why": null,
+     "month": 2,
+     "now": 1
     },
     {
      "name": "마끼다 18V 충전 경량 해머드릴 베이직 2.0 1팩 세트",
      "slug": "마끼다-18v-충전-경량-해머드릴-베이직-2-0-1팩-세트",
-     "why": null
+     "why": null,
+     "month": 2,
+     "now": 1
     }
    ],
    "price": {
     "median": 93500,
     "count": 8,
+    "from": 1,
     "low": 69900,
     "high": 108000,
     "list": [
@@ -1758,22 +1861,30 @@
     {
      "name": "탐사 수공구세트 취향의시작",
      "slug": "탐사-수공구세트-취향의시작",
-     "why": null
+     "why": null,
+     "month": 13,
+     "now": 3
     },
     {
      "name": "벡스톤 가정용 다용도 공구세트 GX-01A",
      "slug": "벡스톤-가정용-다용도-공구세트-gx-01a",
-     "why": null
+     "why": null,
+     "month": 5,
+     "now": 1
     },
     {
      "name": "보쉬 GO 3",
      "slug": "보쉬-go-3",
-     "why": null
+     "why": null,
+     "month": 4,
+     "now": 2
     },
     {
      "name": "켄도 86128N",
      "slug": "켄도-86128n",
-     "why": null
+     "why": null,
+     "month": 4,
+     "now": 2
     },
     {
      "name": "스마토 TS41B 공구세트",
@@ -1783,22 +1894,30 @@
       "price": "2만원대",
       "model": "Claude Haiku 5.5",
       "slug": "home-tools-transactional-hand-tools"
-     }
+     },
+     "month": 4,
+     "now": 1
     },
     {
      "name": "보쉬 가정용 108pcs 공구세트",
      "slug": "보쉬-가정용-108pcs-공구세트",
-     "why": null
+     "why": null,
+     "month": 4,
+     "now": 1
     },
     {
      "name": "토네 비트라쳇 세트 BRS20",
      "slug": "토네-비트라쳇-세트-brs20",
-     "why": null
+     "why": null,
+     "month": 4,
+     "now": 1
     },
     {
      "name": "IKEA TRIXIG 트릭시그 공구세트 15종",
      "slug": "ikea-trixig-트릭시그-공구세트-15종",
-     "why": null
+     "why": null,
+     "month": 4,
+     "now": 1
     },
     {
      "name": "이노툴즈 19종 미니 수공구세트 INNT-H19",
@@ -1808,28 +1927,34 @@
       "price": "1만 원대",
       "model": "Google AI Overviews",
       "slug": "home-tools-transactional-hand-tools"
-     }
+     },
+     "month": 3,
+     "now": 1
     },
     {
      "name": "보쉬 가정용 수공구 세트",
      "slug": "보쉬-가정용-수공구-세트",
-     "why": null
+     "why": null,
+     "month": 3,
+     "now": 1
     }
    ],
    "price": {
-    "median": 15900,
-    "count": 16,
+    "median": 16900,
+    "count": 17,
+    "from": 5,
     "low": 13000,
     "high": 19800,
     "list": [
-     6900,
      9500,
      10900,
      12900,
      13000,
      13000,
      14800,
+     14800,
      14900,
+     16900,
      16900,
      18900,
      19800,
@@ -2314,12 +2439,16 @@
     {
      "name": "XGIMI MoGo 4",
      "slug": "xgimi-mogo-4",
-     "why": null
+     "why": null,
+     "month": 28,
+     "now": 7
     },
     {
      "name": "Samsung The Freestyle 2nd Gen",
      "slug": "samsung-the-freestyle-2nd-gen",
-     "why": null
+     "why": null,
+     "month": 16,
+     "now": 4
     },
     {
      "name": "뷰소닉 홈앤빔 LX60HD",
@@ -2329,17 +2458,23 @@
       "price": "35만 원대",
       "model": "Gemini 3.5 Flash-Lite",
       "slug": "electronics-projectors-best-general"
-     }
+     },
+     "month": 10,
+     "now": 3
     },
     {
      "name": "LG Electronics CineBeam PF510QA",
      "slug": "lg-electronics-cinebeam-pf510qa",
-     "why": null
+     "why": null,
+     "month": 10,
+     "now": 2
     },
     {
      "name": "Anker Nebula Capsule 3",
      "slug": "anker-nebula-capsule-3-2",
-     "why": null
+     "why": null,
+     "month": 9,
+     "now": 3
     },
     {
      "name": "LG 시네빔 큐브 (HU710PB)",
@@ -2349,32 +2484,43 @@
       "price": null,
       "model": "Google AI Overviews",
       "slug": "portable-mini-projectors-camping-travel-ko"
-     }
+     },
+     "month": 9,
+     "now": 2
     },
     {
      "name": "XGIMI MoGo 3 Pro",
      "slug": "xgimi-mogo-3-pro",
-     "why": null
+     "why": null,
+     "month": 9,
+     "now": 1
     },
     {
      "name": "BIKASU 미니빔",
      "slug": "bikasu-미니빔",
-     "why": null
+     "why": null,
+     "month": 8,
+     "now": 3
     },
     {
      "name": "XGIMI Nova",
      "slug": "xgimi-nova",
-     "why": null
+     "why": null,
+     "month": 8,
+     "now": 1
     },
     {
      "name": "저스 미니빔",
      "slug": "저스-미니빔",
-     "why": null
+     "why": null,
+     "month": 7,
+     "now": 2
     }
    ],
    "price": {
     "median": 159000,
     "count": 7,
+    "from": 3,
     "low": 158000,
     "high": 438000,
     "list": [
@@ -2884,12 +3030,16 @@
     {
      "name": "아메리칸투어리스트",
      "slug": "아메리칸투어리스트",
-     "why": null
+     "why": null,
+     "month": 16,
+     "now": 3
     },
     {
      "name": "앙뜨레 HA9130 하드캐리어",
      "slug": "앙뜨레-ha9130-하드캐리어",
-     "why": null
+     "why": null,
+     "month": 9,
+     "now": 2
     },
     {
      "name": "리드볼트 쿼디",
@@ -2899,12 +3049,16 @@
       "price": "289,000원",
       "model": "Google AI Overviews",
       "slug": "fashion-luggage-best-size-capacity"
-     }
+     },
+     "month": 8,
+     "now": 3
     },
     {
      "name": "브라이튼",
      "slug": "브라이튼",
-     "why": null
+     "why": null,
+     "month": 8,
+     "now": 3
     },
     {
      "name": "스위스밀리터리",
@@ -2914,38 +3068,51 @@
       "price": null,
       "model": "Gemini 3.5 Flash-Lite",
       "slug": "budget-friendly-suitcases-ko"
-     }
+     },
+     "month": 8,
+     "now": 2
     },
     {
      "name": "브라이튼 셀본 (24인치)",
      "slug": "브라이튼-셀본-24인치",
-     "why": null
+     "why": null,
+     "month": 6,
+     "now": 2
     },
     {
      "name": "Botton Carrier CL15 Adventure",
      "slug": "botton-carrier-cl15-adventure",
-     "why": null
+     "why": null,
+     "month": 6,
+     "now": 2
     },
     {
      "name": "브라이튼 브이 확장형 캐리어",
      "slug": "브라이튼-브이-확장형-캐리어",
-     "why": null
+     "why": null,
+     "month": 6,
+     "now": 1
     },
     {
      "name": "샘소나이트",
      "slug": "샘소나이트",
-     "why": null
+     "why": null,
+     "month": 5,
+     "now": 2
     },
     {
      "name": "아메리칸투어리스터 PARA-LITE",
      "slug": "아메리칸투어리스터-para-lite",
-     "why": null
+     "why": null,
+     "month": 5,
+     "now": 2
     }
    ],
    "price": {
-    "median": 110400,
-    "count": 19,
-    "low": 78190,
+    "median": 100857,
+    "count": 18,
+    "from": 8,
+    "low": 75020,
     "high": 219000,
     "list": [
      23800,
@@ -2958,7 +3125,6 @@
      89900,
      91314,
      110400,
-     119630,
      119990,
      189900,
      209000,
@@ -3569,7 +3735,9 @@
       "price": "9만 원대",
       "model": "Claude Haiku 5.5",
       "slug": "lightweight-strollers-travel-ko"
-     }
+     },
+     "month": 16,
+     "now": 6
     },
     {
      "name": "리안 그램플러스",
@@ -3579,7 +3747,9 @@
       "price": null,
       "model": "Claude Haiku 5.5",
       "slug": "lightweight-strollers-travel-ko"
-     }
+     },
+     "month": 15,
+     "now": 4
     },
     {
      "name": "리안 솔로",
@@ -3589,37 +3759,51 @@
       "price": "64만 8천 원",
       "model": "GPT-6 Luna",
       "slug": "strollers-offer-value-money-ko"
-     }
+     },
+     "month": 13,
+     "now": 4
     },
     {
      "name": "Joolz Aer 2",
      "slug": "joolz-aer-2",
-     "why": null
+     "why": null,
+     "month": 12,
+     "now": 2
     },
     {
      "name": "Inglesina Quid³",
      "slug": "inglesina-quid³",
-     "why": null
+     "why": null,
+     "month": 10,
+     "now": 1
     },
     {
      "name": "조이로 JR5",
      "slug": "조이로-jr5",
-     "why": null
+     "why": null,
+     "month": 9,
+     "now": 2
     },
     {
      "name": "Stokke Yoyo³",
      "slug": "stokke-yoyo³",
-     "why": null
+     "why": null,
+     "month": 7,
+     "now": 3
     },
     {
      "name": "와이업 지니에스3",
      "slug": "와이업-지니에스3",
-     "why": null
+     "why": null,
+     "month": 7,
+     "now": 2
     },
     {
      "name": "Bugaboo Butterfly 2",
      "slug": "bugaboo-butterfly-2-2",
-     "why": null
+     "why": null,
+     "month": 7,
+     "now": 2
     },
     {
      "name": "누비 트래블러M",
@@ -3629,16 +3813,18 @@
       "price": null,
       "model": "Naver AI Briefing",
       "slug": "lightweight-strollers-travel-ko"
-     }
+     },
+     "month": 6,
+     "now": 2
     }
    ],
    "price": {
-    "median": 150000,
+    "median": 200000,
     "count": 26,
-    "low": 99900,
+    "from": 8,
+    "low": 100000,
     "high": 400000,
     "list": [
-     9900,
      50000,
      90000,
      90000,
@@ -3657,6 +3843,7 @@
      230000,
      300000,
      300000,
+     379900,
      400000,
      400000,
      500000,
@@ -4093,7 +4280,9 @@
     {
      "name": "스팟 잇!",
      "slug": "스팟-잇",
-     "why": null
+     "why": null,
+     "month": 32,
+     "now": 9
     },
     {
      "name": "할리갈리",
@@ -4103,7 +4292,9 @@
       "price": null,
       "model": "Claude Haiku 5.5",
       "slug": "board-games-families-kids-ko"
-     }
+     },
+     "month": 32,
+     "now": 8
     },
     {
      "name": "다빈치 코드",
@@ -4113,12 +4304,16 @@
       "price": null,
       "model": "Claude Haiku 5.5",
       "slug": "board-games-families-kids-ko"
-     }
+     },
+     "month": 22,
+     "now": 7
     },
     {
      "name": "루미큐브",
      "slug": "루미큐브",
-     "why": null
+     "why": null,
+     "month": 20,
+     "now": 2
     },
     {
      "name": "우봉고",
@@ -4128,7 +4323,9 @@
       "price": null,
       "model": "Gemini 3.5 Flash-Lite",
       "slug": "board-games-families-kids-ko"
-     }
+     },
+     "month": 18,
+     "now": 5
     },
     {
      "name": "스플렌더",
@@ -4138,7 +4335,9 @@
       "price": null,
       "model": "Claude Haiku 5.5",
       "slug": "baby-boardgames-best-general"
-     }
+     },
+     "month": 18,
+     "now": 4
     },
     {
      "name": "우노",
@@ -4148,12 +4347,16 @@
       "price": null,
       "model": "Claude Haiku 5.5",
       "slug": "board-games-families-kids-ko"
-     }
+     },
+     "month": 12,
+     "now": 3
     },
     {
      "name": "Blokus",
      "slug": "blokus-2",
-     "why": null
+     "why": null,
+     "month": 11,
+     "now": 3
     },
     {
      "name": "킹도미노",
@@ -4163,12 +4366,16 @@
       "price": null,
       "model": "Gemini 3.5 Flash-Lite",
       "slug": "board-games-families-kids-ko"
-     }
+     },
+     "month": 8,
+     "now": 4
     },
     {
      "name": "Qwirkle",
      "slug": "qwirkle-2",
-     "why": null
+     "why": null,
+     "month": 8,
+     "now": 2
     }
    ],
    "price": null,
@@ -4738,7 +4945,9 @@
       "price": "16만 원대",
       "model": "Claude Haiku 5.5",
       "slug": "electronics-speakers-best-general"
-     }
+     },
+     "month": 15,
+     "now": 4
     },
     {
      "name": "JBL Charge 6",
@@ -4748,12 +4957,16 @@
       "price": null,
       "model": "GPT-6 Luna",
       "slug": "electronics-speakers-best-general"
-     }
+     },
+     "month": 13,
+     "now": 4
     },
     {
      "name": "Sony SRS-XB100",
      "slug": "sony-srs-xb100",
-     "why": null
+     "why": null,
+     "month": 10,
+     "now": 2
     },
     {
      "name": "보스 사운드링크 플렉스 2세대",
@@ -4763,32 +4976,44 @@
       "price": null,
       "model": "Google AI Overviews",
       "slug": "electronics-speakers-best-general"
-     }
+     },
+     "month": 9,
+     "now": 2
     },
     {
      "name": "마샬 엠버튼 3",
      "slug": "마샬-엠버튼-3",
-     "why": null
+     "why": null,
+     "month": 8,
+     "now": 3
     },
     {
      "name": "Bose SoundLink Flex",
      "slug": "bose-soundlink-flex",
-     "why": null
+     "why": null,
+     "month": 8,
+     "now": 3
     },
     {
      "name": "앤커 사운드코어 셀렉트4 Go",
      "slug": "앤커-사운드코어-셀렉트4-go",
-     "why": null
+     "why": null,
+     "month": 8,
+     "now": 2
     },
     {
      "name": "JBL Go 5",
      "slug": "jbl-go-5",
-     "why": null
+     "why": null,
+     "month": 7,
+     "now": 1
     },
     {
      "name": "Marshall Emberton II",
      "slug": "marshall-emberton-ii",
-     "why": null
+     "why": null,
+     "month": 3,
+     "now": 2
     },
     {
      "name": "JBL 플립 시리즈",
@@ -4798,12 +5023,15 @@
       "price": null,
       "model": "Gemini 3.5 Flash-Lite",
       "slug": "electronics-speakers-best-general"
-     }
+     },
+     "month": 3,
+     "now": 1
     }
    ],
    "price": {
-    "median": 119000,
-    "count": 13,
+    "median": 134450,
+    "count": 12,
+    "from": 3,
     "low": 56800,
     "high": 169000,
     "list": [
@@ -4812,7 +5040,6 @@
      44900,
      56800,
      85000,
-     119000,
      119000,
      149900,
      152000,
@@ -5055,7 +5282,9 @@
       "price": null,
       "model": "Gemini 3.5 Flash-Lite",
       "slug": "baby-toys-best-general"
-     }
+     },
+     "month": 15,
+     "now": 4
     },
     {
      "name": "오볼",
@@ -5065,22 +5294,30 @@
       "price": "7,500원대",
       "model": "Claude Haiku 5.5",
       "slug": "budget-friendly-toy-brands-ko"
-     }
+     },
+     "month": 12,
+     "now": 3
     },
     {
      "name": "스마트베어 튤립 사운드북",
      "slug": "스마트베어-튤립-사운드북",
-     "why": null
+     "why": null,
+     "month": 12,
+     "now": 3
     },
     {
      "name": "다이소",
      "slug": "다이소",
-     "why": null
+     "why": null,
+     "month": 11,
+     "now": 3
     },
     {
      "name": "레고",
      "slug": "레고",
-     "why": null
+     "why": null,
+     "month": 11,
+     "now": 2
     },
     {
      "name": "옥스포드",
@@ -5090,12 +5327,16 @@
       "price": null,
       "model": "Gemini 3.5 Flash-Lite",
       "slug": "budget-friendly-toy-brands-ko"
-     }
+     },
+     "month": 10,
+     "now": 3
     },
     {
      "name": "하베브릭스 멀티 변신큐브",
      "slug": "하베브릭스-멀티-변신큐브",
-     "why": null
+     "why": null,
+     "month": 10,
+     "now": 3
     },
     {
      "name": "하베브릭스",
@@ -5105,26 +5346,32 @@
       "price": "2만 원대",
       "model": "Claude Haiku 5.5",
       "slug": "budget-friendly-toy-brands-ko"
-     }
+     },
+     "month": 10,
+     "now": 2
     },
     {
      "name": "꼬꼬맘",
      "slug": "꼬꼬맘",
-     "why": null
+     "why": null,
+     "month": 10,
+     "now": 2
     },
     {
      "name": "타이니 러브 모빌",
      "slug": "타이니-러브-모빌",
-     "why": null
+     "why": null,
+     "month": 10,
+     "now": 2
     }
    ],
    "price": {
-    "median": 18650,
-    "count": 12,
-    "low": 8950,
-    "high": 27800,
+    "median": 22400,
+    "count": 11,
+    "from": 3,
+    "low": 13500,
+    "high": 39800,
     "list": [
-     5000,
      5000,
      7500,
      8950,
