@@ -4,20 +4,35 @@ import { PLACES, findRegion, km, type Place, type Region } from './data';
 
 /** 고른 지역은 목록과 모든 상세가 함께 쓴다. 이 브라우저에만 남기고, 내 위치는 저장하지도 보내지도 않는다 */
 type Me = { lat: number; lon: number };
-const KEY = 'region', listeners = new Set<() => void>();
-let region: string | null | undefined, me: Me | null = null;
+const KEY = 'region', LIST = 'regions', NONE: string[] = [], listeners = new Set<() => void>();
+let picked: string[] | undefined, focus: string | null = null, me: Me | null = null;
 const listen = (f: () => void) => { listeners.add(f); return () => { listeners.delete(f); }; };
-function read() {
-  if (region === undefined) { try { const v = localStorage.getItem(KEY); region = v && findRegion(v) ? v : null; } catch { region = null; } }
-  return region;
+/** 고른 지역들. 예전에 하나만 적어 둔 브라우저에서는 그 하나로 시작한다 */
+function readAll() {
+  if (picked === undefined) {
+    try {
+      const v: unknown = JSON.parse(localStorage.getItem(LIST) ?? 'null'), one = localStorage.getItem(KEY);
+      const list = Array.isArray(v) ? v.filter((k): k is string => typeof k === 'string' && !!findRegion(k)) : one && findRegion(one) ? [one] : [];
+      picked = list.length ? list : NONE;
+    } catch { picked = NONE; }
+  }
+  return picked;
 }
+/** 상세는 한 지역을 기준으로 보여 준다. 여러 곳을 골랐으면 목록에서 그 질문에 보인 지역(setFocus), 없으면 먼저 고른 곳 */
+const read = () => { const all = readAll(); return focus && all.includes(focus) ? focus : all[0] ?? null; };
+export function setFocus(key: string | null) { if (focus === key) return; focus = key; listeners.forEach((f) => f()); }
 export const useRegion = () => useSyncExternalStore(listen, read, () => null);
+export const useRegions = (): readonly string[] => useSyncExternalStore(listen, readAll, () => NONE);
 export const useMe = () => useSyncExternalStore(listen, () => me, () => null);
-export function setRegion(key: string | null) {
-  region = key;
-  try { if (key) localStorage.setItem(KEY, key); else localStorage.removeItem(KEY); } catch { /* 저장이 막힌 브라우저에서는 이번 화면에만 */ }
+export function setRegions(keys: readonly string[]) {
+  picked = keys.length ? [...new Set(keys)] : NONE;
+  try {
+    if (picked.length) { localStorage.setItem(LIST, JSON.stringify(picked)); localStorage.setItem(KEY, picked[0]); }
+    else { localStorage.removeItem(LIST); localStorage.removeItem(KEY); }
+  } catch { /* 저장이 막힌 브라우저에서는 이번 화면에만 */ }
   listeners.forEach((f) => f());
 }
+export const setRegion = (key: string | null) => setRegions(key ? [key] : []);
 
 const FAR = 60; // km. 이보다 먼 곳은 권하지 않는다
 export const isNear = (d: number) => d <= FAR;
