@@ -11,7 +11,7 @@ export type Level = 'name' | 'version' | 'brand' | 'tip' | 'use';
 /** 답에 나온 제품(또는 고르는 기준)과, 그것을 찾은 대여처 전부 */
 export type Product = { name: string; slug: string | null; answers: number; why: Why | null; level: Level; hits: { place: string; model: string; level: Level }[] };
 export type PlanItem = {
-  key: string; answers: number; questions: { slug: string; text: string }[]; products: Product[]; tips: Tip[]; mentions: ItemWeek['mentions'];
+  key: string; answers: number; /** 답에 나온 이름의 수 */ named: number; questions: { slug: string; text: string }[]; products: Product[]; tips: Tip[]; mentions: ItemWeek['mentions'];
   /** 답에는 나왔지만 대여 목록에는 없는 이름 */
   absent: { name: string; slug: string; answers: number; why: Why | null }[];
   price: ItemWeek['price'];
@@ -34,7 +34,7 @@ export function itemTopic(key: string, w: Week): { topic: Topic; lead: Lead; lea
     const top = d.named.find((n) => n.why?.slug === q.slug), tip = d.tips.find((t) => t.slug === q.slug), said = d.mentions.find((m) => m.slug === q.slug);
     const quotes = top ? [{ model: top.why!.model, text: `${top.name}: ${top.why!.text}` }] : tip ? [{ model: tip.model, text: `${tip.title}: ${tip.text}` }] : said ? [{ model: said.model, text: cut(said.quote) }] : [];
     const name = top ?? d.named[0];
-    return { slug: q.slug, text: q.text, week: w.week, answers: d.answers, said: name ? name.answers : d.answers, ...(d.questions.length > 1 && { scope: `${item.name} 질문 ${d.questions.length}개의 ` }), say: name ? `${josa(name.name, '을', '를')} 말했어요` : `${josa(item.name, '을', '를')} 추천했어요`, quotes };
+    return { slug: q.slug, text: q.text, week: w.week, answers: d.answers, said: name ? name.answers : d.answers, ...(d.questions.length > 1 && { scope: `${item.name} 질문 ${d.questions.length}개의 ` }), say: name ? `${josa(name.name, '을', '를')} 말했어요` : `${josa(item.name, '을', '를')} 물은 질문에 답했어요`, quotes };
   }).sort((a, b) => b.said - a.said);
   return {
     topic: { key: `item-${key}`, name: item.name, hook: `${item.name}, 꼭 사야 할까요?`, bridge: '', items: [key], later: [], path: `/item/${key}` },
@@ -48,7 +48,7 @@ export const productsOf = (key: string, d: ItemWeek) => matchesOf(key, d, PLACES
 export function planItem(key: string, w: Week): PlanItem {
   const d = w.items[key], products = productsOf(key, d), hit = new Set(products.map((p) => p.name));
   return {
-    key, answers: d.answers, questions: d.questions, products, tips: d.tips, price: d.price, ...(d.parts?.parts.length && { parts: d.parts }),
+    key, answers: d.answers, named: d.named.length, questions: d.questions, products, tips: d.tips, price: d.price, ...(d.parts?.parts.length && { parts: d.parts }),
     mentions: d.mentions.map((m) => ({ ...m, quote: cut(m.quote) })),
     absent: d.named.filter((n) => n.why && !hit.has(n.name)).slice(0, 3).map((n) => ({ ...n, slug: n.slug! })),
   };

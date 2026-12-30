@@ -14,7 +14,7 @@ export default async function Talk({ children }: { children: React.ReactNode }) 
     <div className="talk">
       <Feed posts={posts} kits={kits} cats={cats}
         found={found && { href: `/item/${found.item.key}`, text: `AI가 말한 ${found.item.name} ${found.rows.length}가지가 ${fullName(findRegion(found.place.regions[0])!)} 한 곳에 있어요` }}>
-        <p className="source">{w.stale && <b>새 자료를 받지 못해 지난번에 저장한 자료를 보여&nbsp;드려요.</b>}출처: <a href="https://www.genrank.com" target="_blank" rel="noreferrer">GenRank.com</a> {weekText(w.week)}, 공공데이터포털, 공유누리 <Link href="/about">자세히</Link></p>
+        <p className="source">{w.stale && <b>새 자료를 받지 못해 지난번에 저장한 자료를 보여&nbsp;드려요.</b>}출처: <a href="https://www.genrank.com" target="_blank" rel="noreferrer">GenRank.com</a> {weekText(w.week)}, 공공데이터포털, 공유누리 <Link href="/about">출처와 기준</Link></p>
       </Feed>
       <div className="pane">{children}</div>
     </div>

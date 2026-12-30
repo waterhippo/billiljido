@@ -1,4 +1,4 @@
-import { findItem, findPlace, placeName, weekText } from '@/lib/data';
+import { findItem, findPlace, findRegion, fullName, placeName, weekText } from '@/lib/data';
 import { entityUrl, questionUrl, shopUrl } from '@/lib/links';
 import { LEVEL_TEXT } from '@/lib/match.mjs';
 import type { PlanItem, Product } from '@/lib/plan';
@@ -18,9 +18,12 @@ function Found({ product, region }: { product: Product; region?: string }) {
 /** 한 물건의 근거: 답에 나온 제품과 등록된 이름, 가격, 고르는 기준, 물어본 질문 */
 export function Evidence({ data, week, region, favor, onFavor }: { data: PlanItem; week: string; region?: string; favor?: string; onFavor?: (name: string) => void }) {
   const item = findItem(data.key)!, named = data.products.filter((p) => p.level !== 'tip'), tips = data.products.filter((p) => p.level === 'tip');
+  // 브랜드만 같은 것은 세지 않는다. 이름이 같거나 다른 버전인 것만 찾았다고 적는다
+  const same = named.filter((p) => p.level === 'name' || p.level === 'version'), here = region ? same.filter((p) => p.hits.some((h) => findPlace(h.place)!.regions.includes(region))).length : 0;
   return (
     <div className="evidence">
       {named.length > 0 ? <><h4>AI가 말한 이름, 대여 목록에도 있어요</h4>
+        {same.length > 0 && <p className="muted">AI 답 {data.answers}개에 나온 이름 {data.named}개 중 <b>{same.length}개</b>를 대여 목록에서 찾았어요.{here > 0 && ` ${fullName(findRegion(region!)!)}에는 ${here}개가 있어요.`}</p>}
         <div className="folds">{named.slice(0, 6).map((p, i) => (
           <details key={`${p.name} ${i}`} open={i === 0}>
             <summary><b>{p.name} <small>답 {p.answers}개</small></b><span>{LEVEL_TEXT[p.level]}</span></summary>

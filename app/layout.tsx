@@ -8,7 +8,7 @@ import { Logo } from '@/components/logo';
 import { ScrollBars } from '@/components/scroll-bars';
 import { SITE } from '@/lib/data';
 
-const description = 'AI에게 물은 답을 GenRank.com에서 가져와, 그 물건을 살 때와 동네 공공기관에서 빌릴 때로 견줘 드려요. 살까 말까? 어쩌면 동네에서 빌릴지도.';
+const description = '첫 캠핑, 집들이, 셀프 인테리어를 앞두고 AI가 추천한 물건을 사기 전에 여세요. GenRank.com이 모은 AI 답에 나온 물건을 동네 공공기관 어디서 얼마에 빌리는지, 사는 값과 얼마나 다른지 견줘 드려요.';
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: { default: '빌릴지도: AI가 추천한 준비물, 전부 사야 할까요?', template: '%s | 빌릴지도' },

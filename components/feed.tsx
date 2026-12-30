@@ -129,7 +129,7 @@ export function Feed({ posts, kits, cats, found, children }: { posts: Post[]; ki
     <div className="feed" ref={box}>
       <div className="feed-lead ex-title">
         <Title className="feed-title">AI가 추천한 물건, 동네에서 빌릴지도</Title>
-        <p>AI가 답한 질문을 고르면 빌릴 곳과 값을 보여&nbsp;드려요.</p>
+        <p>첫 캠핑이나 집들이를 앞두고 AI가 추천한 물건을 사려던 참이라면, 먼저 동네에서 빌릴 곳과 값을&nbsp;보세요.</p>
         {found && <p className="feed-found" onClickCapture={leave}><Link href={found.href}>{found.text}</Link></p>}
       </div>
       {/* 지역은 목록과 상세 전체에 걸리니 맨 위에, 순서는 목록에만 걸리니 목록 바로 위에 둔다 */}

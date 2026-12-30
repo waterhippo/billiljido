@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { itemOf, ITEMS } from '../lib/items.mjs';
 import { REGIONS } from '../lib/regions.mjs';
-import { borrowSentence, exactPrices, bandPrices, median, derive, latestWeek, reasonFor, picksOf, tipsOf } from '../lib/genrank-core.mjs';
+import { borrowSentence, exactPrices, bandPrices, median, derive, latestWeek, reasonFor, picksOf, tipsOf, missingItems } from '../lib/genrank-core.mjs';
 import { feeText, isFree, lowestFee } from '../lib/verdict.mjs';
 
 test('이름이 비슷한 다른 물건을 섞지 않는다', () => {
@@ -167,4 +167,9 @@ test('공구 세트 풀어 보기: 낱개 공구 이름과 답에서 센 공구'
   // 낱개 공구는 공유누리 자료에 있는 번호만 가리킨다
   const nos = new Set(JSON.parse(fs.readFileSync(new URL('../data/rental/eshare.json', import.meta.url))).rows.filter((r) => r.part).map((r) => r.no));
   for (const p of JSON.parse(fs.readFileSync(new URL('../data/app/places.json', import.meta.url)))) for (const no of Object.values(p.items['tool-set']?.parts ?? {})) assert.ok(no === '' || nos.has(no), no);
+});
+test('덜 모인 주: 지난번에 답이 있던 물건이 비면 그 주를 쓰지 않는다', () => {
+  const saved = { items: { tent: { answers: 6 }, drill: { answers: 6 }, toy: { answers: 0 } } };
+  assert.deepEqual(missingItems(saved, { items: { tent: { answers: 5 }, drill: { answers: 0 } } }), ['drill'], '빈 물건과 아예 없는 물건');
+  assert.deepEqual(missingItems(saved, { items: { tent: { answers: 1 }, drill: { answers: 2 } } }), [], '원래 답이 없던 물건은 따지지 않는다');
 });

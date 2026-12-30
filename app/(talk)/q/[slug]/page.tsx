@@ -4,6 +4,7 @@ import { Planner } from '@/components/planner';
 import { ITEMS, placesFor } from '@/lib/data';
 import { getWeek, type Week } from '@/lib/genrank';
 import { itemTopic, matchOf, planItem, startOf } from '@/lib/plan';
+import { saidText } from '@/lib/said';
 import genrank from '@/data/app/genrank.json';
 
 export const revalidate = 21600;
@@ -17,7 +18,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   if (!x) return {};
   return {
     title: `“${x.lead.text}” ${x.item.name}, 꼭 사야 할까요?`,
-    description: `“${x.lead.text}” AI 답 ${x.lead.answers}개 중 ${x.lead.said}개가 ${x.lead.say} 살 때와 빌릴 때를 견줘 봤어요. 빌릴 곳 ${placesFor(x.item.key).length}곳.`,
+    description: `“${x.lead.text}” ${saidText(x.lead)}. 살 때와 빌릴 때를 견줘 봤어요. 빌릴 곳 ${placesFor(x.item.key).length}곳.`,
     alternates: { canonical: `/q/${slug}` },
   };
 }
