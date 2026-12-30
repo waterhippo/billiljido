@@ -59,6 +59,20 @@ test('빈 답과 실패한 답은 세지 않고, 비어 있으면 멈춘다', ()
   assert.equal(d.items['camping-chair'].answers, 0, '지난 측정은 세지 않는다');
   assert.throws(() => derive({ results: [] }, 'w'));
 });
+test('질문이 여럿이면 질문마다 따로 센다', () => {
+  const a = (text, entities) => ({ status: 'ok', week_start: 'w', response_text: text, model_id: 'm', entities });
+  const e = (name) => ({ id: name, slug: name, name });
+  const r = (slug, responses) => ({ week_start: 'w', question: { slug, text: slug }, models: [{ model_id: 'm', name: 'M' }], responses });
+  const d = derive({ results: [
+    r('budget-projectors-ko', [a('가 드릴은 89,000원입니다.', [e('가')]), a('가 드릴이 좋습니다. 가 드릴은 99,000원입니다.', [e('가'), e('가')]), a('', [e('가')]), { ...a('가', [e('가')]), status: 'error' }]),
+    r('electronics-projectors-best-general', [a('나 드릴은 200,000원입니다.', [e('나')]), { ...a('나', [e('나')]), week_start: 'old' }]),
+  ] }, 'w').items.projector;
+  const [x, y] = ['budget-projectors-ko', 'electronics-projectors-best-general'].map((s) => d.byQuestion[s]);
+  assert.deepEqual([d.answers, x.answers, y.answers], [3, 2, 1], '본문이 있는 이번 주 정상 답만');
+  assert.deepEqual([x.named.map((n) => n.name + n.answers), y.named.map((n) => n.name + n.answers)], [['가2'], ['나1']], '한 답에서 같은 이름은 한 번, 다른 질문의 이름은 섞지 않는다');
+  assert.deepEqual([x.questions.length, d.questions.length], [1, 2]);
+  assert.equal(derive({ results: [r('budget-projectors-ko', [a('가', [e('가')])])] }, 'w').items.projector.byQuestion, undefined, '질문이 하나면 전체가 곧 그 질문');
+});
 test('사는 값은 두 답 이상에 적힌 가격만 쓴다', () => {
   const a = (text) => ({ status: 'ok', week_start: 'w', response_text: text, model_id: 'm', entities: [] });
   const table = '| A | 69,900원 |\n| B | 108,000원 |\n| C | 129,000원 |\n| D | 159,000원 |\n| E | 98,000원 |';

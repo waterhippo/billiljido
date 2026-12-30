@@ -27,17 +27,22 @@ export const topicOf = (s: Situation): Topic => ({ ...s, items: [...s.items], la
 
 /**
  * 물건 글: 그 물건을 물은 질문마다 하나. 그 질문의 답에서 가장 많이 나온 제품으로 말을 연다.
- * 답의 수는 그 물건을 물은 질문 전체의 답이다. 맨 앞이 대표 질문(가장 많이 나온 제품)이다.
+ * 질문별로 센 값이 있으면 그 질문의 답만 센다. 없는 예전 자료에서는 질문 전체의 답을 세고 범위(scope)를 밝힌다.
+ * 맨 앞이 대표 질문(그 말을 한 답의 비율이 가장 높은 질문, 같으면 사는 값을 견줄 수 있는 질문)이다.
  */
+/** 그 질문만의 집계. 질문별 값이 없으면 전체 */
+export const scoped = (d: ItemWeek, slug?: string): ItemWeek => (slug && d.byQuestion?.[slug]) || d;
 export function itemTopic(key: string, w: Week): { topic: Topic; lead: Lead; leads: Lead[] } | null {
   const d = w.items[key], item = findItem(key)!;
   if (!d?.answers || !d.questions.length) return null;
   const leads = d.questions.map((q): Lead => {
-    const top = d.named.find((n) => n.why?.slug === q.slug), tip = d.tips.find((t) => t.slug === q.slug), said = d.mentions.find((m) => m.slug === q.slug);
+    const own = d.byQuestion?.[q.slug], x = own ?? d;
+    // 그 질문의 답에서 설명과 함께 나온 이름이 먼저. 질문별 값이 있으면 가장 많은 답에 나온 이름으로 말한다
+    const top = x.named.find((n) => n.why?.slug === q.slug), tip = x.tips.find((t) => t.slug === q.slug), said = x.mentions.find((m) => m.slug === q.slug);
     const quotes = top ? [{ model: top.why!.model, text: `${top.name}: ${top.why!.text}` }] : tip ? [{ model: tip.model, text: `${tip.title}: ${tip.text}` }] : said ? [{ model: said.model, text: cut(said.quote) }] : [];
-    const name = top ?? d.named[0];
-    return { slug: q.slug, text: q.text, week: w.week, answers: d.answers, said: name ? name.answers : d.answers, ...(d.questions.length > 1 && { scope: `${item.name} 질문 ${d.questions.length}개의 ` }), say: name ? `${josa(name.name, '을', '를')} 말했어요` : `${josa(item.name, '을', '를')} 물은 질문에 답했어요`, quotes };
-  }).sort((a, b) => b.said - a.said);
+    const name = own ? x.named[0] : top ?? d.named[0];
+    return { slug: q.slug, text: q.text, week: w.week, answers: x.answers, said: name ? name.answers : x.answers, ...(!own && d.questions.length > 1 && { scope: `${item.name} 질문 ${d.questions.length}개의 ` }), say: name ? `${josa(name.name, '을', '를')} 말했어요` : `${josa(item.name, '을', '를')} 물은 질문에 답했어요`, quotes };
+  }).sort((a, b) => b.said / b.answers - a.said / a.answers || b.said - a.said || Number(!!scoped(d, b.slug).price) - Number(!!scoped(d, a.slug).price));
   return {
     topic: { key: `item-${key}`, name: item.name, hook: `${item.name}, 꼭 사야 할까요?`, bridge: '', items: [key], later: [], path: `/item/${key}` },
     lead: leads[0], leads,
@@ -47,8 +52,9 @@ export function itemTopic(key: string, w: Week): { topic: Topic; lead: Lead; lea
 const near = (level: Level) => LEVELS.length - 1 - LEVELS.indexOf(level);
 export const productsOf = (key: string, d: ItemWeek) => matchesOf(key, d, PLACES) as Product[];
 
-export function planItem(key: string, w: Week): PlanItem {
-  const d = w.items[key], products = productsOf(key, d), hit = new Set(products.map((p) => p.name));
+/** slug를 주면 그 질문의 답만으로 제품, 가격, 기준을 만든다 */
+export function planItem(key: string, w: Week, slug?: string): PlanItem {
+  const d = scoped(w.items[key], slug), products = productsOf(key, d), hit = new Set(products.map((p) => p.name));
   return {
     key, answers: d.answers, named: d.named.length, questions: d.questions, products, month: Object.fromEntries(d.picks.flatMap((p) => (p.month != null ? [[p.slug, p.month]] : []))), tips: d.tips, price: d.price, ...(d.parts?.parts.length && { parts: d.parts }),
     mentions: d.mentions.map((m) => ({ ...m, quote: cut(m.quote) })),

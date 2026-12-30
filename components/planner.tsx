@@ -45,9 +45,11 @@ function Pick<T extends string>({ label, options, value, onPick }: { label: stri
  * 상세: AI 답 → 물건마다 정하기 → 지도와 빌릴 곳 → 합친 값. 만들기: 영수증 → 릴스 영상·게시물 그림 → 달력
  * preview: PC 첫 화면에 미리 펼쳐 둔 상세. 휴대폰에서는 보이지 않는다
  */
-export function Planner({ topic, items, start, week, stale, lead: main, leads = [], pick, match = null, preview = false, view = 'detail' }: { view?: 'detail' | 'make'; preview?: boolean; match?: Match | null; leads?: Lead[]; pick?: string; topic: Topic; items: PlanItem[]; start: string; week: string; stale: boolean; lead: Lead }) {
-  const first: Saved = { choice: Object.fromEntries(items.map((i) => [i.key, topic.later.includes(i.key) ? 'skip' : 'borrow'])), favor: {}, combo: null, date: week };
+export function Planner({ topic, items: whole, by, start, week, stale, lead: main, leads = [], pick, match = null, preview = false, view = 'detail' }: { view?: 'detail' | 'make'; preview?: boolean; match?: Match | null; leads?: Lead[]; pick?: string; topic: Topic; items: PlanItem[]; /** 질문마다 그 질문의 답만으로 만든 준비물 */ by?: Record<string, PlanItem[]>; start: string; week: string; stale: boolean; lead: Lead }) {
+  const first: Saved = { choice: Object.fromEntries(whole.map((i) => [i.key, topic.later.includes(i.key) ? 'skip' : 'borrow'])), favor: {}, combo: null, date: week };
   const [plan, setPlan] = useState(first), [lead, setLead] = useState(() => leads.find((l) => l.slug === pick) ?? main);
+  // 물건 질문이 여럿이면 지금 질문의 답만으로 만든 준비물을 쓴다
+  const items = by?.[lead.slug] ?? whole;
   const chosen = useRegion(), me = useMe();
   const [wide, setWide] = useState(false); // 지도를 전국으로 넓혔는지
   const [note, setNote] = useState(''), [all, setAll] = useState(false);

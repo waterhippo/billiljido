@@ -14,6 +14,8 @@ export type ItemWeek = {
   mentions: { slug: string; model: string; quote: string }[]; price: { median: number; count: number; /** 그 가격들이 적힌 답의 수 */ from?: number; low: number; high: number; list: number[] } | null; tips: Tip[]; named: Named[]; brands: Named[]; picks: Pick[];
   /** 공구 세트만: 답이 세트에 든 공구로 말한 이름과 그 답의 수, 공구를 가장 많이 늘어놓은 문장 */
   parts?: { parts: { key: string; answers: number }[]; quote: { text: string; model: string; slug: string } | null };
+  /** 물건을 물은 질문이 여럿일 때, 질문마다 따로 센 값. 없으면(질문 하나, 예전 자료) 전체가 곧 그 질문이다 */
+  byQuestion?: Record<string, Omit<ItemWeek, 'byQuestion'>>;
 };
 /** 상황의 말을 여는 질문. week는 이 질문을 잰 주, scope는 여러 질문의 답을 함께 셌을 때 그 범위 */
 export type Lead = { slug: string; text: string; week: string; answers: number; said: number; say: string; scope?: string; quotes: { model: string; text: string }[] };
@@ -30,7 +32,7 @@ const weekData = (week: string) =>
     const fresh = await fetchWeek(process.env.GENRANK_API_KEY!, week) as Week, missing = missingItems(saved, fresh);
     if (missing.length) throw new Error(`${week} 주에 답이 없는 물건: ${missing.join(', ')}`);
     return fresh;
-  }, ['genrank-week-v11', week], { revalidate: false })();
+  }, ['genrank-week-v12', week], { revalidate: false })();
 
 type Result = Week & { stale: boolean };
 let recent: { at: number; result: Promise<Result> } | null = null;
