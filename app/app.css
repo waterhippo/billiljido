@@ -357,3 +357,8 @@ main .q>.q-src{display:block;width:fit-content;margin-left:calc(var(--gap) + 44p
 .feed-next{margin:var(--ds-space-3) 0 0;font-size:12px;line-height:1.5;color:var(--ds-fg-muted)}.feed-next b{color:var(--ds-fg-default)}
 .q-new{display:inline-block;margin-left:var(--ds-space-2);padding:0 6px;border-radius:var(--ds-radius-sm);background:var(--ds-state-hover);font-size:11px;font-weight:var(--ds-font-weight-semibold);color:var(--ds-fg-link);vertical-align:1px}
 main .q>.q-src u{text-decoration:underline;text-underline-offset:2px}
+/* 목록 줄에서 바로 전화하거나 길을 찾는 단추. 보이는 높이는 32px, 누르는 자리는 44px */
+.q-go{display:flex;gap:var(--ds-space-2);margin:var(--ds-space-2) 0 0 calc(var(--gap) + 44px + var(--ds-space-3))}
+main .q-go a{position:relative;display:inline-flex;align-items:center;height:32px;padding:0 var(--ds-space-3);border-radius:var(--ds-radius-full);box-shadow:0 0 0 1px var(--ds-border-strong);font-size:13px;font-weight:var(--ds-font-weight-semibold);color:var(--ds-fg-default);text-decoration:none;-webkit-tap-highlight-color:transparent}
+main .q-go a::before{content:"";position:absolute;inset:-6px 0}main .q-go a:active{background:var(--ds-state-hover)}
+@media (hover:hover){main .q-go a:hover{background:var(--ds-state-hover)}}

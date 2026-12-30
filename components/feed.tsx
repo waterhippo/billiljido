@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
-import { REGIONS, dateText, findPlace, findRegion, fullName, weekText } from '@/lib/data';
+import { REGIONS, dateText, findPlace, findRegion, fullName, mapUrl, weekText } from '@/lib/data';
 import type { Fact } from '@/lib/facts';
 import type { Kit, Post } from '@/lib/feed';
 import { questionUrl } from '@/lib/links';
@@ -52,7 +52,7 @@ const ORDER: Record<Sort, ((a: Row, b: Row) => number) | null> = {
 
 /** 한 줄: 질문 → AI가 뭐라고 했나 → 어디서 얼마에 빌리나. 출처는 따로 눌린다 */
 function Question({ row: { post, result }, icon, on, sort, example, many, changed }: { row: Row; icon: string; on: boolean; sort: Sort; example: boolean; many: boolean; changed: boolean }) {
-  const { lead } = post, cost = result?.cost, save = sort === 'save' && cost?.range && cost.range[0] > 0 ? cost : null;
+  const { lead } = post, cost = result?.cost, place = cost ? result!.place : null, map = place && mapUrl(place), save = sort === 'save' && cost?.range && cost.range[0] > 0 ? cost : null;
   return (
     <li className="q" data-on={on || undefined}>
       <Link href={post.href} aria-current={on ? 'true' : undefined} onClick={() => { if (result) setFocus(result.region.key); }}>
@@ -64,6 +64,11 @@ function Question({ row: { post, result }, icon, on, sort, example, many, change
             : cost.all ? <>{cost.total > 1 && `${cost.partial ? `${cost.total}개 중 ${cost.fees.known.length}` : cost.total}개 `}빌리면 <strong>{cost.all}</strong></> : <>{cost.total > 1 && `${cost.total}개 `}빌릴 수 있어요</>}
           <em>{example ? `${fullName(result.region)} 예` : many ? `${result.region.name} ${result.place.name}` : result.place.name}</em></>}</span>
       </Link>
+      {/* 결과에서 바로 할 일: 그곳에 전화하거나 가는 길을 본다 */}
+      {place && (place.phone || map) && <p className="q-go">
+        {place.phone && <a href={`tel:${place.phone}`} aria-label={`${place.name}에 전화하기, ${place.phone}`}>전화</a>}
+        {map && <a href={map} target="_blank" rel="noreferrer" aria-label={`${place.name} 가는 길을 네이버 지도에서 보기`}>길 찾기</a>}
+      </p>}
       <a className="q-src" href={questionUrl(lead.slug)} target="_blank" rel="noreferrer" aria-label={`출처: GenRank.com ${weekText(lead.week)}. 이 질문의 답을 GenRank.com에서 보기`}>출처: GenRank.com {weekText(lead.week)} · <u>답 원문 보기</u></a>
     </li>
   );
